@@ -6,7 +6,13 @@ correction is added to the recorded replacements (rename2/data/occ) and the file
 base text.   usage: patch_unbuilt2.py <tag>"""
 import gzip, json, os, sys, csv, io, tempfile
 W2 = '/home/claude/grh/levent/rename2'; REPO = '/home/claude/alpoge-lean-readable'; BASE = '/home/claude/grh/levent/rename/base/projects'
-TAG = sys.argv[1]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tagdirs import checked_tag, record_archive
+from stage import table
+if len(sys.argv) != 2: sys.exit('usage: ' + os.path.basename(__file__) + ' <tag>')
+# before anything is opened: the tag is a plain name, and its tree and its records are real directories of this tag,
+# marked whole by regen.sh --record
+TAG = checked_tag(sys.argv[1], records=True)
 
 def write_lean(path, text):
     """Replace a Lean file of the regenerated tree. The tag is a plain name, nothing from trees/ down to the file may be
@@ -25,7 +31,7 @@ def write_lean(path, text):
     with os.fdopen(fd, 'w', encoding='utf-8', newline='') as f: f.write(text)
     os.chmod(tmp, 0o644); os.replace(tmp, p)
 PD = dict(l.rstrip('\n').split('\t') for l in open(REPO + '/tools/projects.tsv'))
-FIX = list(csv.DictReader(open(W2 + '/data/unbuilt-fixes.tsv', encoding='utf-8', newline=''), delimiter='\t'))
+FIX = table(W2 + '/data/unbuilt-fixes.tsv', ['project', 'base_module', 'line', 'old', 'new', 'found'])
 def apply(text, rec):
     lines = text.split('\n')
     for k, v in rec.items():
@@ -37,7 +43,7 @@ def apply(text, rec):
         lines[i] = ' ' * sh + line if sh > 0 else line[-sh:] if sh < 0 else line
     return '\n'.join(lines)
 for proj in sorted({f['project'] for f in FIX}):
-    op = f'{W2}/data/occ/{TAG}/{proj}.jsonl.gz'           # the records of this tag's run
+    op = record_archive(TAG, proj)                        # the records of this tag's run: a regular file in the tag's own directory
     recs = [json.loads(l) for l in gzip.open(op, 'rt', encoding='utf-8')]
     for fx in [f for f in FIX if f['project'] == proj]:
         mod, ln, old, new = fx['base_module'], int(fx['line']), fx['old'], fx['new']

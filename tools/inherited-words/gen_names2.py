@@ -117,7 +117,8 @@ for base, d in sorted(mp['dec'].items()):
     desc = fix_names(clean(mp['reason2'].get(base) or d['why']))
     second = base not in DEC17          # an item of the pass of 18 Dec: a machine-made name that mentions a published result or an identified word
     basis = ('Machine-made name, kept' if kept else 'Machine-made name, renamed') if second else ('Inherited word, kept' if kept else 'Inherited word, renamed')
-    add(rel, kind, new, q, basis, d['conf'] or 'reviewed', variants(base, d['kind']), desc, base)
+    assert d['conf'] in ('high', 'medium', 'low', 'reviewed'), (base, d['conf'])      # set by merge2.py: the confidence of the reading whose name is published
+    add(rel, kind, new, q, basis, d['conf'], variants(base, d['kind']), desc, base)
     stats[('pass of 18 Dec: ' if second else 'review: ') + ('kept' if kept else 'renamed')] += 1
     if not second and DEC17[base]['new'] != d['new']: stats['review: kept on 17 Dec, renamed on the second reading'] += 1
 # ---- 3. machine-made words built on a replaced word

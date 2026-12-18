@@ -8,6 +8,7 @@ import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.
 from common import *
 from layers import renamer
 from stage import stage, need, table, put
+if any(a not in ('--no-derived', '--quiet') for a in sys.argv[1:]): sys.exit('usage (inside remap.sh): merge2.py [--no-derived] [--quiet]')
 STAGE = stage()
 W2 = '/home/claude/grh/levent/rename2'; P3 = '/home/claude/grh/levent/pr3review/mine'
 M = load_master(); rel = pickle.load(open(W2 + '/data/relmap.pkl', 'rb'))
@@ -34,6 +35,7 @@ def answers(f, pid, columns):
         rows.append(dict(zip(columns, r)))
     return rows
 VERDICTS = ('ok', 'name', 'description', 'unsure')          # what the second check may answer
+ITEMS = 4591                                               # the items read: 2,290 on 17 December and 2,301 on 18 December
 # the packets that were given out are the ones that must have come back: a packet without its answers, or answers without
 # a packet, is an issue, and no issue passes unless it is listed in data/accepted-issues.tsv (see the end)
 exp_h = {os.path.basename(f)[:-len('.keymap.tsv')] for f in glob.glob(W2 + '/packets/h-*.keymap.tsv')}
@@ -85,39 +87,38 @@ for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_h & got_h):
         if base in pre: issues.append((pid, 'already named in December', k, pre[base][0])); continue
         if base in dec: issues.append((pid, 'two rows for one declaration', k, dec[base]['key'])); continue
         if new != cur and PAD.search(new): issues.append((pid, 'padded new name', k, new))
-        dec[base] = dict(key=k, kind=kind, cur=cur, new=new, conf=conf, why=why, pid=pid, release=relname, final=name)
+        dec[base] = dict(key=k, kind=kind, cur=cur, new=new, first=new, conf=conf, why=why, pid=pid, release=relname, final=name)
         stats[('kept' if new == cur else 'renamed') + ' ' + kind] += 1
 # ---- the second, independent check (out/c-*.tsv: key, verdict, name, description, note)
-check = {}; cstats = collections.Counter()
-if '--no-check' not in sys.argv:
-    bykey0 = {d['key']: b for b, d in dec.items()}
-    exp_c = {os.path.basename(f)[:-len('.keys')] for f in glob.glob(W2 + '/packets/c-*.keys')}
-    got_c = {os.path.basename(f)[:-4] for f in glob.glob(W2 + '/out/c-*.tsv')}
-    for pid in sorted(exp_c - got_c): issues.append((pid, 'a packet has no answers', pid, ''))
-    for pid in sorted(got_c - exp_c): issues.append((pid, 'answers without a packet', pid, ''))
-    for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_c & got_c):
-        pid = os.path.basename(f)[:-4]
-        keys = [l.strip() for l in open(f'{W2}/packets/{pid}.keys', encoding='utf-8') if l.strip()]
-        rows = answers(f, pid, ['key', 'verdict', 'name', 'description', 'note'])
-        got = collections.Counter(r['key'] for r in rows)
-        miss = [k for k in keys if k not in got]; extra = [k for k in got if k not in set(keys)]; dup = [k for k, c in got.items() if c > 1]
-        if miss: issues.append((pid, 'missing keys', len(miss), miss[:3]))
-        if extra: issues.append((pid, 'unknown keys', len(extra), extra[:3]))
-        if dup: issues.append((pid, 'duplicate keys', len(dup), dup[:3]))
-        for r in rows:
-            b = bykey0.get(r['key'])
-            if b is None: issues.append((pid, 'unknown key', r['key'], '')); continue
-            d = dec[b]; v = (r.get('verdict') or '').strip(); nm = (r.get('name') or '').strip(); ds = re.sub(r'\s+', ' ', r.get('description') or '').strip()
-            # an answer is a verdict the check may give, with the name and the description it stands for: anything less is not a check
-            if v not in VERDICTS or not nm or not ds: issues.append((pid, 'malformed answer', r['key'], f'verdict {v!r}, name {nm!r}, description of {len(ds)} characters')); continue
-            cstats[v] += 1; d['check'] = v; d['check_pid'] = pid; d['check_note'] = (r.get('note') or '').strip()
-            if ds and ds != d['why']: d['why1'] = d['why']; d['why'] = ds; cstats['description changed'] += 1
-            if v == 'name' and nm and nm != d['new']:
-                if not re.match(r"^[A-Za-z_][A-Za-z0-9_']*$", nm) or nm in KEYWORDS: issues.append((pid, 'second check: not an identifier', r['key'], nm)); continue
-                d['new1'] = d['new']; d['new'] = nm; cstats['name changed'] += 1
-                cstats['name changed: now kept' if nm == d['cur'] else ('name changed: was kept' if d['new1'] == d['cur'] else 'name changed: other name')] += 1
-            elif v == 'name': cstats['verdict name without a different name'] += 1
-    if cstats: print('second check:', dict(cstats))
+check = {}; cstats = collections.Counter(); nchk = collections.Counter()      # nchk: second checks applied, by key
+bykey0 = {d['key']: b for b, d in dec.items()}
+exp_c = {os.path.basename(f)[:-len('.keys')] for f in glob.glob(W2 + '/packets/c-*.keys')}
+got_c = {os.path.basename(f)[:-4] for f in glob.glob(W2 + '/out/c-*.tsv')}
+for pid in sorted(exp_c - got_c): issues.append((pid, 'a packet has no answers', pid, ''))
+for pid in sorted(got_c - exp_c): issues.append((pid, 'answers without a packet', pid, ''))
+for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_c & got_c):
+    pid = os.path.basename(f)[:-4]
+    keys = [l.strip() for l in open(f'{W2}/packets/{pid}.keys', encoding='utf-8') if l.strip()]
+    rows = answers(f, pid, ['key', 'verdict', 'name', 'description', 'note'])
+    got = collections.Counter(r['key'] for r in rows)
+    miss = [k for k in keys if k not in got]; extra = [k for k in got if k not in set(keys)]; dup = [k for k, c in got.items() if c > 1]
+    if miss: issues.append((pid, 'missing keys', len(miss), miss[:3]))
+    if extra: issues.append((pid, 'unknown keys', len(extra), extra[:3]))
+    if dup: issues.append((pid, 'duplicate keys', len(dup), dup[:3]))
+    for r in rows:
+        b = bykey0.get(r['key'])
+        if b is None: issues.append((pid, 'unknown key', r['key'], '')); continue
+        d = dec[b]; nchk[r['key']] += 1; v = (r.get('verdict') or '').strip(); nm = (r.get('name') or '').strip(); ds = re.sub(r'\s+', ' ', r.get('description') or '').strip()
+        # an answer is a verdict the check may give, with the name and the description it stands for: anything less is not a check
+        if v not in VERDICTS or not nm or not ds: issues.append((pid, 'malformed answer', r['key'], f'verdict {v!r}, name {nm!r}, description of {len(ds)} characters')); continue
+        cstats[v] += 1; d['check'] = v; d['check_pid'] = pid; d['check_note'] = (r.get('note') or '').strip()
+        if ds and ds != d['why']: d['why1'] = d['why']; d['why'] = ds; cstats['description changed'] += 1
+        if v == 'name' and nm and nm != d['new']:
+            if not re.match(r"^[A-Za-z_][A-Za-z0-9_']*$", nm) or nm in KEYWORDS: issues.append((pid, 'second check: not an identifier', r['key'], nm)); continue
+            d['new1'] = d['new']; d['new'] = nm; cstats['name changed'] += 1
+            cstats['name changed: now kept' if nm == d['cur'] else ('name changed: was kept' if d['new1'] == d['cur'] else 'name changed: other name')] += 1
+        elif v == 'name': cstats['verdict name without a different name'] += 1
+if cstats: print('second check:', dict(cstats))
 # ---- decisions of the orchestrator (data/reconcile2.tsv: key, new_name, note), applied after the readers
 rp = W2 + '/data/reconcile2.tsv'
 if need(rp):
@@ -135,13 +136,37 @@ if need(dp):
         b = bykey.get(r['key'])
         if b is None: issues.append(('desc-fixes', 'unknown key', r['key'], '')); continue
         dec[b]['why0'] = dec[b]['why']; dec[b]['why'] = r['description']; stats['descriptions corrected by hand'] += 1
+# ---- the second reading of 18 December (data/reread-changes.tsv: key, new_name, confidence, reason, packet): the 113
+# names kept on 17 December that it renamed. Its names entered above, through reconcile2.tsv; its keys are the only
+# ones with two second checks, one of the decision of 17 December and one of its own.
+REREAD = {r['key']: r for r in table(W2 + '/data/reread-changes.tsv', ['key', 'new_name', 'confidence', 'reason', 'packet'])}
+bykey = {d['key']: b for b, d in dec.items()}
+for k, r in REREAD.items():
+    if k not in bykey: issues.append(('reread', 'unknown key', k, ''))
+    if r['confidence'] not in ('high', 'medium', 'low') or not r['reason']: issues.append(('reread', 'malformed answer', k, r['confidence']))
+# ---- coverage: the decisions are the items that were read, no fewer, and each has its second check. A packet that is
+# gone with its list of keys is found here, where the packets themselves cannot tell.
+if len(dec) != ITEMS: issues.append(('merge', 'not the number of items that were read', str(len(dec)), f'expected {ITEMS}'))
+for d in dec.values():
+    n = nchk[d['key']]; want = 2 if d['key'] in REREAD else 1
+    if n == 0: issues.append(('merge', 'decision without a second check', d['key'], ''))
+    elif n != want: issues.append(('merge', 'not the number of second checks expected', d['key'], f'{n}, expected {want}'))
+# ---- whose confidence: that of the reading whose proposal the final name is. The first reader's confidence stands
+# for the first reader's name (kept or new). Where the second reading's name is the final one, its confidence is taken.
+# A name set by the second check or by a reconciliation has no reader's stated confidence: `reviewed`.
+for d in dec.values():
+    if d['new'] == d['first']: stats['confidence: the first reader\'s'] += 1; continue
+    rr = REREAD.get(d['key']); d['conf1'] = d['conf']
+    if rr and d['new'] == rr['new_name']: d['conf'] = rr['confidence']; stats['confidence: the second reading\'s'] += 1
+    else: d['conf'] = 'reviewed'; stats['confidence: none stated (reviewed)'] += 1
+    if d['conf'] != d['conf1']: stats['confidence: differs from the first reader\'s'] += 1
 # ---- the copy of the framework inside the Zilber-Pink namespace follows the original
 COPY = 'ArithmeticProofFramework.subgroupInProof.'
 for b, d in list(dec.items()):
     if b.startswith(COPY):
         o = b[len(COPY):]
         if o in dec and dec[o]['new'] != d['new']:
-            issues.append((d['pid'], 'copy follows the original', d['key'], d['new'] + ' -> ' + dec[o]['new'])); d['new'] = dec[o]['new']; d['why'] = dec[o]['why']; stats['copy follows original'] += 1
+            issues.append((d['pid'], 'copy follows the original', d['key'], d['new'] + ' -> ' + dec[o]['new'])); d['new'] = dec[o]['new']; d['why'] = dec[o]['why']; d['conf'] = dec[o]['conf']; stats['copy follows original'] += 1
         elif o in pre and pre[o][0] != d['new']: issues.append((d['pid'], 'copy differs from December name of the original', d['key'], pre[o][0]))
 new_pre = dict(pre); kept2 = {}; reason2 = {}
 for b, d in dec.items():

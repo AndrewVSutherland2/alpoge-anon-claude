@@ -417,7 +417,7 @@ its declarations.
      is about it, with that object in its statement; lying in a namespace, project or file called after the
      result is not enough. 1,350 were renamed and 951 kept. The 341 machine-made names that the review of
      17 December had kept were read again by the same rule, and 113 of them were renamed. A second reader
-     checked all of these decisions, changed 211 names and corrected 510 descriptions.
+     checked all of these decisions, changed 211 names and corrected 513 descriptions.
    * **File names.** 165 files were still named with one of the words of the review of 17 December without
      being named after a declaration that carries it. Each was read by two readers: 135 were renamed after what
      they contain and 30 kept their name. That list had been drawn up before the machine-made names above were

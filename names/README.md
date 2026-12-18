@@ -59,6 +59,11 @@ such names still mentioned a reviewed word after the change, were read, and are 
 `Project 12: as in the other projects` (16: see `scoped.tsv` above). Four declarations and one namespace in files that no proof file
 imports were renamed too; they are in no index, so they have no row here, and
 [`tools/inherited-words/unbuilt-renames.tsv`](../tools/inherited-words/unbuilt-renames.tsv) lists them.
+`confidence` is the confidence (`high`, `medium` or `low`) stated by the reader whose name the row has; for a name
+that is kept, that the word is true of the item. Of the rows of step 5, 86 have a name given by the second reading of
+18 December and carry that reading's confidence. `reviewed` stands where the name was set in review and no reader
+stated a confidence for it: in step 4 the names of the first review, in step 5 the 273 names that the second check, or
+the decision taken after it, put in place of the first reader's. The column is empty for names that follow a rule.
 `differs_between_projects` is empty when the declaration reads the same in every project that has it; otherwise it
 gives the groups of projects that share one version (for example `14 projects | zeros`). The descriptions are
 editorial summaries, written and checked against the source by Claude readers; they are not the authors', and the
