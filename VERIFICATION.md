@@ -242,7 +242,8 @@ compiling them is what checks the result. Twice that found references which went
 been renamed, to a declaration that itself lives in such a file, and had kept the namespace's earlier word:
 
 * on 16 December, three lines:
-  `14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinLSeries.lean` (line 8),
+  `14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinLSeries.lean` (line 8; the file is now
+  `RayClassGRHOfERH.lean`),
   `15-zilber-pink/src/P/FlatIntegralEstimates/SignTypeTables/TendstoFilterGt.lean` (line 16) and
   `15-zilber-pink/src/P/GaloisGaussianGeometry/BaseGeometryExistence/FullCardIdentity.lean` (line 15);
 * on 17 December, after the review of inherited words renamed the namespace now called `ClassFieldTheory`, nine
@@ -256,8 +257,10 @@ The renaming tool now resolves such references itself, all of them are part of t
 files, with every file of projects 14 and 15 compiled.
 
 The declarations that these 137 library files themselves declare are in no record of Lean's builds of the proof
-files, so they were not among the declarations named in step 4 or reviewed in step 5 of
-[How this edition was made](README.md#how-this-edition-was-made): they keep the dictionary's words.
+files, so they were not among the declarations named in step 4 or reviewed on 17 December in step 5 of
+[How this edition was made](README.md#how-this-edition-was-made). On 18 December the twelve of their 528
+declarations whose machine-made name mentions a published result or one of the 480 reviewed words were read, and
+four were renamed; the others keep the dictionary's words.
 
 ## History
 

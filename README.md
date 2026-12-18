@@ -34,8 +34,10 @@ development is a code such as `w911996` or `P.M00010`; those archives are kept u
 * an interactive explorer lets you start from any of the 41 statements and browse everything its proof depends
   on: <https://math.mit.edu/~drew/alpoge-anon-claude/explorer/> (its files are in [`explorer/`](explorer/)).
 
-Every project was built, and every proof checked by several independent checkers, from this repository's files;
-all checks pass (see [Verification](#verification)).
+Every project was built, and every proof checked by several independent checkers, from this repository's files as
+they stood on 17 December; all of those checks pass (see [Verification](#verification)). **Draft of 18 December:
+the names changed since then (step 5 of [How this edition was made](#how-this-edition-was-made)) have not yet
+been built and checked. The verification will be repeated on the present files.**
 
 ## Contents
 
@@ -291,7 +293,7 @@ imports.
 > **Draft of 18 December 2026, for review.** The names changed on 18 December (see
 > [How this edition was made](#how-this-edition-was-made), step 5) have not yet been built and checked. What
 > follows describes the verification of 17 December, of the tree before those changes; it will be repeated. The
-> explorer's data is also that of 17 December until then.
+> explorer's data and the outputs in [`tools/extras/`](tools/extras/) are also those of 17 December until then.
 
 Every project was built from this repository's files, and every proof checked by several independent checkers:
 con-leche and con-ron (each also comparing the proof against the published statement), nanoda, Lean's default and

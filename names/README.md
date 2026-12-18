@@ -97,4 +97,5 @@ name of a definition in its 16th line and twice in its 61st.
 **`unimported-files.tsv`** (154 rows). Columns `project`, `file`. The Lean files that no proof file imports. Lean
 recorded no references for them in the builds from which the names were applied, so the final names were applied
 to them from the text alone. See [`VERIFICATION.md`](../VERIFICATION.md#files-that-no-proof-file-imports) for how
-they are built and checked.
+they are built and checked. [`tools/check_unimported.py`](../tools/check_unimported.py) recomputes the list from the
+`import` lines of `projects/` and compares it with this table (`--write` writes it).

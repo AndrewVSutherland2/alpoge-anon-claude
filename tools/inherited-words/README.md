@@ -21,7 +21,7 @@ from the release and the tables in `names/` alone.
 | `remap.sh` | the four steps above in order |
 | `rename.py`, `run_project.py` | step 4's per-file renamer, extended: local names, section labels and one local notation; where Lean ends an identifier; continuation lines; and, in files that no proof file imports, qualified references into other such files |
 | `regen.sh`, `patch_unbuilt2.py`, `shape.py`, `apply_tree.sh` | regenerate all projects from the tree before the final renaming; the one remaining correction in a file that no proof file imports (`unbuilt-fixes.tsv`); the check that every changed line differs only in identifier words; copy into the repository |
-| `gen_names2.py` | writes `names/renames.tsv` and `names/final-modules.tsv` and copies the records of replacements to `names/occurrences/` |
+| `gen_names2.py` | writes `names/renames.tsv` and `names/final-modules.tsv` and copies the records of replacements to `names/occurrences/`; after it, `tools/check_unimported.py --write` rewrites `names/unimported-files.tsv` for the new file names |
 | `cascade_scan.py` | where files outside `projects/` mention a name or path that changed |
 | `orig_names_final2.py`, `edited_final2.py` | for the explorer: the release name of every constant of a build of the new tree (with the check that each corresponds to exactly one constant of the build of the edited release), and the final paths of the edited files |
 
