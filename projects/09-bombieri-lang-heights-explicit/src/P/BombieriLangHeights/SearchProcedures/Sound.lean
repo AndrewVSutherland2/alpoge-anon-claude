@@ -92,8 +92,8 @@ lemma isAdicCompleteIdeal_3 (hC : SearchProcedureMvPolynomialCondition) (hD : Pr
     · obtain ⟨L, hL1Impl, hL2⟩ := existsNilCons_4 matrixInProof_72 (fun ρ' (U : SearchProcedure) =>
           ev N U ρ = 0 ∧ (good ρ' → ¬ ev N U ρ' = 0)) fun ρ' _ => by
         by_cases h' : good ρ'
-        · obtain ⟨U, extInProof, hU2Impl⟩ := hsep ρ ρ' h.1 h.2 h'
-          exact ⟨U, extInProof, fun _ => hU2Impl⟩
+        · obtain ⟨U, extInProof, argumentInProof_197⟩ := hsep ρ ρ' h.1 h.2 h'
+          exact ⟨U, extInProof, fun _ => argumentInProof_197⟩
         · exact ⟨[], valueEqZero_943 N ρ, fun h'' => absurd h'' h'⟩
       refine ⟨L, fun _ U hU => ?_, fun ρ' hLamBound_4 hg => ?_⟩
       · obtain ⟨_, _, h1, _⟩ := hL1Impl U hU

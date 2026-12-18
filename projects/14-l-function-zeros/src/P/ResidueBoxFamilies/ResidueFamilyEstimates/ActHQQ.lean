@@ -74,22 +74,22 @@ theorem comapZMod {σ : Type} [Fintype σ] [DecidableEq σ] {Q Q' : ℕ} [NeZero
   dsimp only [FamilyOperations.comap, FamImpl.comap, ShiftedCoefficientFamilies.evalIdentity_2, FamilyOperations.restrictImpl]
   by_cases hU : ∃ U' : MixedSampleSpace → (σ → ZMod Q'), IsUniformLocal (pairVariables X U')
   · obtain ⟨U', hU'⟩ := hU
-    have hU2Impl : IsUniformLocal (pairVariables (fun o => zMod_251 σ Q (X o)) (fun o => zMod_251 σ Q' (U' o))) :=
+    have argumentInProof_197 : IsUniformLocal (pairVariables (fun o => zMod_251 σ Q (X o)) (fun o => zMod_251 σ Q' (U' o))) :=
       FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply ((zMod_251 σ Q).prodCongr (zMod_251 σ Q'))) _ hU'
-    rw [FamilyOperations.pushIdentity _ _ _ hU2Impl, FamilyOperations.pushIdentity _ _ _ hU', unfoldMemSetOfEqGt (zMod_251 σ Q).injective]
+    rw [FamilyOperations.pushIdentity _ _ _ argumentInProof_197, FamilyOperations.pushIdentity _ _ _ hU', unfoldMemSetOfEqGt (zMod_251 σ Q).injective]
     congr 1
     dsimp only [ShiftedCoefficientFamilies.famZMod_10, ShiftedCoefficientFamilies.zModLift, FamilyOperations.famZMod_5, FamilyOperations.comap, FamImpl.comap, pairVariables]
     rw [spanEqZero_22, xIdentity, eqIffGt (zMod_251 σ Q').injective U']
     congr 2
     funext o α
     simp [zMod_251, ShiftedCoefficientFamilies.zMod_23, ShiftedCoefficientFamilies.polynomialIdentityGt_2, ArtinLSeries.Filter.revAevalIdentity, ShiftedCoefficientFamilies.lift, zMod_2]
-  · have hU2Impl : ¬ ∃ U : MixedSampleSpace → (σ × Fin 1 → ZMod Q'), IsUniformLocal (pairVariables (fun o => zMod_251 σ Q (X o)) U) := by
+  · have argumentInProof_197 : ¬ ∃ U : MixedSampleSpace → (σ × Fin 1 → ZMod Q'), IsUniformLocal (pairVariables (fun o => zMod_251 σ Q (X o)) U) := by
       rintro ⟨U, hNormLeExp⟩
       exact hU ⟨fun o => (zMod_251 σ Q').symm (U o),
         FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply ((zMod_251 σ Q).prodCongr (zMod_251 σ Q')).symm) _ hNormLeExp⟩
     change FamilyOperations.submoduleInProof_145 _ (fun o => zMod_251 σ Q (X o)) = FamilyOperations.submoduleInProof_145 _ X
     unfold FamilyOperations.submoduleInProof_145
-    rw [dif_neg hU2Impl, dif_neg hU]
+    rw [dif_neg argumentInProof_197, dif_neg hU]
 
 theorem powBoundInProof_1606 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {x : ℝ} (hx : 1 ≤ 5000 * x) : (10 : ℝ) ≤ sc.T ^ x := by
   have hx0 : 0 ≤ x := by linarith

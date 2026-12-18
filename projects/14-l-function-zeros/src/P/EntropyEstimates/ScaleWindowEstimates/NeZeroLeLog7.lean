@@ -225,7 +225,7 @@ theorem neZeroLeLog_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
       (cardOfBijectiveCardCongrGt (Finite.injective_iff_bijective.mp hInjectiveIdentity_14)) _ hU
     have h2 := FamilyOperations.comapGt FamilyOperations.toFunInvFunMap _ h1
     exact FamilyOperations.comapGt FamilyOperations.toFunInvFunMap _ h2
-  have hU2Impl : IsUniformLocal (fun o =>
+  have argumentInProof_197 : IsUniformLocal (fun o =>
       zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o)) := by
     have h1 := FamilyOperations.comapGt
       (cardOfBijectiveCardCongrGt (Finite.injective_iff_bijective.mp hinj2)) _ hU
@@ -244,7 +244,7 @@ theorem neZeroLeLog_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
       _ ≤ ∑ α : matrixInProof_2 κ m, eventProbability (fun o => N ≤ ((X₀ o).2 α).val + N₁) := sumBound_169 _
       _ ≤ ∑ _α : matrixInProof_2 κ m, (N₁ : ℝ) / N := Finset.sum_le_sum fun α _ => addBound_548 (hξ α)
       _ = τ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have hd := hmodImpl _ _ extInProof hU2Impl τ inlInProof_57 hτ1 hpr
+  have hd := hmodImpl _ _ extInProof argumentInProof_197 τ inlInProof_57 hτ1 hpr
   refine (distBound _ _ _ _).trans ?_
   rw [dist_self, add_zero]
   exact hd.trans (subalgebraBound hT.1 hcard inlInProof_57 hτ2 hS0 hST)

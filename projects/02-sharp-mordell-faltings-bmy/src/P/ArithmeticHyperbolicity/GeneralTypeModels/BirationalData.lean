@@ -156,8 +156,8 @@ theorem integralInProof_4 (i : SectionsConesFramesSeparatesData) (s : Birational
   have baseFieldInProof_3 : CharZeroModelCondition_15 := s.baseFieldInProof_3 discrete qMemAlgebraMap valueIdentity expand arithmeticCondition_97 order
     arithmeticCondition_88
   have implicitInProof : ModelPrimeSpectrumCondition := s.implicitInProof
-  have langInProof : CharZeroMvPolynomialCondition_7 := s.logPluriForm_isRegularOn
-  have arithmeticCondition_57 : CharZeroModelCondition_10 := s.arithmeticCondition_57 i.baseFieldInProof_10 discrete chain langInProof
+  have argumentInProof_198 : CharZeroMvPolynomialCondition_7 := s.logPluriForm_isRegularOn
+  have arithmeticCondition_57 : CharZeroModelCondition_10 := s.arithmeticCondition_57 i.baseFieldInProof_10 discrete chain argumentInProof_198
   have baseFieldInProof_7 : IntermediateFieldModelCondition_2 := s.baseFieldInProof_7
   have baseField : FractionRingSubalgebraOpensCarrier := s.baseField i.baseFieldInProof_10 baseFieldInProof_7
   have arithmeticCondition_101 : CharZeroModelCondition_23 := s.arithmeticCondition_101 i.baseFieldInProof_4 centre refine

@@ -214,11 +214,17 @@ for w in sorted(LU['loc'], key=lambda w: (w.lower(), w)):
     if w in KEEP_LOCAL: continue
     local[w] = f'argumentInProof_{nxt}'; nxt += 1
 # words of the pass of 18 Dec that are also local names (data/localuses3.pkl, from a scan like the first): they take the
-# next numbers, so that the local words of 17 Dec keep theirs. `hU2Impl` reads as a hypothesis name and stays.
+# next numbers, so that the local words of 17 Dec keep theirs. The scan covers the words of renamed fields too: a
+# word that is both a renamed field and a local name must be handled as a local name where a proof binds it.
 l3 = W2 + '/data/localuses3.pkl'; local3 = {}
 if os.path.exists(l3):
+    fixed = {}                                         # assignments already made (data/local3-assign.tsv) stay
+    if os.path.exists(W2 + '/data/local3-assign.tsv'):
+        fixed = {r['word']: r['local_name'] for r in csv.DictReader(open(W2 + '/data/local3-assign.tsv'), delimiter='\t')}
+        for w, v in fixed.items(): local[w] = local3[w] = v
+        nxt = max([nxt] + [int(v.rsplit('_', 1)[1]) + 1 for v in fixed.values()])
     for w in sorted(pickle.load(open(l3, 'rb'))['loc'], key=lambda w: (w.lower(), w)):
-        if w in local or w in KEEP_LOCAL or w == 'hU2Impl': continue
+        if w in local or w in KEEP_LOCAL: continue
         local[w] = local3[w] = f'argumentInProof_{nxt}'; nxt += 1
 # project-12 words used as local names in project 12: they read as the same local does in the other projects
 gp = W2 + '/data/scoped12-general.pkl'; local12 = {}

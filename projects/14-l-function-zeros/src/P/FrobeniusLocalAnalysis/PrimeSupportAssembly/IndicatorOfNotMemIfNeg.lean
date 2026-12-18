@@ -334,8 +334,8 @@ theorem finrankBoundKey {r : ℕ} (hr : (r : ℝ) ≤ E.Z ^ 3) (X : MixedSampleS
     (H : MixedSampleSpace → expIdentity E.w.D (E.localResolutionData r)) (h : IsUniformLocal (fun o => (X o, H o))) : IsUniformLocal (E.zModIdentity_15 r X H) := by
   haveI : NeZero (E.P ^ r) := ⟨pow_ne_zero _ E.p.1.P.prop.ne_zero⟩
   have htop := topEqSubmoduleSize E hr
-  have hU2Impl := finrankBound_14 E hr X H h
-  obtain ⟨hu, -⟩ := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.zModIdentity_15 (E.finrankBound r X) H hU2Impl
+  have argumentInProof_197 := finrankBound_14 E hr X H h
+  obtain ⟨hu, -⟩ := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.zModIdentity_15 (E.finrankBound r X) H argumentInProof_197
   have key : ∀ (N : ℕ) [NeZero N], N = E.P ^ r * E.localResolutionData r →
       IsUniformLocal (fun o (j : E.w.D) => ((((E.finrankBound r X o j).val + E.P ^ r * (H o j).val : ℕ)) : ZMod N)) := by
     intro N _ hN

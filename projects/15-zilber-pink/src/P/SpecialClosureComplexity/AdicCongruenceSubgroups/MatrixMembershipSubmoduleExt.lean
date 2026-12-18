@@ -233,10 +233,10 @@ theorem matrixMembershipSubmoduleExt [PureShimuraBounds.T.Sc] (matrixMembership 
       (fun y _ hyr => htbImpl.2.inlIdentity hyr (mul_nonneg (_root_.zpow_nonneg (by positivity) _) hB0) kInProof) hu
     rwa [_root_.inv_inv] at this
   have hb2 : b ≤ b ^ (RangeStepCondition_2 + (submoduleExt + 1)) := le_self_pow₀ hb1 (by omega)
-  have hU2Impl := (hCUImpl n L ℚ_[l] (subIffIdeal l) (b ^ (RangeStepCondition_2 + (submoduleExt + 1))) (mulLeMulOfNonnegRight_5 hok hb2) V (-d.x) (b ^ (RangeStepCondition_2 + (submoduleExt + 1))) isNilpotentInProof_22
+  have argumentInProof_197 := (hCUImpl n L ℚ_[l] (subIffIdeal l) (b ^ (RangeStepCondition_2 + (submoduleExt + 1))) (mulLeMulOfNonnegRight_5 hok hb2) V (-d.x) (b ^ (RangeStepCondition_2 + (submoduleExt + 1))) isNilpotentInProof_22
     (subringInProof_228 hSubringIdentity_24 hb2) hVs hNegMemIdentity_2 (pow_nonneg hb0Impl _) le_rfl).2
-  obtain ⟨-, hChartIdentity_2, hHUInProof_2, -, -, -⟩ := hU2Impl _ hU'
-  obtain ⟨-, hHV1_13, -, hHV1_14, -, -⟩ := hU2Impl _ hHUInProof_2
+  obtain ⟨-, hChartIdentity_2, hHUInProof_2, -, -, -⟩ := argumentInProof_197 _ hU'
+  obtain ⟨-, hHV1_13, -, hHV1_14, -, -⟩ := argumentInProof_197 _ hHUInProof_2
   have hV1 : matrixInProof_25 (subIffIdeal l) (b ^ submoduleExt_9 RangeStepCondition_2 submoduleExt prodMapInProof) (T⁻¹ * u' * T).1 :=
     matrixInProof_574 (by rw [submoduleExt_9, ← powIdentity_420]; exact hChartIdentity_2) (one_le_pow₀ hb1)
   have hV1' : matrixInProof_25 (subIffIdeal l) (b ^ submoduleExt_9 RangeStepCondition_2 submoduleExt prodMapInProof) (T⁻¹ * u' * T)⁻¹.1 :=

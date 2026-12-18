@@ -87,7 +87,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   obtain ⟨c₂, hs2Impl⟩ := transvectionInProof_6 ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)
   obtain ⟨c₃, hEquivIdentity⟩ := hfacts ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)
   refine ⟨max (max c₁ c₂) (max c₃ 10), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ P m e e₃ e'' U R D o δ δ₁ Λ e₀ v hx hS extInProof hU2Impl hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hOLePow
+  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ P m e e₃ e'' U R D o δ δ₁ Λ e₀ v hx hS extInProof argumentInProof_197 hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hOLePow
     hmn hLogIdentity_85 hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 hP logHeightLeNum hAlgebraMapIffValuation hupImpl hValueNonneg_23 heInProof_2 hValueNonneg_51 hPowBound_116 hmodImpl hExpIdentity_2 he'' hMulEqBy_100
   have hS1 : MetricSpaceCountablePolynomialDep ce c₁ C₁ B x carrierInProof_13 Θ sc h η (Fintype.card σ) := hS.mono hx (by simp) (by simp) le_rfl
   have hS2 : MetricSpaceCountablePolynomialDep ce c₂ C₂ B x carrierInProof_13 Θ sc h η (Fintype.card σ) := hS.mono hx (by simp) (by simp) le_rfl
@@ -142,7 +142,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   have hPowEqHmono_11 : t ≤ t ^ 100 := by simpa using hmono 1 100 (by norm_num)
   have htT : t ^ 100 ≤ sc.T := by rw [tendstoFilter_6]; exact hmono 100 100000 (by norm_num)
   have hPowEqLeTrans_73 : Θ ≤ sc.T := by linarith
-  rw [hA] at extInProof hU2Impl
+  rw [hA] at extInProof argumentInProof_197
   have hPowEqBy_393 : sc.T ^ 4 ≤ (2 : ℝ) ^ sc.n := by
     rw [← Real.log_le_log_iff (by positivity) (by positivity), Real.log_pow, Real.log_pow]
     have := Real.log_two_gt_d9

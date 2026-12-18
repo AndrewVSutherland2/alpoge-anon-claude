@@ -28,7 +28,7 @@ theorem hmarkedConstantH : FinrankConditionCutOutInWeight_8 := by
     rw [e1, finrank_bot] at h1
     rw [e2, finrank_bot] at h2
     omega
-  obtain ⟨extInProof, hU2Impl⟩ := hinj U le_rfl
+  obtain ⟨extInProof, argumentInProof_197⟩ := hinj U le_rfl
   have hle1 : U.map (LinearMap.fst k F F') ≤ X.R 2 0 := Submodule.map_le_iff_le_comap.mpr
     fun u hu => (hJImpl.le hu).1
   have hle2 : U.map (LinearMap.snd k F F') ≤ X'.R 2 0 := Submodule.map_le_iff_le_comap.mpr
@@ -36,7 +36,7 @@ theorem hmarkedConstantH : FinrankConditionCutOutInWeight_8 := by
   obtain ⟨E, hE, hRealBound_6, hLamBoundIdentity⟩ := hB k F X (U.map (LinearMap.fst k F F')) c hle1
     (by rw [argumentInProof_140, extInProof]; omega) (by rw [argumentInProof_140]; omega)
   obtain ⟨E', hEImpl, hHELinearMap, hHELinearMap_2⟩ := hB k F' X' (U.map (LinearMap.snd k F F')) c hle2
-    (by rw [hConstantHGenus, hU2Impl]; omega) (by rw [hConstantHGenus]; omega)
+    (by rw [hConstantHGenus, argumentInProof_197]; omega) (by rw [hConstantHGenus]; omega)
   have h1 := hO k F X (U.map (LinearMap.fst k F F')) (U.map (LinearMap.fst k F F')) c E hle1 le_rfl
     (by rw [argumentInProof_140, extInProof]; omega) (by rw [argumentInProof_140]; omega) hE (by rw [extInProof]; omega) hRealBound_6 hLamBoundIdentity
   rw [show U.map (LinearMap.fst k F F') ^ 95 * U.map (LinearMap.fst k F F') ^ 5 =
@@ -45,7 +45,7 @@ theorem hmarkedConstantH : FinrankConditionCutOutInWeight_8 := by
   obtain ⟨V, hVU, E₁, hV, hCoeffMemExpBound, hSizeBoundHE, hFinrankIdentity_14⟩ := sizeBound hS a U ((2 : ℤ) • X.K + 0) E' hJImpl ha hle1 hEImpl
   have hV2 := (hinj V hVU).2
   have h2 := hO k F' X' (U.map (LinearMap.snd k F F')) (V.map (LinearMap.snd k F F')) c E' hle2
-    (Submodule.map_mono hVU) (by rw [hConstantHGenus, hU2Impl]; omega) (by rw [hConstantHGenus]; omega) hFinrankIdentity_14
+    (Submodule.map_mono hVU) (by rw [hConstantHGenus, argumentInProof_197]; omega) (by rw [hConstantHGenus]; omega) hFinrankIdentity_14
     (by rw [hV2]; omega) hHELinearMap hHELinearMap_2
   rw [← linearMapIdentity_18, ← linearMapIdentity_18, ← linearMapIdentity_17, hConstantHGenus] at h2
   have hT : (V ^ 95 * U ^ 5 : Submodule k (F × F')) ≤ U ^ 100 := by

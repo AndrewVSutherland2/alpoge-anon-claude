@@ -104,9 +104,9 @@ theorem zModBound_20 {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ
     rw [div_le_iff₀ (hq0Impl α)]; linarith [hm α]
   have hBMemRoots : ∀ α, (m : ℝ) / Q α ≤ τ / 10 := fun α =>
     (div_le_div_of_nonneg_left (by positivity) (hq0Impl α) (hqQ α)).trans (hbq α)
-  obtain ⟨F, F', K, K', hU2Impl, hA, hX⟩ :=
+  obtain ⟨F, F', K, K', argumentInProof_197, hA, hX⟩ :=
     ArithmeticCondition.addBound_100 hU (m := m) (fun α => (hSubalgebraEqBy_14 α).trans (hValCastOfLt_3 α)) hSubalgebraEqBy_14
-  obtain ⟨tagInProof_11, hFMemSubmoduleDep_2, hI⟩ := indepIff.1 hU2Impl
+  obtain ⟨tagInProof_11, hFMemSubmoduleDep_2, hI⟩ := indepIff.1 argumentInProof_197
   have hP : IsUniformLocal (pairVariables F F') := indepIff.2 ⟨ExportDependsOnTheory.submoduleSubmoduleHA tagInProof_11, ExportDependsOnTheory.submoduleSubmoduleHA hFMemSubmoduleDep_2,
     hI.mono (ExportDependsOnTheory.submoduleInjective F K) (ExportDependsOnTheory.submoduleInjective F' K')⟩
   have hw : ∀ α, eventProbability (fun o => Q α ≤ (A o α).val + (X o α).val) ≤ τ / 2 := by

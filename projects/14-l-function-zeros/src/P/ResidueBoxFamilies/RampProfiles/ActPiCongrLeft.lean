@@ -149,9 +149,9 @@ theorem subringGt_18 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' 
     have hG : ∀ k, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ k) := fun k =>
       castGtOfApply (a := b) (d.apply_symm_apply k) (hGInProof (d.symm k)) (hG' (d.symm k))
     have hU := s.upper ζ₁ hG
-    have hU2Impl := actComap_2 (boxInProof_23 d q) (boxInProof_23 d q₁) (act' := zMod_2) (fun _ _ => rfl) hU
+    have argumentInProof_197 := actComap_2 (boxInProof_23 d q) (boxInProof_23 d q₁) (act' := zMod_2) (fun _ _ => rfl) hU
     rw [hcard]
-    refine xInProof (fun X hX => ?_) hU2Impl
+    refine xInProof (fun X hX => ?_) argumentInProof_197
     have hfunImpl : (fun k : σ => (ζ₁ k).toFamImpl) = fun k => (hGInProof (d.symm k)).toFamImpl := by
       funext k
       exact castIdentity_55 (a := b) (d.apply_symm_apply k) (hGInProof (d.symm k))

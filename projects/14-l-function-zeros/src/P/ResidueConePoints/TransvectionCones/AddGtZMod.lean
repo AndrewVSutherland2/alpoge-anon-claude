@@ -77,8 +77,8 @@ theorem addGt_76 (F₀ : Fin (r + 1) × ν → MixedSampleSpace → D → ZMod (
       · simp only [hΦ, dif_pos x.2]
       · simp only [hΦ, dif_pos x.2]
       · simp only [hΦ, dif_neg x.2]
-  have hU2Impl : IsUniformLocal (Φ ∘ fun o => ((fun x => F₀ x o, fun x => Q x o), T o)) := LevelLift.equivOfBijective hAevalEqDerivation hb
-  exact IsUniformLocal.computableGt (E' := fun o => (Φ ((fun x => F₀ x o, fun x => Q x o), T o)).2) hU2Impl
+  have argumentInProof_197 : IsUniformLocal (Φ ∘ fun o => ((fun x => F₀ x o, fun x => Q x o), T o)) := LevelLift.equivOfBijective hAevalEqDerivation hb
+  exact IsUniformLocal.computableGt (E' := fun o => (Φ ((fun x => F₀ x o, fun x => Q x o), T o)).2) argumentInProof_197
 
 theorem addGtZMod (F₀ : Fin (r + 1) × ν → MixedSampleSpace → D → ZMod (p ^ n))
     (Q : Fin (r + 1) × ν → MixedSampleSpace → D → Fin (q₁ / p ^ n)) {T : MixedSampleSpace → Θ}

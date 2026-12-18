@@ -48,7 +48,7 @@ theorem powerSeriesCastRingHom {β : ℕ → ℤ} {f : ℂ → ℂ}
 
 theorem powerSeriesNeZero_3 (qParamInProof_5 : InjectiveCountableCondition) (U : Fin 2 → ℂ → ℂ) (b' : Fin 2 → ℕ → ℤ)
     (extInProof : ∀ i, ∀ q : ℂ, ‖q‖ < 1 → HasSum (fun n : ℕ ↦ (b' i n : ℂ) * q ^ n) (U i q))
-    (hU2Impl : ∀ i, ∀ (γ : SL(2, ℤ)) (τ : ℍ), U i (Function.Periodic.qParam 1 (γ • τ : ℍ)) =
+    (argumentInProof_197 : ∀ i, ∀ (γ : SL(2, ℤ)) (τ : ℍ), U i (Function.Periodic.qParam 1 (γ • τ : ℍ)) =
       ((γ 1 0 : ℤ) * (τ : ℂ) + (γ 1 1 : ℤ)) ^ 12 * U i (Function.Periodic.qParam 1 τ))
     (naturalInProof_47 : ∀ (D : ℕ) (c : Fin (D + 1) → ℂ), c ≠ 0 →
       {q : ℂ | ‖q‖ < 1 ∧ ∑ k, c k * U 0 q ^ (k : ℕ) * U 1 q ^ (D - k) = 0}.Countable)
@@ -94,7 +94,7 @@ theorem powerSeriesNeZero_3 (qParamInProof_5 : InjectiveCountableCondition) (U :
   have hQParam_8 : ∀ i, ∀ (σ : SL(2, ℤ)) (τ : ℍ), P i (σ • τ) =
       ((σ 1 0 : ℤ) * (τ : ℂ) + (σ 1 1 : ℤ)) ^ (12 * D) * P i τ := by
     intro i σ τ
-    simp only [hP, hU2Impl, Finset.mul_sum]
+    simp only [hP, argumentInProof_197, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     have hk : (k : ℕ) + (D - k) = D := Nat.add_sub_cancel' (Nat.lt_succ_iff.mp k.is_lt)
     have hj : ∀ j : ℂ, j ^ (12 * D) = j ^ (12 * (k : ℕ)) * j ^ (12 * (D - k)) := fun j ↦ by
@@ -125,7 +125,7 @@ theorem addIdentity_930 (M : ℕ) (τ : ℍ) :
 theorem powLeLog_32 (hSLeSubmoduleCompletion : AnalyticOnNhdMetricCondition_3) (hEqInProof_38 : PowerSeriesCardCondition_2)
     (qParamInProof_5 : InjectiveCountableCondition) (C : ℝ) (U : Fin 2 → ℂ → ℂ) (b' : Fin 2 → ℕ → ℤ)
     (extInProof : ∀ i, ∀ q : ℂ, ‖q‖ < 1 → HasSum (fun n : ℕ ↦ (b' i n : ℂ) * q ^ n) (U i q))
-    (hU2Impl : ∀ i, ∀ (γ : SL(2, ℤ)) (τ : ℍ), U i (Function.Periodic.qParam 1 (γ • τ : ℍ)) =
+    (argumentInProof_197 : ∀ i, ∀ (γ : SL(2, ℤ)) (τ : ℍ), U i (Function.Periodic.qParam 1 (γ • τ : ℍ)) =
       ((γ 1 0 : ℤ) * (τ : ℂ) + (γ 1 1 : ℤ)) ^ 12 * U i (Function.Periodic.qParam 1 τ))
     (hNormLeExp : ∀ i, ∀ Y : ℝ, 0 < Y → Y ≤ 1 → ∀ q : ℂ, ‖q‖ ≤ exp (-2 * π * Y) → ‖U i q‖ ≤ C / Y ^ 12)
     (naturalInProof_47 : ∀ (D : ℕ) (c : Fin (D + 1) → ℂ), c ≠ 0 →
@@ -264,7 +264,7 @@ theorem powLeLog_32 (hSLeSubmoduleCompletion : AnalyticOnNhdMetricCondition_3) (
     (by rw [hcard]; exact hAddEqMulDivLe) hS1 hOneLeMatrix hcoefImpl
   have hane : (∑ x, c x • a x) ≠ 0 := by
     rw [ha]
-    exact powerSeriesNeZero_3 qParamInProof_5 U b' extInProof hU2Impl naturalInProof_47 w u b hu hw hb m D γ hinj c hc0
+    exact powerSeriesNeZero_3 qParamInProof_5 U b' extInProof argumentInProof_197 naturalInProof_47 w u b hu hw hb m D γ hinj c hc0
   obtain ⟨F, hF⟩ : ∃ F : ℂ → ℂ, F = fun q ↦ ∑ x, (c x : ℂ) * f x q := ⟨_, rfl⟩
   have hMatrixEqBy_51 : SummablePowerSeriesCondition_2 (matrixInProof_20 * (∑ x, c x • a x).map (Int.castRingHom ℂ)) F := by
     have h := SummablePowerSeriesCondition_2.mprInProof Finset.univ (fun x ↦ c x • (matrixInProof_20 * (a x).map (Int.castRingHom ℂ)))
@@ -294,7 +294,7 @@ theorem powLeLog_32 (hSLeSubmoduleCompletion : AnalyticOnNhdMetricCondition_3) (
       exact hinv τ
     have hU' : ∀ i, U i (Function.Periodic.qParam 1 (matrixDetFinTwo M • τ : ℍ)) =
         ((M : ℂ) * τ + 1) ^ 12 * U i (Function.Periodic.qParam 1 τ) := fun i ↦ by
-      rw [hU2Impl i (matrixDetFinTwo M) τ, addIdentity_930]
+      rw [argumentInProof_197 i (matrixDetFinTwo M) τ, addIdentity_930]
     simp only [hΦ, hg, hu', hU', Finset.mul_sum]
     refine Finset.sum_congr rfl fun x _ ↦ ?_
     have hk : (x.2 : ℕ) + (D - x.2) = D := Nat.add_sub_cancel' (Nat.lt_succ_iff.mp x.2.is_lt)
@@ -397,7 +397,7 @@ end CorollariesCondition_42
 
 theorem hCMax : CorollariesCondition_42 := by
   intro hSLeSubmoduleCompletion hEqInProof_38 hLP scaleInProof_5 qParamInProof_5
-  obtain ⟨C, U, b', extInProof, hU2Impl, hNormLeExp, naturalInProof_47⟩ := hLP
+  obtain ⟨C, U, b', extInProof, argumentInProof_197, hNormLeExp, naturalInProof_47⟩ := hLP
   obtain ⟨C', hC'⟩ := powLeLog_26 (max C 1)
   refine ⟨C', fun M w hM hw hinv m γ hinj ↦ ?_⟩
   obtain ⟨u, b, hu, hwu, hb⟩ := hw
@@ -439,7 +439,7 @@ theorem hCMax : CorollariesCondition_42 := by
     B.differentiable.continuous.continuousOn
   refine hC' M m Y (log 3 + 2 * log m + 2 * log (max aevalIdentityEqArithmeticAction 1 ^ m * max MatrixEncardCondition 1 ^ m) +
     2 * Y * (m * log K₀)) 2 hM hY0Impl hHahnSeriesIdentity fun D hD ↦ ?_
-  exact CorollariesCondition_42.powLeLog_32 hSLeSubmoduleCompletion hEqInProof_38 qParamInProof_5 C U b' extInProof hU2Impl hNormLeExp naturalInProof_47 M hM w u b hu hwu hb
+  exact CorollariesCondition_42.powLeLog_32 hSLeSubmoduleCompletion hEqInProof_38 qParamInProof_5 C U b' extInProof argumentInProof_197 hNormLeExp naturalInProof_47 M hM w u b hu hwu hb
     hinv m hm γ hinj B A hB0 hA hAB Y hY0Impl hHahnSeriesIdentity K₀ hK₀ hK (max aevalIdentityEqArithmeticAction 1) (max MatrixEncardCondition 1)
     (le_max_right _ _) (le_max_right _ _)
     (fun q hq ↦ (hSA q (mem_closedBall_zero_iff.mpr hq)).trans (le_max_left _ _))

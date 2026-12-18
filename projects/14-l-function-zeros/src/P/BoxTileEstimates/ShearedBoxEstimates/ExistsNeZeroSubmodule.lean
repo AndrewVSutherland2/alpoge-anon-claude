@@ -141,9 +141,9 @@ theorem existsNeZeroSubmodule_3 (c₁ : ℕ) :
       invFun := fun V => (fun α => V.1 α - ((V.2 α).val : ZMod (Q α)), V.2)
       left_inv := fun V => Prod.ext (funext fun α => by simp [zMod_2]) rfl
       right_inv := fun V => Prod.ext (funext fun α => by simp [zMod_2]) rfl }
-  have hU2Impl : IsUniformLocal (pairVariables ElimInlCondition Z) := ExportDependsOnTheory.submoduleIndep hU eqv
+  have argumentInProof_197 : IsUniformLocal (pairVariables ElimInlCondition Z) := ExportDependsOnTheory.submoduleIndep hU eqv
   obtain ⟨-, hZu, hIndepIdentity_4⟩ := indepIff.1 hU
-  obtain ⟨hBuImpl, -, hBZ⟩ := indepIff.1 hU2Impl
+  obtain ⟨hBuImpl, -, hBZ⟩ := indepIff.1 argumentInProof_197
   have locInProof_66 : IsUniformLocal (submoduleZMod_34 e Z) := GaloisConjugateShifts.SumComplSumCongrTheory.posGt_5 N (elimInr_18 e) hinj (fun β o => Z o β) hZu
   have hbasisInl : IsUniformLocal (submoduleZMod_34 e ElimInlCondition) := GaloisConjugateShifts.SumComplSumCongrTheory.posGt_5 Q (elimInr_18 e) hinj (fun β o => ElimInlCondition o β) hBuImpl
   have hIndepIdentity_147 : Indep (submoduleZMod_34 e Z) (submoduleZMod_34 e B') :=

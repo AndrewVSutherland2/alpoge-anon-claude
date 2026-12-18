@@ -122,7 +122,7 @@ theorem evalDistinct (h : 1 ≤ H) (g : subringInProof_17 2) (G : SubfieldWittVe
     (p : ∀ y : SubmoduleSubringCarrier 2, (∀ i, S H e (y i)) → S H m (eval y A) ∧ ∀ i, S H m (g.eNNRealIdentity y i)) : ∃ V, intermediateFieldAlgebraicNumbers_2 (2 * k) V ∧
       homogeneousComponentEqBind V ≤ (((k + 1) * (k + 1) + (e + 1) ^ 3) ^ 2 * (2 * k * m + (m + e * e) + 1) : ℕ) * H ∧ A ∣ g.pull V := by
   classical
-  obtain ⟨ν, hNeInProof_2, hLeAddLeftIdentity⟩ : ∃ ν : Fin (k + 1) × Fin (k + 1) → Fin 3 →₀ ℕ, ν.Injective ∧ ∀ u, ∑ i, ν u i = 2 * k :=
+  obtain ⟨ν, argumentInProof_195, hLeAddLeftIdentity⟩ : ∃ ν : Fin (k + 1) × Fin (k + 1) → Fin 3 →₀ ℕ, ν.Injective ∧ ∀ u, ∑ i, ν u i = 2 * k :=
     ⟨fun u => Finsupp.equivFunOnFinite.symm ![u.1, u.2, 2 * k - u.1 - u.2],
       fun u u' z => Prod.ext (Fin.ext (DFunLike.congr_fun z 0)) (Fin.ext (DFunLike.congr_fun z 1)), fun u => by
         have := u.1.2
@@ -133,7 +133,7 @@ theorem evalDistinct (h : 1 ≤ H) (g : subringInProof_17 2) (G : SubfieldWittVe
   have hm : ∀ u, (monomial (ν u) (1 : AlgebraicClosureCarrier)).IsHomogeneous (2 * k) := fun u =>
     isHomogeneous_monomial _ ((Finsupp.degree_eq_sum _).trans (hLeAddLeftIdentity u))
   have cf : ∀ (c : _ → AlgebraicClosureCarrier) u, (∑ u, c u • monomial (ν u) (1 : AlgebraicClosureCarrier)).coeff (ν u) = c u := fun c u => by
-    simp [coeff_sum, coeff_monomial, hNeInProof_2.eq_iff]
+    simp [coeff_sum, coeff_monomial, argumentInProof_195.eq_iff]
   have isHomogeneousIdentity := fun (c : _ → AlgebraicClosureCarrier) u (n : c u ≠ 0) => SubfieldWittVectorCondition.totalDegreeEqM (A := ∑ u, c u • monomial (ν u) (1 : AlgebraicClosureCarrier))
     (.sum _ _ _ fun u _ => (homogeneousSubmodule _ AlgebraicClosureCarrier _).smul_mem _ (hm u)) fun z => n (by rw [← cf c u, z]; simp)
   have pl : ∀ c : _ → AlgebraicClosureCarrier, ∑ u, c u • g.pull (monomial (ν u) 1) = g.pull (∑ u, c u • monomial (ν u) 1) := fun c => by

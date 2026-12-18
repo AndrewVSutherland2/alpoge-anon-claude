@@ -266,7 +266,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (c₀ : ℕ) : ∃ c : ℕ, ∀ (w :
         invFun := fun f => (f (Sum.inl ()), f (Sum.inr ()))
         left_inv := fun p => rfl
         right_inv := fun f => by funext x; cases x <;> rfl }
-    have hU2Impl : IsUniformLocal (fun o (α : Unit ⊕ Unit) => Sum.elim (fun (_ : Unit) => E₆) (fun (_ : Unit) => E₂) α o) := by
+    have argumentInProof_197 : IsUniformLocal (fun o (α : Unit ⊕ Unit) => Sum.elim (fun (_ : Unit) => E₆) (fun (_ : Unit) => E₂) α o) := by
       have := submoduleIndep hp q2Impl
       convert this using 2 with o
       funext α
@@ -318,7 +318,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (c₀ : ℕ) : ∃ c : ℕ, ∀ (w :
       rw [ht]
       have h0 : (0 : ℝ) ≤ (S ^ 20)⁻¹ := by positivity
       linarith
-    refine ⟨fun _ => E₆, fun _ => E₂, ⟨hU2Impl, fun α => ?_⟩, ?_⟩
+    refine ⟨fun _ => E₆, fun _ => E₂, ⟨argumentInProof_197, fun α => ?_⟩, ?_⟩
     · cases α with
       | inl _ => exact hSubmoduleEqBy_34
       | inr _ => exact hSubmoduleEqBy_20

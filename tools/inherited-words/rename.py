@@ -583,6 +583,10 @@ class FileRenamer:
                 w = mm.group(1); a, b = mm.start(1), mm.end(1)
                 nl = getattr(self, 'tags', {}).get(w)
                 if nl is None or nl == w or is_cov(ln, a, b): continue
+                wm = WITH.search(line)
+                if wm and mm.start() >= wm.start(1) and '=>' not in line[mm.end():]:
+                    # `rcases h with a | w`: an alternative of a pattern (a local name), not the tag of a case arm
+                    log.append(('pattern-alternative', ln + 1, w, nl)); continue
                 covered[ln].append((a, b))
                 put(ln, a, b, nl, 'case-tag'); log.append(('case-tag', ln + 1, w, nl))
         self.out_field = {w: dict(c) for w, c in seen_field.items()}

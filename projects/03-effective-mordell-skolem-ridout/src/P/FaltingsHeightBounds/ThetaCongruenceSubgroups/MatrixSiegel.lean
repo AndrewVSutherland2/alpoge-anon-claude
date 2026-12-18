@@ -172,7 +172,7 @@ private lemma symplecticGroupMembership_9 {δ : Matrix (Fin g ⊕ Fin g) (Fin g 
   have h0 : ∀ i j, (2 : ℤ) ∣ (0 : Matrix (Fin g) (Fin g) ℤ) i j := fun i j => by simp
   have h2 : ∀ (B : Matrix (Fin g) (Fin g) ℤ) i j, (2 : ℤ) ∣ (2 • B) i j := fun B i j => by
     simp [Matrix.smul_apply]
-  rcases h with ⟨B, hB, rfl⟩ | ⟨B, hB, rfl⟩ | ⟨U, hU, hU2Impl, rfl⟩
+  rcases h with ⟨B, hB, rfl⟩ | ⟨B, hB, rfl⟩ | ⟨U, hU, argumentInProof_197, rfl⟩
   · exact ⟨SymplecticGroup.fromBlocks_mem_iff.2
       ⟨by simp, by simp [hB.eq, (Commute.ofNat_right B 2).eq], by simp⟩,
       fromBlocksInProof_6 h1 (h2 B) h0 h1⟩
@@ -182,14 +182,14 @@ private lemma symplecticGroupMembership_9 {δ : Matrix (Fin g ⊕ Fin g) (Fin g 
   · have hinv : U * U⁻¹ = 1 := mul_nonsing_inv _ hU
     exact ⟨SymplecticGroup.fromBlocks_mem_iff.2 ⟨by simp, by simp, by
       rw [← transpose_mul, mul_eq_one_comm.1 hinv]; simp⟩,
-      fromBlocksInProof_6 hU2Impl h0 h0 (matrixMapMul_6 hU hU2Impl)⟩
+      fromBlocksInProof_6 argumentInProof_197 h0 h0 (matrixMapMul_6 hU argumentInProof_197)⟩
 
 private lemma exists_thetaMultiplierSq_of_generator (hT : MatrixIsSymmCondition_6)
     (hL : MatrixIsSymmCondition_5) (hU : MatrixIsUnitCondition_3)
     {δ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (h : MatrixIsSymmCondition_7 δ) :
     ∃ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ ∧ ∃ s : ℂ, ExpMatrixCondition δ τ s ∧
       s ^ 2 = toBlocksDet δ * (matrixInProof_87 δ τ).det := by
-  rcases h with ⟨B, hB, rfl⟩ | ⟨B, hB, rfl⟩ | ⟨U, hdetImpl, hU2Impl, rfl⟩
+  rcases h with ⟨B, hB, rfl⟩ | ⟨B, hB, rfl⟩ | ⟨U, hdetImpl, argumentInProof_197, rfl⟩
   · obtain ⟨τ, hτ, s, hs, hvImpl⟩ := hT g B hB
     refine ⟨τ, hτ, s, hs, ?_⟩
     rw [hvImpl, toBlocksIdentity_6, toBlocks_fromBlocks₂₂, det_one]
@@ -198,7 +198,7 @@ private lemma exists_thetaMultiplierSq_of_generator (hT : MatrixIsSymmCondition_
     refine ⟨τ, hτ, s, hs, ?_⟩
     rw [hvImpl, toBlocksIdentity_6, toBlocks_fromBlocks₂₂, det_one]
     simp [arithmeticAbelianHeights_155]
-  · obtain ⟨τ, hτ, s, hs, hvImpl⟩ := hU g U hdetImpl hU2Impl
+  · obtain ⟨τ, hτ, s, hs, hvImpl⟩ := hU g U hdetImpl argumentInProof_197
     refine ⟨τ, hτ, s, hs, ?_⟩
     rw [hvImpl, toBlocksIdentity_6, toBlocks_fromBlocks₂₂, det_transpose]
     have hm : U.det * (U⁻¹).det = 1 := by rw [← det_mul, mul_nonsing_inv _ hdetImpl, det_one]

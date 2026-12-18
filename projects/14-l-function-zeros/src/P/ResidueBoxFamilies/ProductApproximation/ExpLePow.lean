@@ -74,7 +74,7 @@ theorem expLePow_22 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInPro
   refine ⟨((6 * (60 / β + 1) + 11 + 2 * logBound_706) + C₁ * ((60 / β + 1) + 2) * (logBound_706 + 1) + 2 +
       C₃ * (1 + (C₁ + 2))) + 600, c₁ + 6 * c₂ + 18 * c₃ + 700 * c₄ + diagonalInProof_6 + 2000000 + ⌈C₁⌉₊ + ⌈C₃⌉₊,
     by linarith, ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η r Φ _ _ _ finiteIndexInProof_18 k₀ eq eq₁ E D R o ν U δ δ₁ aInProof_5 hx hS hN hLeTransIdentity_8 hNeZeroIffExists_11 hX s ζ hζ valuationAlgebraMap_5 extInProof hU2Impl
+  intro B x carrierInProof_13 Θ w sc h η r Φ _ _ _ finiteIndexInProof_18 k₀ eq eq₁ E D R o ν U δ δ₁ aInProof_5 hx hS hN hLeTransIdentity_8 hNeZeroIffExists_11 hX s ζ hζ valuationAlgebraMap_5 extInProof argumentInProof_197
     hR0Impl hRBound_2 hONonneg_2 ho hrn heInProof hValueNonneg hδ hValueNonneg_65 hδ₁ hε0 hSubMemPow hE0 hE hD0 hDLeMul_2 hD realInProof_32 hν hEqBound_3 hdiff hlo isNilpotentInProof_21
   set c := c₁ + 6 * c₂ + 18 * c₃ + 700 * c₄ + diagonalInProof_6 + 2000000 + ⌈C₁⌉₊ + ⌈C₃⌉₊ with hCEqAdd
   set IsDomainHenselianLocalRingCondition := (6 * (60 / β + 1) + 11 + 2 * logBound_706) + C₁ * ((60 / β + 1) + 2) * (logBound_706 + 1) + 2 +
@@ -153,7 +153,7 @@ theorem expLePow_22 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInPro
     MetricSpaceCountablePolynomialDep.pow hx (by norm_num) hCardEqBy_169 (MetricSpaceCountablePolynomialDep.mono (c := c) hx (by omega) (by omega) le_rfl hS)
   have hCardIdentity_157 : MetricSpaceCountablePolynomialDep ce c₄ hSqrt_40 B x carrierInProof_13 (Θ ^ 700) sc h η (Fintype.card (SubringOrderExponentTestData Φ β r × Fin N)) :=
     MetricSpaceCountablePolynomialDep.pow hx (by norm_num) hWDvdN (MetricSpaceCountablePolynomialDep.mono (c := c) hx (by omega) (by omega) le_rfl hS)
-  obtain ⟨hSubmoduleBound_4, hLogIdentity_95, hPowLeQ_3, hUbImpl, weierstrassPInProof_15, hSubmodulePolynomial, hUt⟩ := RpowNegOneLeLogIffExpLeTheory.mulLeAdd_22 hΘ hPowEqLeTrans_24 extInProof hU2Impl
+  obtain ⟨hSubmoduleBound_4, hLogIdentity_95, hPowLeQ_3, hUbImpl, weierstrassPInProof_15, hSubmodulePolynomial, hUt⟩ := RpowNegOneLeLogIffExpLeTheory.mulLeAdd_22 hΘ hPowEqLeTrans_24 extInProof argumentInProof_197
   obtain ⟨-, hsupp⟩ := hsup (w := w) (m := r) hx hCardIdentity_133 hN.hValueNonpos hX hrn hUt
   have hX1 : 1 ≤ Real.exp (-(k₀ * η)) := by
     apply Real.one_le_exp

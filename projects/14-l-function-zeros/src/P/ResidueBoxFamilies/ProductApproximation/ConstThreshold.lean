@@ -65,7 +65,7 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   obtain ⟨cF, hcF⟩ := hF ce (le_trans (le_max_left _ _) hce)
   obtain ⟨cS, hcSImpl⟩ := hS ce (le_trans (le_max_right _ _) hce)
   refine ⟨max (max cF cS) (constThreshold countableMvPolynomial FiniteDimensionalStarCondition C₁ C₂ C₃ C₄), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η β r Φ _ _ _ finiteIndexInProof_18 k₀ eq eq₁ e' e₂ D R o ν matrixE U δ δ₁ hx hSt hN hLeTransIdentity_8 hβ hX s extInProof hU2Impl hR0Impl hRBound_2
+  intro B x carrierInProof_13 Θ w sc h η β r Φ _ _ _ finiteIndexInProof_18 k₀ eq eq₁ e' e₂ D R o ν matrixE U δ δ₁ hx hSt hN hLeTransIdentity_8 hβ hX s extInProof argumentInProof_197 hR0Impl hRBound_2
     hD0 hDLeMul_2 hONonneg_2 hOLePow hrn heq hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 realInProof_32 hPowLeMul_3 hMulBound_42 he1 he2Impl hExpIdentity_2 hBijectiveKerEqSpanEq
   have hMonoIdentity_69 := hSt.mono hx (le_trans (le_max_left cF cS) (le_max_left _ _)) le_rfl le_rfl
   obtain ⟨hByIdentity, -, -, hDisjointUnionIdentity, hLtOfMulLtMulLeft, hMaxEqBy_2, hCardLeR, hErrBound, hPowBound_3, -⟩ := hcF hx hMonoIdentity_69
@@ -181,7 +181,7 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     rw [Finset.prod_const, Finset.card_univ, Real.log_pow, hLogIdentity_346]; exact hP1
   have hLogEqBy_53 : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (((2 ^ eq : ℕ) : ℕ) : ℝ)) ≤ sc.T ^ (1 / 2000 : ℝ) := by
     rw [Finset.prod_const, Finset.card_univ, Real.log_pow, hLogIdentity_346]; exact hP2
-  obtain ⟨hN1, hN2, hPowBound_4, extInProof_11, extInProof_19, hPowEqLeTrans_9, extInProof_21⟩ := b.logBound extInProof hU2Impl heq hCardEqStep_2
+  obtain ⟨hN1, hN2, hPowBound_4, extInProof_11, extInProof_19, hPowEqLeTrans_9, extInProof_21⟩ := b.logBound extInProof argumentInProof_197 heq hCardEqStep_2
   have invLeInv : ParWidthFactorialBoundTestData countableMvPolynomial carrierInProof_13 w sc h η β r Φ k₀ (eq * Real.log 2) (3 * sc.n * Real.log sc.Y) U
       (3 * sc.n * Real.log sc.Y) (sc.T ^ (1 / 1000 : ℝ)) (r * Real.log (8 * Real.exp (-(k₀ * η))) + sc.n)
       δ δ₁ o (sc.T ^ (-(1 / 2 : ℝ))) (sc.T ^ (1 / 100 : ℝ)) :=

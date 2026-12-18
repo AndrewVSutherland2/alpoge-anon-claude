@@ -14,7 +14,7 @@ theorem centerInvariant (hvImpl : v ∈ mvPowerSeries g) {L : ℝ} (hL : (siegel
     ∃ Z : ℝ, (n ≠ 0 → L ≤ Z) ∧ ∑ i, |(n i : ℝ)| ≤ Z ∧ (∀ j, L * |(n j : ℝ)| * matrixInProof_43 v j j ^ 2 ≤ Z ^ 3) ∧
       13 * Z ≤ ∑ i, ∑ j, kkImpl L a n i j * matrixInProof_43 v i j ∧ ∀ i j, siegelSetConst g ^ 2 * |kkImpl L a n i j| ≤ L ^ 2 * Z ∧
         siegelSetConst g ^ 2 * (|kkImpl L a n i j| * min (matrixInProof_43 v i i) (matrixInProof_43 v j j) ^ 2) ≤ Z ^ 5 := by
-  obtain ⟨hNeInProof_2, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
+  obtain ⟨argumentInProof_195, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
   have yp := matrixPos_11 hvImpl
   have spanUniv_3 : ∀ i j, matrixInProof_43 v i j = matrixInProof_43 v j i := fun i j => congrArg im (symIdentity_16 v i j)
   have hq : ∑ i, matrixInProof_43 v i i * (n i : ℝ) ^ 2 ≤ siegelSetConst g * ∑ i, (n i : ℝ) * ∑ j, matrixInProof_43 v i j * n j := by
@@ -80,7 +80,7 @@ theorem centerInvariant (hvImpl : v ∈ mvPowerSeries g) {L : ℝ} (hL : (siegel
         ((le_of_eq (by ring)).trans (mul_le_mul_of_nonneg_right hL q2Impl))
       rw [mul_left_comm]
       refine mul_le_mul_of_nonneg_left ?_ (by linarith)
-      nlinarith [mul_le_mul_of_nonneg_right hPowIdentity_77 S0, mul_le_mul_of_nonneg_right hLeAddLeftIdentity S0, mul_le_mul_of_nonneg_right hNeInProof_2 S0]
+      nlinarith [mul_le_mul_of_nonneg_right hPowIdentity_77 S0, mul_le_mul_of_nonneg_right hLeAddLeftIdentity S0, mul_le_mul_of_nonneg_right argumentInProof_195 S0]
     · rw [show kkImpl L a n i j * y i j = L * (L * (n i * (y i j * n j)) + a i * n j * y i j + a j * n i * y i j) by
         unfold kkImpl; ring]
       exact mul_le_mul_of_nonneg_left (by linarith [spanUniv_3 i j ▸ c2 i j, c2 j i]) (by linarith)
@@ -123,7 +123,7 @@ theorem prodBound_35 {f : Fin g → ℂ} {w : Fin g → ℝ} {E : ℝ} (h : ∀ 
 theorem nonnegativeBoundNonnegative : ProdSymCondition := by
   intro g Λ a b l hΛ ha hl v hvImpl
   classical
-  obtain ⟨hNeInProof_2, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
+  obtain ⟨argumentInProof_195, hLeAddLeftIdentity⟩ := nonnegativeBound_4 g
   have hL : (siegelSetConst g : ℝ) ^ 4 ≤ Λ := (pow_le_pow_right₀ (by linarith) (by norm_num)).trans
     (show (siegelSetConst g : ℝ) ^ 16 ≤ Λ by exact_mod_cast (nonnegativeBound_6 g).2.2.2.trans hΛ)
   have L2 : 2 * (siegelSetConst g : ℝ) ≤ Λ := le_trans (by nlinarith) ((pow_le_pow_right₀ (by linarith) (show 2 ≤ 4 by norm_num)).trans hL)

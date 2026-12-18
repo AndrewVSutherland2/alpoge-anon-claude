@@ -59,7 +59,7 @@ theorem colLeSpan (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodul
       rw [map_add, map_add, map_smul, map_smul, e2, castInProof_3, castInProof_3, this]), ← addMemIsUnitNonsingInvIff _ _ (mvPolynomialPolynomial_3 h f), inv_mul_cancel, isUnitOneDiagonal, intermediateFieldEqTop_5]
   have SubmoduleEvalCondition : 3 ≤ R := le_trans (by omega) (show 65536 ≤ R from b)
   obtain ⟨ν, hν⟩ : ∃ ν : ℕ, ν = (B + q) * (m ^ 2 * (R ^ 5 * (1 + 2 * R ^ 7))) + R := ⟨_, rfl⟩
-  have hNeInProof_2 := (Nat.le_add_right _ R).trans hν.ge
+  have argumentInProof_195 := (Nat.le_add_right _ R).trans hν.ge
   have hLeAddLeftIdentity := (Nat.le_add_left R _).trans hν.ge
   have sp : ∀ (a : D.subMembership 1) x, (m : ℝ) • continuousLinearMapProj_2 r x ∈ Submodule.span ℝ (Set.range fun u => matrixInProof_33 (A a u)) := fun a x => by
     obtain ⟨c, e⟩ := vEqCardIdentity P (arithmeticAction a.1⁻¹ x)
@@ -77,7 +77,7 @@ theorem colLeSpan (s4Impl : SiegelModularVarieties.ContainsSpecialLinearSubmodul
         rw [show instValuationSubringMax D (arithmeticAction a y) (InvariantKernel.cardIdentity_2 (a.1.1 *ᵥ P.1ᵀ i)) = instValuationSubringMax D y (InvariantKernel.cardIdentity_2 (P.1ᵀ i)) by
           rw [cardIdentityCast]; exact PureShimura.InvariantKernel.A.Is.instValuationSubringMax (m := D.mem) (m' := D.mem) ⟨(idealIdentityIdentity a.1).1, idealIdentityIdentity_3 (auImpl a)⟩ y _, Rat.cast_natCast] at b2Impl
         refine ⟨b1Impl, b2Impl.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hP i) (sq_nonneg _)) (by positivity)).trans
-          (by exact_mod_cast hNeInProof_2)), ?_⟩
+          (by exact_mod_cast argumentInProof_195)), ?_⟩
         show _ * matrixInProof_33 (algebraMapEqSingle S _) * _ ∈ _
         rw [z.hR, mul_smul_comm, smul_mul_assoc, aevalIff_3 h fx f]
         exact sp a _

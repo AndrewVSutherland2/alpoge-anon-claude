@@ -1116,16 +1116,16 @@ theorem mEqAlgebraMap_2 (p : ℕ) [Fact p.Prime] {F : Type} [Field F] [Algebra (
     ∃ (ν : PadicAlgCl p) (m : ℕ), ν ≠ 0 ∧ (c = 0 → m = 0) ∧
       g * h / (algebraMap (PadicAlgCl p) F ν * z ^ m) ∈ detLog z c η ∧
       algebraMap (PadicAlgCl p) F ν * z ^ m / (g * h) ∈ detLog z c η := by
-  obtain ⟨hNeInProof_2, m1, h1, hm1, a1, b1Impl⟩ := hg
+  obtain ⟨argumentInProof_195, m1, h1, hm1, a1, b1Impl⟩ := hg
   obtain ⟨hLeAddLeftIdentity, prodEqMul, h2, hm2Impl, a2, b2Impl⟩ := hh
-  refine ⟨hNeInProof_2 * hLeAddLeftIdentity, m1 + prodEqMul, mul_ne_zero h1 h2, fun hc => by simp [hm1 hc, hm2Impl hc], ?_, ?_⟩
-  · have e : g * h / (algebraMap (PadicAlgCl p) F (hNeInProof_2 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul)) =
-        g / (algebraMap (PadicAlgCl p) F hNeInProof_2 * z ^ m1) *
+  refine ⟨argumentInProof_195 * hLeAddLeftIdentity, m1 + prodEqMul, mul_ne_zero h1 h2, fun hc => by simp [hm1 hc, hm2Impl hc], ?_, ?_⟩
+  · have e : g * h / (algebraMap (PadicAlgCl p) F (argumentInProof_195 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul)) =
+        g / (algebraMap (PadicAlgCl p) F argumentInProof_195 * z ^ m1) *
           (h / (algebraMap (PadicAlgCl p) F hLeAddLeftIdentity * z ^ prodEqMul)) := by
       rw [map_mul, pow_add, div_mul_div_comm]; ring
     rw [e]; exact mulMemDetLog p a1 a2
-  · have e : algebraMap (PadicAlgCl p) F (hNeInProof_2 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul) / (g * h) =
-        algebraMap (PadicAlgCl p) F hNeInProof_2 * z ^ m1 / g *
+  · have e : algebraMap (PadicAlgCl p) F (argumentInProof_195 * hLeAddLeftIdentity) * z ^ (m1 + prodEqMul) / (g * h) =
+        algebraMap (PadicAlgCl p) F argumentInProof_195 * z ^ m1 / g *
           (algebraMap (PadicAlgCl p) F hLeAddLeftIdentity * z ^ prodEqMul / h) := by
       rw [map_mul, pow_add, div_mul_div_comm]; ring
     rw [e]; exact mulMemDetLog p b1Impl b2Impl

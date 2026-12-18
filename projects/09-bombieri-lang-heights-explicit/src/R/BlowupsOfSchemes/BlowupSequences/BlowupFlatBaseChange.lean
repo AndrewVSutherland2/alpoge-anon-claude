@@ -60,7 +60,7 @@ theorem IsLocallyGeneratedByNonZeroDivisor.comap_of_flat {X Y : Scheme.{u}} {D :
   obtain ⟨V, hyV, hVleImpl⟩ :=
     exists_affineOpen_mem_le y (f ⁻¹ᵁ (U : X.Opens))
       (show y ∈ f ⁻¹ᵁ (U : X.Opens) from hxU)
-  have hU2Impl : IsAffineOpen (U : X.Opens) := U.2
+  have argumentInProof_197 : IsAffineOpen (U : X.Opens) := U.2
   have hV2 : IsAffineOpen (V : Y.Opens) := V.2
   have hflatImpl : (Scheme.Hom.appLE f (U : X.Opens) (V : Y.Opens) hVleImpl).hom.Flat := by
     apply AlgebraicGeometry.Scheme.Hom.flat_appLE <;> assumption

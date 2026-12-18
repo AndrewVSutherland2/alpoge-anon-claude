@@ -49,7 +49,7 @@ theorem updateIdentity_12 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (h : �
   | inf u => exact AsymptoticsUpdateTheory.infIdentity_3 W hn h hZImpl hNeInProof hP hw
 
 private theorem finIdentity_6 (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSubringInProof.fin u).SubringLamCondition R) (hd : 0 < (valuationSubringInProof.fin u).depth R) {σ : Type}
-    [Fintype σ] [DecidableEq σ] {V : σ → submoduleProjectiveVarieties} {v} (hV : R.LocMeasureCondition_2 V v) {α γ ξ : σ} (hNeInProof_3 : α ≠ γ) (hNeInProof_15 : α ≠ ξ)
+    [Fintype σ] [DecidableEq σ] {V : σ → submoduleProjectiveVarieties} {v} (hV : R.LocMeasureCondition_2 V v) {α γ ξ : σ} (argumentInProof_196 : α ≠ γ) (hNeInProof_15 : α ≠ ξ)
     (hNeInProof_21 : ξ ≠ γ) (hξ : v ξ = fun i => v γ i + 2 * Real.log (R.J i))
     (h1 : ∀ᶠ i in (R.U : Filter ℕ), Real.log (u i) + Real.log (R.J i) ≤ v γ i)
     (h2 : ∀ᶠ i in (R.U : Filter ℕ), v γ i + Real.log (u i) + 5 * Real.log (R.J i) ≤ v α i)
@@ -63,7 +63,7 @@ private theorem finIdentity_6 (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSu
   have levels : ∀ l, subMembership (fun j => w (α, j)) l ≤ subMembership (fun j => w (ξ, j)) l := fun l => by simp only [argumentInProof_159, le_rfl]
   have one : ∀ᶠ i in (R.U : Filter ℕ), (1 : uniformOnInProof) i ≠ 0 := by simp
   have hUpdateIdentity_6 := AsymptoticsUpdateTheory.updateInProof hV hNeInProof_15 (χ := -1) (by simpa [hξ] using hLevels_5)
-  have hUpdateIdentity_7 := AsymptoticsUpdateTheory.updateInProof hV hNeInProof_3 (χ := coeffEqSupport u) (by simpa using hLevels_3)
+  have hUpdateIdentity_7 := AsymptoticsUpdateTheory.updateInProof hV argumentInProof_196 (χ := coeffEqSupport u) (by simpa using hLevels_3)
   set V₁ := Function.update V α (V α + (-1 : uniformOnInProof) • V ξ) with hV₁
   set V₂ := Function.update V α (V α + coeffEqSupport u • V γ) with hV₂
   have size₁ : R.MeasureUniformOnCondition ((1 : uniformOnInProof) • V α + (-1 : uniformOnInProof) • V ξ) (v α) := by simpa [hV₁] using hUpdateIdentity_6.addGtLog α
@@ -73,9 +73,9 @@ private theorem finIdentity_6 (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSu
   rw [one_smul] at evalEqZero_3
   set V₃ := Function.update V₁ ξ (V₁ ξ + coeffEqSupport u • V₁ γ) with hV₃
   have sum : (1 : uniformOnInProof) • V₃ α + (1 : uniformOnInProof) • V₃ ξ = V α + coeffEqSupport u • V γ := by
-    simp [hV₃, hV₁, hNeInProof_15, hNeInProof_15.symm, hNeInProof_3.symm]
+    simp [hV₃, hV₁, hNeInProof_15, hNeInProof_15.symm, argumentInProof_196.symm]
   have last : Function.update V₃ α (V α + coeffEqSupport u • V γ) = Function.update V₂ ξ (V₂ ξ + coeffEqSupport u • V₂ γ) := by
-    simp [hV₃, hV₁, hV₂, hNeInProof_15.symm, hNeInProof_3.symm, Function.update_comm hNeInProof_15]
+    simp [hV₃, hV₁, hV₂, hNeInProof_15.symm, argumentInProof_196.symm, Function.update_comm hNeInProof_15]
   have hUpdateIdentityIdentity := W.updateIdentity_2 V α ξ 1 (-1) w hNeInProof_15 (FamImpl.famInProof_2 hV).1 hV.cardCompTendsto (UltrafilterFilterAtTopUniformOnData.cGt 1)
     (UltrafilterFilterAtTopUniformOnData.cGt (-1)) one ⟨_, size₁⟩ levels
   have hUpdateIdentityIdentity_2 := W.updateIdentity_2 V₃ α ξ 1 1 w hNeInProof_15 evalEqZero_3.1 evalEqZero_3.2 (UltrafilterFilterAtTopUniformOnData.cGt 1) (UltrafilterFilterAtTopUniformOnData.cGt 1) one

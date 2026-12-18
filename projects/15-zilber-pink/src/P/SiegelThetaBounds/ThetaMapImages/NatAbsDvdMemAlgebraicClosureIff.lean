@@ -101,18 +101,18 @@ theorem degBoundInProof {κ : Type} [Fintype κ] {P : MvPolynomial κ ℂ} (h : 
   exact (Finset.card_le_card_of_injOn (t := Fintype.piFinset fun _ => Finset.range (X + 1)) (fun μ : κ →₀ ℕ => (μ : κ → ℕ))
     (fun μ m => Fintype.mem_piFinset.2 fun i => Finset.mem_range.2 (Nat.lt_succ_of_le ((monomial_le_degreeOf i m).trans
       ((degreeOf_le_totalDegree P i).trans h)))) fun _ _ _ _ e => DFunLike.coe_injective e).trans_eq (by simp)
-theorem subringFactorial (hX : SiegelOptimalBounds.IsLarge X) {N : ℕ} (inlInr_2 : 0 < N) (hNeInProof_2 : N * X.factorial ≤ E 1 X) (h : IsAlgebraicSubringCondition X z) :
+theorem subringFactorial (hX : SiegelOptimalBounds.IsLarge X) {N : ℕ} (inlInr_2 : 0 < N) (argumentInProof_195 : N * X.factorial ≤ E 1 X) (h : IsAlgebraicSubringCondition X z) :
     subringInProof_5 T ((N * X.factorial : ℕ) * z) (E 1 (E 1 (E 1 X))) := by
   obtain ⟨c, c0, c1, c2⟩ := cNeNatAbs_2 T hX h
   obtain ⟨d, hd⟩ := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 ((Nat.dvd_factorial (Int.natAbs_pos.2 c0) c1).mul_left N))
   have := c2.natDegreeNeEval (hX.E 1) c2 d 0 (le_trans (Nat.le_of_dvd (mul_pos inlInr_2 X.factorial_pos)
-    (Int.natCast_dvd_natCast.1 (Int.natAbs_dvd.2 (Dvd.intro_left c hd.symm)))) hNeInProof_2) (Nat.zero_le _)
+    (Int.natCast_dvd_natCast.1 (Int.natAbs_dvd.2 (Dvd.intro_left c hd.symm)))) argumentInProof_195) (Nat.zero_le _)
   rwa [Int.cast_zero, zero_mul, sub_zero, ← mul_assoc, ← Int.cast_mul, mul_comm d, ← hd, Int.cast_natCast] at this
 theorem algk (hX : SiegelOptimalBounds.IsLarge X) {κ : Type} [Fintype κ] (mvPolynomialBound_4 : Fintype.card κ ≤ X) {ξ : κ → L} {N : ℕ} (inlInr_2 : 0 < N) (submoduleMatrix : N ≤ X)
     (int : ∀ i, subringInProof_5 T (N * ξ i) X) (gp : ∀ a, subringInProof_5 T a (E 1 (E 1 (E 1 (E 1 X)))) → val ev a = 0 → a = 0) {j : L →+* ℂ}
     (hj : ∀ a, IsAlgebraic ℚ a → j a = val ev a) {P : MvPolynomial κ ℂ} (hP : matrixInProof_9 X P) (z : eval (fun i => val ev (ξ i)) P = 0) :
     eval (fun i => j (ξ i)) P = 0 := by
-  have hNeInProof_2 : N * X.factorial ≤ E 1 X := expIdentity_5 hX
+  have argumentInProof_195 : N * X.factorial ≤ E 1 X := expIdentity_5 hX
   have f1 : X.factorial ≤ E 1 X := expIdentity_5 hX
   have c1 : Fintype.card κ + (X + 1) ^ Fintype.card κ ≤ E 1 X := expIdentity_5 hX
   have l1 := rBound 1 X
@@ -130,7 +130,7 @@ theorem algk (hX : SiegelOptimalBounds.IsLarge X) {κ : Type} [Fintype κ] (mvPo
   have := centerInvariant (((hX.E 1).E 1).E 1) gp (w := Sum.elim ξ fun μ : P.support => y μ.1) (f := f)
     (by rw [Fintype.card_sum, Fintype.card_coe]; omega) (mul_pos inlInr_2 X.factorial_pos) (by omega) (Sum.forall.2 ⟨fun i => by
       rw [Nat.cast_mul, mul_right_comm]
-      exact (((int i).up 1).mul (hX.E 1) (subringInProof_168 (hX.E 1) f1)).up 1, fun μ => subringFactorial hX inlInr_2 hNeInProof_2 (y2 μ)⟩) (matrixInProof_46 f2 (c2.trans expLeNorm))
+      exact (((int i).up 1).mul (hX.E 1) (subringInProof_168 (hX.E 1) f1)).up 1, fun μ => subringFactorial hX inlInr_2 argumentInProof_195 (y2 μ)⟩) (matrixInProof_46 f2 (c2.trans expLeNorm))
     ((v _ fun μ => (hj _ (hRLeY μ)).symm.trans (y1Impl μ)).trans z)
   rw [← v j y1Impl, ← SubringClassBasTheory.aevalIdentity_56, this, map_zero]
 end

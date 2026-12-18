@@ -151,11 +151,11 @@ theorem castPosPosOfNeZero (hD : NumberFieldSmoothCurveCondition_39) : NumberFie
   obtain ⟨n, T, hT⟩ := hD F g _ hg hValuePos_3
   refine ⟨n, T, fun C hC hν => hT C hC fun l hl => ?_⟩
   obtain ⟨ν, h1, h2⟩ := hν l hl
-  have hNeInProof_2 : (1 : ℝ) ≤ ν := Nat.one_le_cast.2 (Nat.pos_of_ne_zero fun h => hl
+  have argumentInProof_195 : (1 : ℝ) ≤ ν := Nat.one_le_cast.2 (Nat.pos_of_ne_zero fun h => hl
     (le_antisymm (iInf₂_le 0 (castZeroNonposIffEqZero (by simpa [h] using h1))) bot_le))
   have a1 := ((FormsNcardCondition.genusInsert F C l (hC ▸ hg)).2.2 _ h1).trans (FormsNcardCondition.addBoundNonneg (hC ▸ hg) (by positivity)).2
   have a2 := mul_le_mul_of_nonneg_left a1 (show (0 : ℝ) ≤ 2 * g + 1 by positivity)
-  have a3 := mul_le_mul_of_nonneg_left hNeInProof_2 hValuePos_3.le
+  have a3 := mul_le_mul_of_nonneg_left argumentInProof_195 hValuePos_3.le
   refine ⟨_, h2, ?_⟩
   rw [div_eq_mul_inv] at a2 a3 ⊢
   push_cast

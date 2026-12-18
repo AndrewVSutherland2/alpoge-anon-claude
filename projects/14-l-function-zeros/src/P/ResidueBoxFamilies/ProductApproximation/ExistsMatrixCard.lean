@@ -86,7 +86,7 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   obtain ⟨cF, hF'⟩ := hF ce (le_trans (le_max_left _ _) hce)
   obtain ⟨cW, hW'⟩ := hW ce (le_trans (le_max_right _ _) hce)
   refine ⟨max cF (max cW cS), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η m h₀ e σ _ _ _ P D R o ε U hx hst epInProof_3 hmn extInProof hU2Impl hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow
+  intro B x carrierInProof_13 Θ w sc h η m h₀ e σ _ _ _ P D R o ε U hx hst epInProof_3 hmn extInProof argumentInProof_197 hR0Impl hRBound_2 hD0 isHomogeneousTotalDegree_4 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow
     hValueEqZero_24 hValueNonneg_56 hAddBound_20 s
   have hMonoIdentity_20 := hst.mono hx (le_max_left cF (max cW cS)) le_rfl le_rfl
   have hMonoIdentity_53 := hst.mono hx ((le_max_left cW cS).trans (le_max_right cF (max cW cS)))
@@ -162,7 +162,7 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
     calc 100 * t ^ 100 ≤ t * t ^ 100 := mul_le_mul_of_nonneg_right hLeTransIdentity_19 (pow_nonneg ht0Impl 100)
       _ = t ^ 101 := by ring
       _ ≤ t ^ 100000 := pow_le_pow_right₀ ht1Impl (by norm_num)
-  rw [hPowEqPowLePowRight_4] at extInProof hU2Impl
+  rw [hPowEqPowLePowRight_4] at extInProof argumentInProof_197
   obtain ⟨hj1, hj2, hj3Impl⟩ := LogbNonnegRpowLogbTheory.powLeLogb coefficientNormInProof
   set j := ⌈10 * Real.logb 2 sc.T⌉₊ with hJInvEqPow
   have hjn : 2 * (j : ℝ) * h₀ ≤ sc.n := by

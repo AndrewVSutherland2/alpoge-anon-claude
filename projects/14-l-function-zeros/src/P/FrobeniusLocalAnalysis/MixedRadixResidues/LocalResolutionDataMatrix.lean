@@ -159,10 +159,10 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     have hP : IsUniformLocal (fun ω => (X'' x ω, T' ω)) :=
       ExportDependsOnTheory.submoduleIndep hUn ((Equiv.prodCongr (Equiv.piSplitAt x (fun z => expIdentity E.w.D (q' z)))
         (Equiv.refl _)).trans (Equiv.prodAssoc _ _ _))
-    have hU2Impl : IsUniformLocal (fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), hMulEqZero_2 ω)) :=
+    have argumentInProof_197 : IsUniformLocal (fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), hMulEqZero_2 ω)) :=
       ExportDependsOnTheory.submoduleHASubmodule (E := X'' x) (E' := T') hP
     have hJs : E.LocalResolutionDataCondition (fun z : {z // z ≠ x} => X'' z.1) :=
-      ExportDependsOnTheory.submoduleSubmoduleHA (E := fun ω (z : {z // z ≠ x}) => X'' z.1 ω) (E' := hMulEqZero_2) hU2Impl
+      ExportDependsOnTheory.submoduleSubmoduleHA (E := fun ω (z : {z // z ≠ x}) => X'' z.1 ω) (E' := hMulEqZero_2) argumentInProof_197
     have hXs : ∀ z : {z // z ≠ x}, IsUniformLocal (X'' z.1) :=
       fun z => ((iffCardSubmoduleIndep (E := fun z : {z // z ≠ x} => X'' z.1)).1 hJs).1 z
     have hcard : Fintype.card {z // z ≠ x} + 1 = Fintype.card ν' := by
@@ -171,7 +171,7 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     have hcs : (Fintype.card {z // z ≠ x} : ℝ) ≤ E.Z ^ κ :=
       le_trans (by exact_mod_cast (by omega : Fintype.card {z // z ≠ x} ≤ Fintype.card ν')) hν'
     have hIH := ih (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1) (fun z => X'' z.1) (by omega) hcs
-      (fun z => hF z.1) hU2Impl
+      (fun z => hF z.1) argumentInProof_197
     have hT : ∀ z, lamInProof E.w E.sc E.matrixInProof_11 E.B m (a' z) :=
       fun z => ⟨(hF z).1, (hF z).2.1, E.g, E.logBound, E.hMulLeB, (hF z).2.2.2.1⟩
     set sumMemSubmodule_2 := E.spanUniv (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1) (fun z => X'' z.1) with hrestImpl
@@ -195,7 +195,7 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
       let elimInProof_4 : ∀ i, MixedSampleSpace → expIdentity E.w.D (Q i) := fun i =>
         Sum.rec (motive := fun i => MixedSampleSpace → expIdentity E.w.D (Q i)) (fun z => X'' z.1) (fun i => D i) i
       have hAD : IsUniformLocal (fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), (fun i => D i ω))) := by
-        have h1 := ExportDependsOnTheory.submoduleIndep hU2Impl (Equiv.prodAssoc _ _ _).symm
+        have h1 := ExportDependsOnTheory.submoduleIndep argumentInProof_197 (Equiv.prodAssoc _ _ _).symm
         exact ExportDependsOnTheory.submoduleSubmoduleHA (E := fun ω => ((fun z : {z // z ≠ x} => X'' z.1 ω), (fun i => D i ω)))
           (E' := fun ω (i : ι) => H i ω) h1
       have hLogLeAbcStatement : IsUniformLocal (fun o i => elimInProof_4 i o) := by

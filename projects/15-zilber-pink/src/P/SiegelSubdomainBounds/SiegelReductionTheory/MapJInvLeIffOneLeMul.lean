@@ -53,7 +53,7 @@ theorem totalDegreeEqZero (fractionRingAlgebraMap : SiegelModularVarieties.Submo
     have := inv_pos.2 ha
     have := inv_pos.2 (pow_pos m0 2)
     exact ⟨R, by linarith, k _ hc (by linarith), k _ ha (by linarith), k _ (pow_pos m0 2) (by linarith)⟩
-  refine ⟨2 * R ^ 3, Nat.cast_pos (α := ℝ).1 (by push_cast; positivity), fun σ hσ 𝒜 ν hNeInProof_2 h hs => ?_⟩
+  refine ⟨2 * R ^ 3, Nat.cast_pos (α := ℝ).1 (by push_cast; positivity), fun σ hσ 𝒜 ν argumentInProof_195 h hs => ?_⟩
   obtain ⟨δ, r⟩ := fractionRingAlgebraMap σ hσ
   have e := SiegelModularVarieties.MumfordTateBounds.T.toRIdentity zmultiplesInProof δ hσ
   obtain ⟨χ, x1, x2Impl⟩ : ∃ χ : idealMvPowerSeries_2 g → ℝ, (∀ i, χ (.inl i) = ((SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)⁻¹ ∧ χ (.inr i) = (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im) ∧
@@ -72,7 +72,7 @@ theorem totalDegreeEqZero (fractionRingAlgebraMap : SiegelModularVarieties.Submo
     have z := fun p => mul_nonneg (w.2.1 p).le (sq_nonneg (A' p.1 p.2))
     exact (Finset.single_le_sum (fun p _ => z p) (Finset.mem_univ (i, j))).trans ((le_mul_of_one_le_left
       (Finset.sum_nonneg fun p _ => z p) MatrixMvPolynomialCondition_3).trans (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left this R.cast_nonneg))
-  have hMulEqOneLeMulOfOneLeOfOneLe_11 : 1 ≤ R * ν := one_le_mul_of_one_le_of_one_le R1Impl hNeInProof_2
+  have hMulEqOneLeMulOfOneLeOfOneLe_11 : 1 ≤ R * ν := one_le_mul_of_one_le_of_one_le R1Impl argumentInProof_195
   have y1Impl : ∀ i, (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im ≤ R * ν := fun i => not_lt.1 fun lt => by
     refine (r.1.2.inv.diag_pos (i := i)).ne' ((congrFun (congrFun e (.inr i)) (.inl i)).trans (LinearMap.mem_ker (f := entryLinearMap ℝ ℝ
       (Sum.inr i) (Sum.inl i) ∘ₗ LinearMap.mulRight ℝ (matrixInProof_33 δ⁻¹.1) ∘ₗ LinearMap.mulLeft ℝ (matrixInProof_33 δ.1)).1 (Submodule.span_le.2 ?_ hs)))
@@ -86,7 +86,7 @@ theorem totalDegreeEqZero (fractionRingAlgebraMap : SiegelModularVarieties.Submo
       exact_mod_cast (one_le_sq_iff_one_le_abs _).2 (Int.one_le_abs (by exact_mod_cast z))
     nlinarith [mul_le_mul_of_nonneg_left z1Impl (mul_self_nonneg (SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)]
   have y2 : ∀ i, ((SiegelModularVarieties.arithmeticActionImpl δ.1 σ i i).im)⁻¹ ≤ R * ν := fun i => (inv_anti₀ hc (r.2.1 i)).trans
-    (((inv_le_iff_one_le_mul₀ hc).2 R2Impl).trans (le_mul_of_one_le_right R.cast_nonneg hNeInProof_2))
+    (((inv_le_iff_one_le_mul₀ hc).2 R2Impl).trans (le_mul_of_one_le_right R.cast_nonneg argumentInProof_195))
   have hRLeY : ∀ i, χ i ≤ R * ν ∧ (χ i)⁻¹ ≤ R * ν := by
     rintro (i | i)
     exacts [by rw [(x1 i).1, inv_inv]; exact ⟨y2 i, y1Impl i⟩, by rw [(x1 i).2]; exact ⟨y1Impl i, y2 i⟩]

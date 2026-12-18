@@ -317,11 +317,11 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
       simp only [P.hEqInProof, ↓reduceIte]
       rw [← Function.iterate_succ_apply' 𝓑.D m f]
       exact hmem (m + 1) hm hm1
-    · have hU2Impl : P.x (.inr i) f ∈ 𝒰 := by
+    · have argumentInProof_197 : P.x (.inr i) f ∈ 𝒰 := by
         have hinImpl : (i, f) ∈ (Finset.univ ×ˢ DifferentiableExpSubmoduleDimData) := Finset.mem_product.2 ⟨Finset.mem_univ _, hf⟩
         simp only [h𝒰, Finset.mem_union]
         exact Or.inl (Or.inl (Or.inl (Or.inr (Finset.mem_image.2 ⟨_, hinImpl, rfl⟩))))
-      refine ⟨hU2Impl, ?_, inlMemRange P _ _⟩
+      refine ⟨argumentInProof_197, ?_, inlMemRange P _ _⟩
       obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 hf
       simp only [P.hEqInProof, ↓reduceIte, map_sub, 𝓑.hOneIdentity, Derivation.map_algebraMap, sub_zero, map_one]
       simp [h𝒰]
@@ -400,12 +400,12 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
         have e := hψ (⟨_, ht⟩ - ⟨_, hcmImpl⟩)
         rw [map_sub, hψ, hψ, hc'] at e
         exact e.symm
-      have hU2Impl : P.x (.inr i) (𝓑.t - algebraMap F K c) ∈ 𝒰 := by
+      have argumentInProof_197 : P.x (.inr i) (𝓑.t - algebraMap F K c) ∈ 𝒰 := by
         have hinImpl : (i, 𝓑.t - algebraMap F K c) ∈ (Finset.univ ×ˢ DifferentiableExpSubmoduleDimData) :=
           Finset.mem_product.2 ⟨Finset.mem_univ _, hmemT⟩
         simp only [h𝒰, Finset.mem_union]
         exact Or.inl (Or.inl (Or.inl (Or.inr (Finset.mem_image.2 ⟨_, hinImpl, rfl⟩))))
-      have hNeInProof := hDetDistinct i _ hmem hU2Impl
+      have hNeInProof := hDetDistinct i _ hmem argumentInProof_197
       have hne' := hNeInProof
       rw [hValueIdentity_14] at hne'
       refine ⟨sub_ne_zero.1 hne', ?_⟩

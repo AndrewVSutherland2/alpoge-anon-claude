@@ -82,7 +82,7 @@ theorem mulBoundInProof_87 (hH : NeZeroMeasurableConditionCondition L) : ∃ c�
       dist (w.resInProof p (K.U.rationalPointEqOne N' (K.inlInrLeSelfPow hN') Y')) (w.resInProof p (K.U.rationalPointEqOne N (K.inlInrLeSelfPow hN) Y)) ≤
         Fintype.card κ * (2 * (4 * sc.T ^ (-9 : ℤ))) := by
   obtain ⟨c₂, hc₂⟩ := existsValuationSubringNeZero hH
-  refine ⟨c₂, fun c hc cF w sc g realInProof σ p κ _ _ K N N' _ _ hN hN' Y Y' rootsInProof _ Z hZs hZN extInProof hU2Impl m hm houseInProof_8 hY => ?_⟩
+  refine ⟨c₂, fun c hc cF w sc g realInProof σ p κ _ _ K N N' _ _ hN hN' Y Y' rootsInProof _ Z hZs hZN extInProof argumentInProof_197 m hm houseInProof_8 hY => ?_⟩
   have hS : ∀ (S : Finset κ) (α : κ), K.CardLogCondition (quantitativeInProof_12 S N N' α) := fun S α => by
     unfold quantitativeInProof_12
     split_ifs
@@ -108,7 +108,7 @@ theorem mulBoundInProof_87 (hH : NeZeroMeasurableConditionCondition L) : ∃ c�
               (unfoldCastHeq w Y Y' hMemLpIdentity).symm
           · exact (unfoldCastHeq_2 w Y Y' (by simp [hα, hMemLpIdentity])).trans
               (unfoldCastHeq_2 w Y Y' hMemLpIdentity).symm)
-        (rootsInProof a) (Z a) (hZs a) (by rw [quantitativeEq_3 ha]; exact hZN a) (extInProof S a ha) (hU2Impl _) m hm houseInProof_8
+        (rootsInProof a) (Z a) (hZs a) (by rw [quantitativeEq_3 ha]; exact hZN a) (extInProof S a ha) (argumentInProof_197 _) m hm houseInProof_8
         (by
           rw [submoduleIdentity_167 w Y Y' (Finset.mem_insert_self a S), submoduleIdentity_188 w Y Y' ha]
           exact hY a)

@@ -752,11 +752,11 @@ theorem affineHeightLePow_4 (C2Impl : ℝ) (submoduleMatrix_8 : 0 < C2Impl)
       linarith
   have hxb : IsogenyEstimates.absoluteLogHeight x ≤ ((e : ℝ) + 1) * toAffinePoint + e := by linarith
   obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = (c0 + 1) * ((N : ℝ) ^ 4) ^ 2 := ⟨_, rfl⟩
-  have hU2Impl : (1 : ℝ) ≤ ((N : ℝ) ^ 4) ^ 2 := one_le_pow₀ extInProof
+  have argumentInProof_197 : (1 : ℝ) ≤ ((N : ℝ) ^ 4) ^ 2 := one_le_pow₀ extInProof
   have mvPowerSeriesPderiv_2 : ((N : ℝ) ^ 4) ^ 2 ≤ Q := by
     rw [hQ]
     exact le_mul_of_one_le_left (by positivity) (by linarith)
-  have hLeTransIdentity_54 : 1 ≤ Q := hU2Impl.trans mvPowerSeriesPderiv_2
+  have hLeTransIdentity_54 : 1 ≤ Q := argumentInProof_197.trans mvPowerSeriesPderiv_2
   have hE1 : (e : ℝ) + 1 ≤ Q := by
     rw [hQ]
     have : (c0 + 1) * ((N : ℝ) ^ 4) ^ 2 = c0 * ((N : ℝ) ^ 4) ^ 2 + ((N : ℝ) ^ 4) ^ 2 := by ring

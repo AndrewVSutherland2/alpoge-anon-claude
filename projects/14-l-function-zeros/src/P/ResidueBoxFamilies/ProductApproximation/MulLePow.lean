@@ -15,13 +15,13 @@ theorem powIdentity_485 : T ^ (1 / 1000 : ℝ) = s ^ 100 := by rw [b.powMemMul_5
 theorem powIdentity_1019 : T ^ (1 / 2000 : ℝ) = s ^ 50 := by rw [b.powMemMul_5]; norm_num
 theorem powIdentity_955 : T ^ (1 / 4000 : ℝ) = s ^ 25 := by rw [b.powMemMul_5]; norm_num
 
-theorem logBound {U z M' : ℝ} (extInProof : T ^ (1 / 1000 : ℝ) / 32 ≤ U) (hU2Impl : U ≤ T ^ (1 / 1000 : ℝ) / 2)
+theorem logBound {U z M' : ℝ} (extInProof : T ^ (1 / 1000 : ℝ) / 32 ≤ U) (argumentInProof_197 : U ≤ T ^ (1 / 1000 : ℝ) / 2)
     (hz : z ≤ carrierInProof_13) (hM' : M' ≤ Θ) :
     3 * (n : ℝ) * Real.log Y ≤ T ^ (1 / 2000 : ℝ) ∧ U + 30 * Real.log T ≤ T ^ (1 / 1000 : ℝ) ∧
       z + 20 * Real.log T + T ^ (1 / 2000 : ℝ) ≤ U ∧ Real.log h ≤ T ^ (1 / 4000 : ℝ) ∧
       3 * (n : ℝ) * Real.log Y + 2 * T ^ (1 / 4000 : ℝ) + 40 * Real.log T ≤ T ^ (1 / 1000 : ℝ) ∧
       M' ≤ T ^ (1 / 100000 : ℝ) ∧ 3 * (n : ℝ) * Real.log Y ≤ carrierInProof_13 ^ 2 := by
-  rw [b.powIdentity_485] at extInProof hU2Impl ⊢
+  rw [b.powIdentity_485] at extInProof argumentInProof_197 ⊢
   rw [b.powIdentity_1019, b.powIdentity_955, ← b.hSEqPow]
   have logInProof_151 := b.oneLeMulOfOneLeOfOneLe
   have hL := b.logBound_211

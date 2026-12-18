@@ -113,7 +113,7 @@ theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv
   refine ⟨2 * c₁ + 20 * c₂ + 4, fun J Kv _ _ b B q T w hq hB realInProof_60 hJImpl hw => ?_⟩
   obtain ⟨μ, μ1, μ2, hAbsLeIdentity_4, hCond_2⟩ := hM J (Fin b) (Option (Fin b) ⊕ Kv) q hq
   obtain ⟨a, a1, a2, a3, a4Impl⟩ := expIdentityGt_3 hq hB realInProof_60
-  obtain ⟨J', _, ν, hNeInProof_2, hLeAddLeftIdentity, hPowIdentity_77⟩ := hC J (Option (Fin b) ⊕ Kv) _ a T a2 (a1.trans hJImpl)
+  obtain ⟨J', _, ν, argumentInProof_195, hLeAddLeftIdentity, hPowIdentity_77⟩ := hC J (Option (Fin b) ⊕ Kv) _ a T a2 (a1.trans hJImpl)
   have hl : Nat.log 2 q < q := Nat.log_lt_self 2 hq.ne'
   let μ' := fun (k c : J → Option (Fin b) → F) => μ fun p => cond p.1 (k p.2.1 p.2.2) (c p.2.1 p.2.2)
   let l := fun (k c : J → Option (Fin b) → F) (a : J) => (adjoinEqTop (c a none = 1 ∧ μ' k c a = none) : F)
@@ -128,7 +128,7 @@ theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv
       _ ≤ c₂ * (2 * (Nat.log 2 q + 1)) * (3 * (B * card J)) := by gcongr; omega
       _ = 6 * c₂ * (Nat.log 2 q + 1) * B * card J := by ring
       _ ≤ _ := by gcongr; omega
-  · calc card J' ≤ c₂ * (2 * q) * card J := hNeInProof_2.trans (by gcongr; omega)
+  · calc card J' ≤ c₂ * (2 * q) * card J := argumentInProof_195.trans (by gcongr; omega)
       _ = 2 * c₂ * q * card J := by ring
       _ ≤ _ := by gcongr; omega
   · refine a4Impl _ (card_le_univ _) ?_

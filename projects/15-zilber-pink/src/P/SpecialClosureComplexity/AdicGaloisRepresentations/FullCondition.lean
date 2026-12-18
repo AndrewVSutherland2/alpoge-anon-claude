@@ -594,7 +594,7 @@ theorem mulIdentity_898 {n : ℕ} (P : FlipCondition n ℝ) (hP : P.PosDef) : �
   classical
   set U := (hP.1.eigenvectorUnitary : FlipCondition n ℝ) with hUdef
   have extInProof : U * star U = 1 := Matrix.mem_unitaryGroup_iff.mp hP.1.eigenvectorUnitary.2
-  have hU2Impl : star U * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hP.1.eigenvectorUnitary.2
+  have argumentInProof_197 : star U * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hP.1.eigenvectorUnitary.2
   have hst : (star U)ᵀ = U := by rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial, Matrix.transpose_transpose]
   have hspImpl := hP.1.spectral_theorem
   rw [Unitary.conjStarAlgAut_apply] at hspImpl
@@ -611,7 +611,7 @@ theorem mulIdentity_898 {n : ℕ} (P : FlipCondition n ℝ) (hP : P.PosDef) : �
   · rw [Matrix.transpose_mul, Matrix.diagonal_transpose, hst, Matrix.mul_assoc, ← Matrix.mul_assoc (diagonal s),
       hss, ← Matrix.mul_assoc]
     exact hspImpl.symm
-  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (star U), hU2Impl, Matrix.one_mul, hsi]
+  · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (star U), argumentInProof_197, Matrix.one_mul, hsi]
   · rw [Matrix.mul_assoc, ← Matrix.mul_assoc (diagonal _), his, Matrix.one_mul, extInProof]
 
 theorem mulEqTrace_3 {n : ℕ} (P : FlipCondition n ℝ) (hP : P.PosDef) : ∃ K : ℝ, 0 ≤ K ∧ ∀ A : FlipCondition n ℝ, Aᵀ * P = P * A →

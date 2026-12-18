@@ -292,9 +292,9 @@ private theorem spanUnivIdentity_9 (hU : IsUniformLocal (pairVariables E₁ E₂
       (∀ x, IsRenamingInvariant x → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (j + 1) ![E₁, E₂]) hyInProof_2 x ∧ conePairing
           (spanUniv_4 W (j + 1) ![E₁, E₂]) x = 0) ∧
       ∀ v, L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (j + 1) ![E₁, E₂]) hyInProof_2 (spanRangeSubmoduleZMod D η l j ϱ γ E₁ E₂ v) := by
-  have hU2Impl : IsUniformLocal fun ω α => ![E₁, E₂] α ω := coordGt_2.2 hU
-  obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hU2Impl (indepGt hU2Impl.1)
-  obtain ⟨hyInProof_2, ihInProof_2, ⟨hXN, hXB⟩, ⟨hHBB_2, hHBB_3⟩, -, hcongInProof_3⟩ := existsSpanUnivMatrixCondition (W := W) hU2Impl hB
+  have argumentInProof_197 : IsUniformLocal fun ω α => ![E₁, E₂] α ω := coordGt_2.2 hU
+  obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity argumentInProof_197 (indepGt argumentInProof_197.1)
+  obtain ⟨hyInProof_2, ihInProof_2, ⟨hXN, hXB⟩, ⟨hHBB_2, hHBB_3⟩, -, hcongInProof_3⟩ := existsSpanUnivMatrixCondition (W := W) argumentInProof_197 hB
   refine ⟨hyInProof_2, ihInProof_2, fun x hx => ?_, fun v => ?_⟩
   · obtain ⟨h1, h2, -⟩ := matrixIdentity_97 ihInProof_2 ⟨hXN, FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft hXB⟩ ⟨hHBB_2, FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft hHBB_3⟩ hx
     exact ⟨h1, h2⟩

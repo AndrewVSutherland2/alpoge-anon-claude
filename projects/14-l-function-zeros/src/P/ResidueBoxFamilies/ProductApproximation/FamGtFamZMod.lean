@@ -28,7 +28,7 @@ theorem actInProof_20 {Γ Δ Γ' Δ' : Type} [Fintype Γ] [Fintype Δ] [Fintype 
     rw [h1]
     exact e.symm.bijective.comp ((h.1 (f d)).comp e.bijective)
   refine ⟨hbij, fun A X modInProof => ?_⟩
-  have hU2Impl : IsUniformLocal fun o => (e (A o), f (X o)) :=
+  have argumentInProof_197 : IsUniformLocal fun o => (e (A o), f (X o)) :=
     ArtinLSeries.FamilyOperations.comapGt (ArtinLSeries.FamilyOperations.uniqueApplySymmApply (e.prodCongr f)) _ modInProof
   let g : Γ' × Δ' → Γ' × Δ' := fun p => (act' p.1 p.2, p.2)
   have hg : Function.Bijective g := by
@@ -48,7 +48,7 @@ theorem actInProof_20 {Γ Δ Γ' Δ' : Type} [Fintype Γ] [Fintype Δ] [Fintype 
   rw [hξ A hA, hξ _ hA', hy X hX]
   have hfunImpl : (fun o => e (act' (A o) (X o))) = fun o => act (e (A o)) (f (X o)) := funext fun o => hact _ _
   rw [hfunImpl]
-  exact h.2 _ _ hU2Impl
+  exact h.2 _ _ argumentInProof_197
 
 theorem valueNonneg_430 {Γ Δ : Type} [Fintype Γ] [Fintype Δ] [Nonempty Γ] [Nonempty Δ] {act : Γ → Δ → Γ}
     {ξ : FamImpl w Γ} {y : FamImpl w Δ} {δ : ℝ} (h : Le act ξ y δ) : 0 ≤ δ := by

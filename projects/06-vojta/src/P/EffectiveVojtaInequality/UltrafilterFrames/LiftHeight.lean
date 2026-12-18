@@ -18,7 +18,7 @@ theorem liftHeight (bGt : ValuationConditionJumpCondition) (framesInProof_9 : Li
     (liftCondition_220 : LiftCondition_33) (sumBoundUniv : LiftCondition_52) (frames : LiftCondition_13)
     (powGt_10 : LiftCondition_26) (maximalIdealEqLog : LiftCondition_34) (mvPolynomialInProof_49 : LiftCondition_46)
     (tensorInProof : LiftCondition_23) (comapBound : SystemLeadCondition_6) (algebraicIndependentIdentity : LiftCondition_27) (algebraMapIff : LiftCondition_22)
-    (liftCondition_236 : LiftCondition_94) (hXEqZero : LiftCondition_44) (langInProof_6 : LiftCondition_48)
+    (liftCondition_236 : LiftCondition_94) (hXEqZero : LiftCondition_44) (argumentInProof_199 : LiftCondition_48)
     (hypersurfaceImpl : LiftCondition_28) (argumentInProof_194 : LiftDualConditionCondition_2) (cover : LiftDualConditionCondition_3)
     (expansionInProof_3 : LiftDualConditionCondition) (impArithmeticGt : DualConditionCondition) : ModelConditionCondition_4 := by
   intro G G' hJImpl logHeightInProof_12 hNV
@@ -41,7 +41,7 @@ theorem liftHeight (bGt : ValuationConditionJumpCondition) (framesInProof_9 : Li
   have hPowEqLeTrans_12 := tensorInProof valuationInProof.hzeroSingle _ _ (lift 4 5 (by norm_num)) hPowGtIdentity
     (maximalIdealEqLog _ _ (lift 1 4 (by norm_num))) (mvPolynomialInProof_49 _ _ (lift 1 4 (by norm_num)))
   have hGcdEqLeOfDvd := algebraicIndependentIdentity comapBound _ _ (lift 5 6 (by norm_num)) hPowEqLeTrans_12
-  have hLiftIdentity_7 := langInProof_6 _ _ (lift 5 6 (by norm_num)) (hXEqZero _ _ (lift 4 5 (by norm_num)) (sz 4))
+  have hLiftIdentity_7 := argumentInProof_199 _ _ (lift 5 6 (by norm_num)) (hXEqZero _ _ (lift 4 5 (by norm_num)) (sz 4))
   have hr3Impl := sumBoundUniv _ _ (lift 2 3 (by norm_num)) (sz 2) hq2Impl
   have hLiftIdentity_12 := argumentInProof_194 _ _ (lift 3 4 (by norm_num)) (sz 3) hr3Impl hf3Impl
   have hValuationPolynomial := expansionInProof_3 PairForm.neIffCastNeZero PairForm.finrankIdentityFinitePlace _ _ (top 4 (by norm_num)) (sz 4)

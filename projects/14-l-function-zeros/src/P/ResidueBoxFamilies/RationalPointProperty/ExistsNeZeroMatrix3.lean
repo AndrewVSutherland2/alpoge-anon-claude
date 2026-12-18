@@ -41,7 +41,7 @@ theorem existsNeZeroMatrix_21 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
   refine ⟨0, fun ce _ CsImpl cs => ?_⟩
   obtain ⟨subalgebraMatrixOfReal, hE⟩ := HjjMPosTheory.neZeroLog hH ce
   refine ⟨1, max subalgebraMatrixOfReal 20000, ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 depInProof_133 U δ e₁ S Λ e R' D o hNLePow_3 extInProof hU2Impl hS1 hS2 hValueNonneg_23 realInProof_47 hD0 hD1
+  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 depInProof_133 U δ e₁ S Λ e R' D o hNLePow_3 extInProof argumentInProof_197 hS1 hS2 hValueNonneg_23 realInProof_47 hD0 hD1
     hR1 hR2Impl hδ he₁ he ho finrankLog_3 mPos_5 mPos_4 mPos_3
   set c : ℕ := max subalgebraMatrixOfReal 20000 with hCEqAdd
   have hMulLeJ : subalgebraMatrixOfReal ≤ c := le_max_left _ _

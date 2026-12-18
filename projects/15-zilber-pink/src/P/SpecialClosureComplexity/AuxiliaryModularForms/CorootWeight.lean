@@ -452,13 +452,13 @@ theorem submoduleMembership_138 {I : adjoinFiniteDimensional n K} (hI : inlEqMvP
     intro χ
     by_cases hValueEqZero_20 : χ.IsNonZero
     · by_cases hTrivSqZeroExt : χ ∈ weightInProof_3 H I
-      · have hU2Impl : U2Impl ≤ LinearMap.ker (Weight.toLinear K H (CorootCarrier L K) χ) := by
+      · have argumentInProof_197 : U2Impl ≤ LinearMap.ker (Weight.toLinear K H (CorootCarrier L K) χ) := by
           refine Submodule.span_le.mpr ?_
           rintro _ ⟨β, ⟨hβ, hWeightNotMem⟩, rfl⟩
           show Weight.toLinear K H (CorootCarrier L K) χ (coroot β) = 0
           rw [Weight.toLinear_apply]
           exact corootEqZero_2 hI hTrivSqZeroExt hβ hWeightNotMem
-        have := hU2Impl hy2
+        have := argumentInProof_197 hy2
         rwa [LinearMap.mem_ker, Weight.toLinear_apply] at this
       · by_contra h
         exact hTrivSqZeroExt (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hValueEqZero_20, iMembership_8 hI hByIdentity_669 h⟩)

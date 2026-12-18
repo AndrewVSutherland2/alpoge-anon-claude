@@ -67,10 +67,10 @@ theorem sideBound_3 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   obtain ⟨N₀, κ, N', N'', eq', e₁, e₁', eq₂, e₃, carrierInProof_14, hOneNeZero, hOrder_17, nEq_2, hN1, isIntegralInProof_183, hNEq, hByIdentity_71, hNEq_2, hNEq_3, hN⟩ :=
     hN x hx η hOneBound_22 hLe_52 n hn1 hn2 m hm1 hm2Impl (Fintype.card Λ) Fintype.card_pos hΛ side hs1 hs2Impl
   refine ⟨N₀ * κ * N' * N'', eq₂, e₃, hN1, isIntegralInProof_183, hNEq, hByIdentity_71, hNEq_2, hNEq_3, ?_⟩
-  intro w sc h E ρ o ε U δ hS hn hE0 hE hρ extInProof hU2Impl hONonneg_2 ho hε0 hε hValueNonneg _ psumInProof
+  intro w sc h E ρ o ε U δ hS hn hE0 hE hρ extInProof argumentInProof_197 hONonneg_2 ho hε0 hε hValueNonneg _ psumInProof
   have hx1 : (1 : ℝ) ≤ x := hx₀.trans hx
   have hnum := hN sc.T h sc.Y E ρ o ε U δ hS.tEqLeSelfPowLe hS.hPowLeH (logBound_201 hS (by linarith)) hS.hLogBound_5 (NSideTheory.oneBound_40 hS) hE0 hE hρ
-    hONonneg_2 ho hε0 hε hValueNonneg extInProof hU2Impl
+    hONonneg_2 ho hε0 hε hValueNonneg extInProof argumentInProof_197
   exact hW c subringMvPolynomial_2 A₁ β B x η n m Λ f e₀ side eq' e₁ e₁' eq₂ e₃ N₀ κ N' N'' carrierInProof_14 hOneNeZero hOrder_17 nEq_2 w sc h E ρ o ε U δ hcc hS
     hn hβ hAddBound_15 sizesInProof_7 sideInProof_9 hfm he₀ hE0 hε0 hValueNonneg hONonneg_2 hnum psumInProof
 

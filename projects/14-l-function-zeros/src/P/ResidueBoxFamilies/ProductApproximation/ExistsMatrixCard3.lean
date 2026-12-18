@@ -62,7 +62,7 @@ theorem existsMatrixCard_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   obtain ⟨cS, hS⟩ := hsup ce hLeMaxIff_6
   obtain ⟨gam_2, supportInProof_11⟩ := hfac ce hLeMaxIff_20
   refine ⟨max (max (max countableMvPolynomial cF) (max cBImpl mvPolynomialBound)) (max (max cN cS) gam_2), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ θ K P m e ex e₃ D R o ε Λ e₀ U δ δ₁ N hx hst extInProof hU2Impl hR0Impl hRBound_2 hD0 hDLeMul_2
+  intro B x carrierInProof_13 Θ w sc h η σ _ _ _ θ K P m e ex e₃ D R o ε Λ e₀ U δ δ₁ N hx hst extInProof argumentInProof_197 hR0Impl hRBound_2 hD0 hDLeMul_2
     hONonneg_2 hOLePow hm he hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 hε0 hSubMemPow hK hP hValueNonneg_23 heInProof_2 hValueNonneg_51 hPowBound_116 hex hlo hN1 hN2 topIdentity_2
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
   have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.scales.hPowLeH

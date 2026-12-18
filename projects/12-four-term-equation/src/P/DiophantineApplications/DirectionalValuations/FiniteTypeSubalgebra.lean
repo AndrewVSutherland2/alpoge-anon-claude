@@ -1549,10 +1549,10 @@ theorem mulLtOne_28 (arithmeticAllDegreesForm : ValuationSubmonoidCondition) {K 
     (hU : w (ζ - 1) < 1) : w (4 * δ ζ - 1) < 1 := by
   have hR := (arithmeticAllDegreesForm K F w δ h2 hap).2 ζ hU
   rw [hz, show (-1 : F) - 1 = -2 by norm_num] at hR
-  have hU2Impl : w (ζ ^ 2 - 1) ≤ 1 := (powLtOne_6 w hU 2).le
+  have argumentInProof_197 : w (ζ ^ 2 - 1) ≤ 1 := (powLtOne_6 w hU 2).le
   have hRHSImpl : max (w (2 * (ζ ^ 2 - 1))) (max (w 4) (w (-2))) ≤ w 2 := by
     refine max_le ?_ (max_le ?_ ?_)
-    · rw [map_mul]; exact (mul_le_mul' le_rfl hU2Impl).trans_eq (mul_one _)
+    · rw [map_mul]; exact (mul_le_mul' le_rfl argumentInProof_197).trans_eq (mul_one _)
     · rw [show (4 : F) = 2 * 2 by norm_num, map_mul]
       exact (mul_le_mul' le_rfl h2.le).trans_eq (mul_one _)
     · rw [Valuation.map_neg]
@@ -6774,12 +6774,12 @@ theorem powIdentity_791 {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem powIdentity_523 {F : Type} [Field F] (w : Valuation F Γ)
     (e P R Q L1 L2 SubmoduleFinrankCondition U1Impl U2Impl submonoidInProof_8 : F) (h1 : w (e * U1Impl) = w L1) (h2 : w (e * U2Impl) = w L2)
-    (h3 : w (e * submonoidInProof_8) = w SubmoduleFinrankCondition) (extInProof : w U1Impl = w P ^ 2) (hU2Impl : w U2Impl = w R ^ 2)
+    (h3 : w (e * submonoidInProof_8) = w SubmoduleFinrankCondition) (extInProof : w U1Impl = w P ^ 2) (argumentInProof_197 : w U2Impl = w R ^ 2)
     (hNormLeExp : w submonoidInProof_8 = w Q ^ 2) :
     w (e ^ 2 * P ^ 2 * R * Q) ^ 2 = w L1 ^ 2 * w L2 * w SubmoduleFinrankCondition ∧
       w (e ^ 2 * P * R ^ 2 * Q) ^ 2 = w L1 * w L2 ^ 2 * w SubmoduleFinrankCondition := by
   rw [← h1, ← h2, ← h3]
-  simp only [map_mul, extInProof, hU2Impl, hNormLeExp, pow_succ, pow_zero, one_mul]
+  simp only [map_mul, extInProof, argumentInProof_197, hNormLeExp, pow_succ, pow_zero, one_mul]
   constructor <;> ac_rfl
 
 theorem powBoundInProof_1313 {K F : Type} [Field K] [Field F] [Algebra K F]

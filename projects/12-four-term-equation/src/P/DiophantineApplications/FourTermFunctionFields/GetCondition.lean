@@ -5850,7 +5850,7 @@ theorem powLeMax_50 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
       exact le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_right _ _)))
     · rw [map_zero]; exact zero_le
   have hB2 : (b 2 + b 3) / b 1 ≠ 0 := by rw [hAddEqLinearCombination_4]; exact div_ne_zero (neg_ne_zero.2 hs0) h1
-  have hU2Impl : -b 3 / b 1 ≠ 0 := div_ne_zero (neg_ne_zero.2 h3) h1
+  have argumentInProof_197 : -b 3 / b 1 ≠ 0 := div_ne_zero (neg_ne_zero.2 h3) h1
   have hAddIdentity_225 : w ((b 2 + b 3) / b 1) = w ((b 0 + b 1) / b 1) := by
     rw [hAddEqLinearCombination_4, neg_div, Valuation.map_neg]
   have hAddIdentity_239 : w (1 + (b 2 + b 3) / b 1) = 1 :=
@@ -5864,14 +5864,14 @@ theorem powLeMax_50 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
       placeMaxPrimrecSucc.subringIdentityIdentity_154 D h1 h3]
     ring
   have hSubringIdentityEqValuation_2 : w (subringIdentity D (-b 3 / b 1)) = L := by rw [hSubringIdentityIdentity_32, Valuation.map_neg, hL]
-  have E2 := gamEqSubringIdentity_5 D δ q (existsFrameFlat b) (a0 := b 2) (a1 := b 3) (a3 := b 1) rfl rfl rfl hU2Impl
+  have E2 := gamEqSubringIdentity_5 D δ q (existsFrameFlat b) (a0 := b 2) (a1 := b 3) (a3 := b 1) rfl rfl rfl argumentInProof_197
     hB2 hAddDistinct_16
   have key2Impl := subringIdentityIdentity_124 D hb hs0 hsum
   have hSubringIdentityIdentity_42 : w ((b 2 + b 3) / b 1 * subringIdentity D ((b 2 + b 3) / b 1)) = w (subringIdentity D (b 0 / b 1)) := by
     rw [key2Impl, Valuation.map_neg, map_mul, hMapDivIdentity_6, one_mul]
   have hq2Impl : w (q (-b 3 / b 1) / (-b 3 / b 1) ^ 2) ≤ 1 := by
     rw [map_div₀, map_pow, div_le_one₀ (zero_lt_iff.2 (pow_ne_zero 2 ((Valuation.ne_zero_iff w).2
-      hU2Impl)))]
+      argumentInProof_197)))]
     exact frob.bound _
   have hJ2 : w ((b 2 + b 3) / b 1 * jjImpl D δ (-b 3 / b 1) ((b 2 + b 3) / b 1)) ^ 2 ≤
       max (w (b 1 * nonnegativeMaxNonnegative D δ b / (b 1 / b 3)) ^ 2)

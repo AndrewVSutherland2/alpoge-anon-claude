@@ -72,7 +72,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   obtain ⟨cS, hLeTransIdentity_33⟩ := hsup ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)
   clear hrc hsfImpl hsup
   refine ⟨2 * (c₁ + c₂ + cS + isAdicCompleteIdeal_2 + ⌈C₁⌉₊ + 100), ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η Φ _ _ _ finiteIndexInProof_18 k₀ eq eq₁ e'' D R o ν matrixE U δ δ₁ hx hS hN hX hCutEqMin extInProof hU2Impl hR0Impl hRBound_2 hD0
+  intro B x carrierInProof_13 Θ w sc h η Φ _ _ _ finiteIndexInProof_18 k₀ eq eq₁ e'' D R o ν matrixE U δ δ₁ hx hS hN hX hCutEqMin extInProof argumentInProof_197 hR0Impl hRBound_2 hD0
     isHomogeneousTotalDegree_4 hONonneg_2 hOLePow hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 realInProof_32 hPowLeMul_3 hMulBound_42 heq hEqBound_3 he'' hExpBoundIdentity
   set c₀ : ℕ := c₁ + c₂ + cS + isAdicCompleteIdeal_2 + ⌈C₁⌉₊ + 100 with hc₀
   obtain ⟨hByIdentity, he, intermediateFieldInProof_131, hEInProof_19, hLtOfMulLtMulLeft, -, hCardLeR, hEInProof_30, hPowBound_3, hSwapIdentity⟩ :=
@@ -133,7 +133,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
       rw [mul_comm]; exact hS
     exact MetricSpaceCountablePolynomialDep.mono hx (by omega) (by omega) le_rfl (MetricSpaceCountablePolynomialDep.pow hx (by norm_num) hStepIdentity_2 h2)
   obtain ⟨u, -⟩ := hMonoIdentity_12 (e' := e'' + 4 * sc.n) (e₂ := e'' + 2 * sc.n) hx hS2 hN hLeTransIdentity_8 memComplSingletonIff hX hCutEqMin
-    (le_trans (div_le_div_of_nonneg_left ht0Impl (by norm_num) (by norm_num)) extInProof) hU2Impl hR0Impl (hRBound_2.trans hPowEqMulNonneg) hD0
+    (le_trans (div_le_div_of_nonneg_left ht0Impl (by norm_num) (by norm_num)) extInProof) argumentInProof_197 hR0Impl (hRBound_2.trans hPowEqMulNonneg) hD0
     (isHomogeneousTotalDegree_4.trans (mul_le_mul_of_nonneg_left hPowEqMulNonneg hLtOfLtOfLeIdentity_3.le)) hONonneg_2
     (hOLePow.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))) le_rfl heq hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 realInProof_32 hPowLeMul_3
     (hMulBound_42.trans hPowEqMulNonneg) (by omega) (by omega) (by omega)
@@ -161,7 +161,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     (OneSubInvLeLogOfPosLeSqrtTheory.logLeT_4 hN.hValuePos_2 hS.step.eta hN.hValueNonpos hNormLeT (le_trans (by norm_num) hΘ) (hPowIdentity_589 3 (by omega)))
     le_rfl
     (OneSubInvLeLogOfPosLeSqrtTheory.naturalBound (hcTImpl cS (by omega)) (by exact_mod_cast hn2) hHahnSeriesIdentity)
-    (OneSubInvLeLogOfPosLeSqrtTheory.logBound_282 hU2Impl htT (le_trans (by linarith) hPowIdentity_42) (hLogIdentity_138.trans (le_trans (by linarith) hPowIdentity_42)) hFrameIdentity_4)
+    (OneSubInvLeLogOfPosLeSqrtTheory.logBound_282 argumentInProof_197 htT (le_trans (by linarith) hPowIdentity_42) (hLogIdentity_138.trans (le_trans (by linarith) hPowIdentity_42)) hFrameIdentity_4)
   have logInProof_150 : Real.log ((2 ^ (e'' + 4 * sc.n) : ℕ) : ℝ) ≤ Θ := by
     rw [OneSubInvLeLogOfPosLeSqrtTheory.logIdentity_30]
     exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (by omega)) (Real.log_nonneg (by norm_num))).trans
@@ -226,7 +226,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
       (hLeTransIdentity_182.trans (le_trans (le_mul_of_one_le_left hFrameIdentity_4 (by norm_num)) hPowIdentity_42)))
     (fun α => (ArtinLSeries.RampProfiles.CeilToNatSelfLeToNatTheory.rangeIoiLeM hN.h_pos hN.hValuePos_2 (le_trans hS.step.arithmeticPos (by norm_num))
       le_rfl (logHPos hN α)).trans (Real.sq_sqrt hn0Impl).ge)
-    (OneSubInvLeLogOfPosLeSqrtTheory.logLeT_5 hU2Impl hLogIdentity_138 (le_trans (by linarith) hPowIdentity_42) hFrameIdentity_4)
+    (OneSubInvLeLogOfPosLeSqrtTheory.logLeT_5 argumentInProof_197 hLogIdentity_138 (le_trans (by linarith) hPowIdentity_42) hFrameIdentity_4)
     (fun _ => OneSubInvLeLogOfPosLeSqrtTheory.aLePow_14 (by linarith) hPowEqLeTrans_77 hPowIdentity_43 hTBound_3)
     (OneSubInvLeLogOfPosLeSqrtTheory.addLeMul_4 (Real.log_le_log (by exact_mod_cast hExistsPrimeLtAndLeTwoMulExp.pos) (hMulLeMulOfNonnegLeftIdentity_3.trans (intermediateFieldInProof_131.trans (hEInProof_19.trans hLtOfMulLtMulLeft))))
       (hcTImpl cS (by omega)) hHahnSeriesIdentity)

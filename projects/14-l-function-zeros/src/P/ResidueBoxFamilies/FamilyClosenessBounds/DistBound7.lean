@@ -124,11 +124,11 @@ theorem distBound_192 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have valuationAlgebraMap_5 : CondSuccCondition derivationGtGt_2 y0Impl (ResidueFamilyEstimates.oneInProof sc 2) := by
     intro V hV
     have extInProof : IsUniformLocal fun o => (V o).1 := hf2 V hV
-    have hU2Impl : IsUniformLocal fun o => (V o).2 := IsUniformLocal.snd (E := fun o => (V o).1) hV
+    have argumentInProof_197 : IsUniformLocal fun o => (V o).2 := IsUniformLocal.snd (E := fun o => (V o).1) hV
     have key := ResidueFamilyEstimates.distBound_91 (a := p) (θ := lam) H.submoduleBound_27 H.lamLeExp hqQ hLogIdentity_16 H.subfieldIdentity_2 J hLeTransIdentity_31 hLogIdentity_26 J₂ rpowLeRpowOfExponentLe
-      (β := fun o => (V o).2) hU2Impl.1 hU2Impl
+      (β := fun o => (V o).2) argumentInProof_197.1 argumentInProof_197
       (by
-        rw [hU2Impl.H, ZMod.card]
+        rw [argumentInProof_197.H, ZMod.card]
         exact (Real.log_le_log hPosOfNeZeroIdentity_2 (hqqImpl.trans hLeMulOfOneLeRightIdentity_2)).trans hLogIdentity_16)
       extInProof (IsUniformLocal.pEqZero (E := fun o => (V o).1) (E' := fun o => (V o).2) hV)
       (fun d : ZMod q' => -((d.val : ℕ) : ℤ)) (fun d => by

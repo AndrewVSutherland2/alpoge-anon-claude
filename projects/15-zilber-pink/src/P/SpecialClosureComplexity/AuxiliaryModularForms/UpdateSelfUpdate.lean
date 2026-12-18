@@ -163,8 +163,8 @@ theorem lamInProof_45 (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIn
     obtain ⟨ν, hValuePos_28, hIsCompactClosedBallFlipCondition⟩ := tendstoStrictBound (isCompact_closedBall (0 : FlipCondition D.n ℚ_[l]) R) ikImpl fun m =>
       ⟨mem_closedBall_zero_iff.2 (hR m).1, mem_closedBall_zero_iff.2 (hR m).2⟩
     obtain ⟨i, hi⟩ := (Metric.tendsto_nhds.1 hIsCompactClosedBallFlipCondition ε e).exists
-    have hNeInProof_2 := hValuePos_28 i
-    generalize ν i = ν at hi hNeInProof_2
+    have argumentInProof_195 := hValuePos_28 i
+    generalize ν i = ν at hi argumentInProof_195
     have m1 : σ ^ ν ∈ C := by
       have := C.mul_mem (C.pow_mem (C.pow_mem C0 E) ν) (subgroupFgIff _ (succPowSucc ackBound_6 ν) (by rwa [dist_eq_norm] at hi))
       rwa [eq, cm.mul_pow, mul_assoc, pow_mul_pow_eq_one ν (mul_eq_one_comm.1 ikImpl), mul_one] at this
@@ -172,7 +172,7 @@ theorem lamInProof_45 (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIn
     obtain ⟨τ, extRat, J, v, w, J0Impl, el, avImpl, subringInProof_25, natDegreeBound, mulIdentity_9, e2, padicIntDistinct⟩ := ta D l M (σ ^ ν) a M0 c ⟨hAevalTowerC.1.pow ν, succPowSucc hAevalTowerC.2 ν⟩ sq
       (fun b hb => ⟨by
         obtain ⟨r, hr⟩ := (ha b hb).1
-        clear hi hNeInProof_2 m1
+        clear hi argumentInProof_195 m1
         induction ν with
         | zero => rw [pow_zero, one_mulVec]
         | succ ν ih => rw [pow_succ, ← mulVec_mulVec, fx b (bMemSubmodule t r hr), ih], (ha b hb).2⟩) ε e

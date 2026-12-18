@@ -150,7 +150,7 @@ theorem pushNotInProof_27 : CorollariesCondition_237 := by
       (Nat.div_pos (Nat.le_of_dvd (by omega) (Nat.dvd_of_mem_primeFactors hl))
         (Nat.prime_of_mem_primeFactors hl).pos))
   have extInProof := logBound_577 hnz hdivImpl
-  have hU2Impl : ∑ l ∈ n.primeFactors, Real.log (xDen ((n / l) • P)) ≤
+  have argumentInProof_197 : ∑ l ∈ n.primeFactors, Real.log (xDen ((n / l) • P)) ≤
       ∑ l ∈ n.primeFactors, ((n : ℝ) ^ 2 * filterLimUnder P * (1 / (l : ℝ) ^ 2) +
         (corollariesInProof_13 : ℝ) * logCurveHeight A B) := by
     apply Finset.sum_le_sum
@@ -165,11 +165,11 @@ theorem pushNotInProof_27 : CorollariesCondition_237 := by
         (n : ℝ) ^ 2 * filterLimUnder P * (1 / (l : ℝ) ^ 2) := by
       field_simp
     linarith
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul] at hU2Impl
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul] at argumentInProof_197
   obtain ⟨hS, hcard⟩ := argumentInProof_13 n (by omega)
   have hCardEqCardLeUniv_3 : (n.primeFactors.card : ℝ) ≤ n := hcard.trans (logbLeN (by omega))
   have hbound := powLeAdd_48 hc hJImpl hx1 (hAffine_6 A B hd hr P hP) hS hCardEqCardLeUniv_3
-    (Nat.cast_nonneg _) hL hHn (extInProof.trans hU2Impl)
+    (Nat.cast_nonneg _) hL hHn (extInProof.trans argumentInProof_197)
   have hle := xLeMul_4 hx1 hbound
   rw [addIdentity_766] at hle
   have hnR : ((2 * (8 * D * (2 * E + 20) + 1) + 1 : ℕ) : ℝ) ≤ n := by exact_mod_cast hn

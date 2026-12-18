@@ -163,9 +163,9 @@ theorem sizeBound_19 {a L X n : ℕ} (hX : 2 ≤ X) (hn : n ≤ a) :
     Nat.mul_le_mul Nat.lt_two_pow_self.le (Nat.pow_le_pow_left h1 n)
   have h3 : 2 ^ n * (2 ^ (U + 1)) ^ n = 2 ^ ((U + 2) * n) := by
     rw [← pow_mul, ← pow_add, show n + (U + 1) * n = (U + 2) * n by ring]
-  have hU2Impl : U + 2 ≤ 2 ^ (hLNonneg + c1 + c1 + 1) := by rw [pow_succ]; omega
+  have argumentInProof_197 : U + 2 ≤ 2 ^ (hLNonneg + c1 + c1 + 1) := by rw [pow_succ]; omega
   have h4 : (U + 2) * n ≤ 2 ^ (hLNonneg + c1 + c1 + 1 + a) := by
-    rw [pow_add]; exact Nat.mul_le_mul hU2Impl (hn.trans Nat.lt_two_pow_self.le)
+    rw [pow_add]; exact Nat.mul_le_mul argumentInProof_197 (hn.trans Nat.lt_two_pow_self.le)
   have hL0Impl : hLNonneg + c1 + c1 + 1 + a ≤ 2 ^ hLNonneg := by
     have h5 := mulLePow_11 hLNonneg
     have : c1 + c1 + 1 + a ≤ c2 := by rw [hc2Impl]; nlinarith
@@ -192,13 +192,13 @@ theorem expBound_8 {a L : ℕ} (G : ℕ → ℕ) (hALeL : a ≤ L) (hG : ∀ b, 
   set U := 2 ^ (hLNonneg + c1 + c1) with hU
   have hDU : D = 2 ^ U := rfl
   have presheafInProof_2 : hLNonneg + c1 + c1 ≤ U := Nat.lt_two_pow_self.le
-  have hU2Impl : 2 ≤ U := by
+  have argumentInProof_197 : 2 ≤ U := by
     calc 2 = 2 ^ 1 := by norm_num
       _ ≤ U := Nat.pow_le_pow_right (by norm_num) (by omega)
   have hUD : U ≤ D := hDU ▸ Nat.lt_two_pow_self.le
   have hD1 : D + 2 ≤ 2 ^ (U + 1) := by
     rw [hDU, pow_succ]
-    have : 2 ≤ 2 ^ U := hDU ▸ (hU2Impl.trans hUD)
+    have : 2 ≤ 2 ^ U := hDU ▸ (argumentInProof_197.trans hUD)
     omega
   have hF1Impl : (D + 1) ^ (a + 1) + 1 ≤ 2 ^ ((U + 1) * (a + 1) + 1) := by
     refine addLePow_164 ?_

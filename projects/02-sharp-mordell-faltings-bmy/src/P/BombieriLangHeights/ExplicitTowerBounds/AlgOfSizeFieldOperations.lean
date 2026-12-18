@@ -97,9 +97,9 @@ theorem algOfSizeClosureOfBasicRules : TowerFactorials.AlgOfSizeClosureOfBasicRu
         (aeval E.y c) = 0 := fun c => by simp
     obtain ⟨-, U1Impl, extInProof, hPolynomialMonicXSubC, hPolynomialMonicXSubC_2⟩ := polynomialEqZero_16 hM hC E.y n0 Wa _ _ _ hWa (Polynomial.monic_X_sub_C cbImpl)
       hBoundedDegreeIdentity_15 (polynomialMvPolynomial_37 hLeSumOfSubadditive (boundedDegree (by omega) hcb)) hCharpolyMonic (oneLeExpExp cbImpl)
-    obtain ⟨-, U2Impl, hU2Impl, hSubmodulePolynomial, hSubmodulePolynomial_2⟩ := polynomialEqZero_16 hM hC E.y n0 submoduleInProof_29 _ _ _ hsizeInProof_2 (Polynomial.monic_X_sub_C caImpl)
+    obtain ⟨-, U2Impl, argumentInProof_197, hSubmodulePolynomial, hSubmodulePolynomial_2⟩ := polynomialEqZero_16 hM hC E.y n0 submoduleInProof_29 _ _ _ hsizeInProof_2 (Polynomial.monic_X_sub_C caImpl)
       hSubmoduleEqBoundedDegree (polynomialMvPolynomial_37 hLeSumOfSubadditive (boundedDegree (by omega) hca)) hSubmodule_19 (oneLeExpExp caImpl)
-    obtain ⟨⟨U, hU, hUbImpl, mvPolynomialEval_44⟩, -⟩ := polynomialEqZero_16 hM hC E.y n1 U1Impl U2Impl _ _ extInProof hU2Impl hPolynomialMonicXSubC hSubmodulePolynomial hPolynomialMonicXSubC_2 hSubmodulePolynomial_2
+    obtain ⟨⟨U, hU, hUbImpl, mvPolynomialEval_44⟩, -⟩ := polynomialEqZero_16 hM hC E.y n1 U1Impl U2Impl _ _ extInProof argumentInProof_197 hPolynomialMonicXSubC hSubmodulePolynomial hPolynomialMonicXSubC_2 hSubmodulePolynomial_2
     refine algOfSize hIndepGt (expIdentity_35 E.y n2Impl (caImpl * cbImpl) U (a + b) hc hc0 hU hUbImpl ?_)
     rw [← mvPolynomialEval_44, map_mul]; ring_nf
   ·

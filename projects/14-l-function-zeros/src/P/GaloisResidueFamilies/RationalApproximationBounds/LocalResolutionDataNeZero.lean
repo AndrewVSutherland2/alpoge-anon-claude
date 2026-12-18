@@ -120,7 +120,7 @@ theorem localResolutionDataNeZero_13 : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalRe
   have filterInProof_54 : 0 < E.g.β := by linarith
   have hBaseIdentity_4 : 1 ≤ E.g.β * E.sc.T := by nlinarith
   have extInProof : E.g.β * E.sc.T ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 := le_self_pow₀ hBaseIdentity_4 (by omega)
-  have hU2Impl : E.sc.T ^ 40 ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 :=
+  have argumentInProof_197 : E.sc.T ^ 40 ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 :=
     (pow_le_pow_right₀ coefficientNormInProof (by omega : 40 ≤ E.matrixInProof_11)).trans (pow_le_pow_left₀ hT0Impl.le (by nlinarith) _)
   have hMatrixEqBy_32 : (E.g.β * E.sc.T) ^ E.matrixInProof_11 ≤ (E.Υ : ℝ) := by
     have h1 : (1 : ℝ) ≤ (E.g.β * E.sc.T) ^ E.matrixInProof_11 := one_le_pow₀ hBaseIdentity_4
@@ -135,7 +135,7 @@ theorem localResolutionDataNeZero_13 : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalRe
     calc (E.Υ : ℝ)⁻¹ ≤ (2 * E.g.β)⁻¹ := inv_anti₀ (by positivity) hMulIdentity_490
       _ = E.g.β⁻¹ / 2 := by ring
       _ ≤ E.sc.τ / 2 := by linarith
-  have hPowEqInvAnti_6 : (E.Υ : ℝ)⁻¹ ≤ (E.sc.T ^ 40)⁻¹ := inv_anti₀ (by positivity) (hU2Impl.trans hMatrixEqBy_32)
+  have hPowEqInvAnti_6 : (E.Υ : ℝ)⁻¹ ≤ (E.sc.T ^ 40)⁻¹ := inv_anti₀ (by positivity) (argumentInProof_197.trans hMatrixEqBy_32)
   have hLtOfLtOfLeIdentity_6 : (0 : ℝ) ≤ (E.Υ : ℝ)⁻¹ := by positivity
   have hPowEqPowLePowRight_11 : (E.Υ : ℝ)⁻¹ ≤ 1 / 2 := by
     have hOrderBound : (2 : ℝ) ≤ E.sc.T ^ 40 := by

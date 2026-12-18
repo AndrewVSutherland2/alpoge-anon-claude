@@ -96,11 +96,11 @@ theorem expIdentityEqUnpairPair (c : ℕ) (w : PairMemDomUpperData L) (cp : ExtS
     have h0 := G.valuationIdentity_2.comp (cardEqFintypeCardCardSubtype (AddMonoidHom.fst _ _) Prod.fst_surjective)
     exact h0
   have extInProof : IsUniformLocal fun o (k : Fin G.n) => moveVar γ₀ (moveVar γ (G.X k)) o := (hEvalAddMonoidHomIdentity.locInProof γ).locInProof γ₀
-  have hU2Impl : IsUniformLocal fun o (k : Fin G.n) => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o) :=
+  have argumentInProof_197 : IsUniformLocal fun o (k : Fin G.n) => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o) :=
     expIdentityGt_10 w G ConstAlgebraMapMemCondition hValueEqZero_16 1
   obtain ⟨hu1, hI1⟩ := (iffCardSubmoduleIndep (E := fun k : Fin G.n => moveVar γ₀ (moveVar γ (G.X k)))).1 extInProof
   obtain ⟨hu2, hI2⟩ := (iffCardSubmoduleIndep
-    (E := fun (k : Fin G.n) o => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o))).1 hU2Impl
+    (E := fun (k : Fin G.n) o => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 k) (G.small (zMod_18 w 1 ConstAlgebraMapMemCondition) k o))).1 argumentInProof_197
   have trdegEqAdd := ℛ.submoduleZMod_16 m (fun k : Fin G.n => C.coneAckMembershipNe (G.n - k)) (fun k => G.submoduleInProof_18 k)
     (fun k => moveVar γ₀ (moveVar γ (G.X k))) (fun _ => 1) hcard hEqInProof_37 gam_3 hu1 (fun _ => le_rfl)
   have trdegEqM := ℛ.submoduleZMod_16 m (fun k : Fin G.n => C.coneAckMembershipNe (G.n - k)) (fun k => G.submoduleInProof_18 k)

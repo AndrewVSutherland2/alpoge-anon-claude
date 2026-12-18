@@ -108,10 +108,10 @@ theorem ofApplyGtFam {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : 
     exact PiCongrLeftMapUnivEquivTheory.famIdentity (toFunInvFun_26 e r) (fun i => (J' i).toNeZeroSubmoduleZModDigitsData.toFamImpl) A hA
   · intro hGInProof hG'
     have hU := I.upper (fun k => hGInProof ((toFunInvFun_26 e r).symm k)) (fun k => hG' ((toFunInvFun_26 e r).symm k))
-    have hU2Impl := PiCongrLeftActTheory.actComap_2 (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q₁)
+    have argumentInProof_197 := PiCongrLeftActTheory.actComap_2 (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q₁)
       (act' := zMod_2) (fun _ _ => rfl) hU
-    rw [← hcard] at hU2Impl
-    refine PiCongrLeftActTheory.xInProof (fun X hX => ?_) hU2Impl
+    rw [← hcard] at argumentInProof_197
+    refine PiCongrLeftActTheory.xInProof (fun X hX => ?_) argumentInProof_197
     exact PiCongrLeftMapUnivEquivTheory.famIdentity (toFunInvFun_26 e r) (fun i => (hGInProof i).toFamImpl) X hX
   · intro ζ e' hN X hX
     have h2 : (FamImpl.pi fun k => (ζ ((toFunInvFun_26 e r) ((toFunInvFun_26 e r).symm k))).toFamImpl).Y

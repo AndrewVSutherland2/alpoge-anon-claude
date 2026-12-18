@@ -96,13 +96,13 @@ private lemma expLePow_17 {δ C₁ η t τS : ℝ} (m k : ℕ) (hδ : 0 < δ) (h
 private lemma powBoundInProof_637 {D X Y sizeInProof_5 ValuationSubringRelativeInequality LinearIndependentEvalCondition : ℝ} (m k : ℕ) (hD : 0 < D) (hSizeNonneg : 0 ≤ sizeInProof_5)
     (hN : ValuationSubringRelativeInequality ^ 2 = D * Y ^ 2) (hU : sizeInProof_5 ≤ LinearIndependentEvalCondition * ValuationSubringRelativeInequality ^ k) :
     (D ^ m * X ^ 2) ^ (k + 1) * sizeInProof_5 ^ 2 / D ^ (m * (k + 1) + k) ≤ (X ^ 2) ^ (k + 1) * LinearIndependentEvalCondition ^ 2 * (Y ^ 2) ^ k := by
-  have hU2Impl : sizeInProof_5 ^ 2 ≤ LinearIndependentEvalCondition ^ 2 * (D ^ k * (Y ^ 2) ^ k) := by
+  have argumentInProof_197 : sizeInProof_5 ^ 2 ≤ LinearIndependentEvalCondition ^ 2 * (D ^ k * (Y ^ 2) ^ k) := by
     calc sizeInProof_5 ^ 2 ≤ (LinearIndependentEvalCondition * ValuationSubringRelativeInequality ^ k) ^ 2 := pow_le_pow_left₀ hSizeNonneg hU 2
       _ = LinearIndependentEvalCondition ^ 2 * (ValuationSubringRelativeInequality ^ 2) ^ k := by ring
       _ = LinearIndependentEvalCondition ^ 2 * (D ^ k * (Y ^ 2) ^ k) := by rw [hN, mul_pow]
   rw [div_le_iff₀ (by positivity)]
   calc (D ^ m * X ^ 2) ^ (k + 1) * sizeInProof_5 ^ 2 ≤ (D ^ m * X ^ 2) ^ (k + 1) * (LinearIndependentEvalCondition ^ 2 * (D ^ k * (Y ^ 2) ^ k)) :=
-        mul_le_mul_of_nonneg_left hU2Impl (by positivity)
+        mul_le_mul_of_nonneg_left argumentInProof_197 (by positivity)
     _ = (X ^ 2) ^ (k + 1) * LinearIndependentEvalCondition ^ 2 * (Y ^ 2) ^ k * D ^ (m * (k + 1) + k) := by ring
 
 private lemma powBoundInProof_716 {D Y CastGtMulMemCondition ValuationSubringRelativeInequality s : ℝ} (n : ℕ) (hD : 0 < D) (hF : 0 ≤ CastGtMulMemCondition)

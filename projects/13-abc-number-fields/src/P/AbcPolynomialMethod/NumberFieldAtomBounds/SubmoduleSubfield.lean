@@ -134,7 +134,7 @@ theorem cardHk : ArithmeticAllDegreesFormCondition_40 := by
   intro i hij P hP R hR1 hR2Impl
   subst hij
   have hs : 0 < s := i.pos
-  have hNeInProof_2 := mul_le_mul_of_nonneg_right (sqrtBound_5 hk hs (show (i : ℕ) + 1 ≤ s from i.2)) inlInr.le
+  have argumentInProof_195 := mul_le_mul_of_nonneg_right (sqrtBound_5 hk hs (show (i : ℕ) + 1 ≤ s from i.2)) inlInr.le
   have hValuePos_28 := mul_le_mul_of_nonneg_right (sqrtBound_5 hk hs i.2.le) inlInr.le
   have hqm : mvPolynomialGt k * maxInProof_6 k s (i + 1) N + intermediateFieldIoc_2 k s (i + 1) * N ≤ intermediateFieldIoc_2 k s i * N := by
     have := mul_le_mul_of_nonneg_left (hm i) (valuePos_40 hk).le

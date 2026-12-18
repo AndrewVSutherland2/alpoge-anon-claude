@@ -72,16 +72,16 @@ theorem chartImpl (hB : AnalyticOnNhdSubfieldCondition) {F K : Type} [Field F] [
         χ.1 u = primeInProof (χ.1 t) ∧ χ.1 d = deriv primeInProof (χ.1 t) ∧ χ.1 s = fs (χ.1 t)) ∧
       ∀ z ∈ U, z ∈ specIdentity σ → ∃ χ : EmbeddingInProof K σ, χ.1 t = z ∧ χ.1 y ∈ V := by
   obtain ⟨U1Impl, Vleft, f1, extInProof, hV1, ht1Impl, hy1, hf1, h1, e1⟩ := hB F K hK σ t y y valueEqZero_14 χ₀ ht intermediateFieldAdjoin_54 hy
-  obtain ⟨U2Impl, Vright, f2, hU2Impl, hV2, ht2Impl, hy2, hf2, h2, -⟩ := hB F K hK σ t y u d χ₀ ht intermediateFieldAdjoin_54 hu
+  obtain ⟨U2Impl, Vright, f2, argumentInProof_197, hV2, ht2Impl, hy2, hf2, h2, -⟩ := hB F K hK σ t y u d χ₀ ht intermediateFieldAdjoin_54 hu
   obtain ⟨submonoidInProof_8, MvPolynomialHasSumCondition, f3Impl, hNormLeExp, hV3, addBound_7, hy3Impl, hf3Impl, h3, -⟩ := hB F K hK σ t y s morSubalgebraEndGt χ₀ ht intermediateFieldAdjoin_54 hs
   have hd0Impl : deriv f2 (χ₀.1 t) ≠ 0 := by
     rw [← (h2 χ₀ ht2Impl hy2).2]
     exact (map_ne_zero_iff _ χ₀.1.injective).2 hd
-  have hstrict := (hf2.analyticAt (hU2Impl.mem_nhds ht2Impl)).hasStrictDerivAt
+  have hstrict := (hf2.analyticAt (argumentInProof_197.mem_nhds ht2Impl)).hasStrictDerivAt
   obtain ⟨W, hWsubImpl, isOpenInProof_31, hWt⟩ := mem_nhds_iff.1 (hstrict.eventually_left_inverse hd0Impl)
   have hV : IsOpen (Vleft ∩ Vright ∩ MvPolynomialHasSumCondition) := (hV1.inter hV2).inter hV3
   have hUo : IsOpen (U1Impl ∩ f1 ⁻¹' (Vleft ∩ Vright ∩ MvPolynomialHasSumCondition) ∩ U2Impl ∩ submonoidInProof_8 ∩ W) :=
-    (((hf1.continuousOn.isOpen_inter_preimage extInProof hV).inter hU2Impl).inter hNormLeExp).inter isOpenInProof_31
+    (((hf1.continuousOn.isOpen_inter_preimage extInProof hV).inter argumentInProof_197).inter hNormLeExp).inter isOpenInProof_31
   have hHcov : f1 (χ₀.1 t) = χ₀.1 y := (h1 χ₀ ht1Impl hy1).1.symm
   refine ⟨U1Impl ∩ f1 ⁻¹' (Vleft ∩ Vright ∩ MvPolynomialHasSumCondition) ∩ U2Impl ∩ submonoidInProof_8 ∩ W, Vleft ∩ Vright ∩ MvPolynomialHasSumCondition, f1, f2, f3Impl, hUo, hV,
     ⟨⟨⟨⟨ht1Impl, ?_⟩, ht2Impl⟩, addBound_7⟩, hWt⟩, ⟨⟨hy1, hy2⟩, hy3Impl⟩,

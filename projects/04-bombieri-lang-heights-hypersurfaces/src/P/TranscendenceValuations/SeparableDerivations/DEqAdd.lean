@@ -296,7 +296,7 @@ theorem algebraMapMemLam {ι : Type} {x : ι → K} (hV : ∀ u ∈ range x, u �
     rw [inrLeValuation, mul_pow, mul_pow, hY, ← map_pow, ← map_pow, mul_pow, mul_pow, mul_pow, hE, ← pow_mul]
     simp only [map_mul]
     ring
-  have hNeInProof_2 : ∀ j, ν j ≤ ε j * A := fun j => (Finset.single_le_sum (f := ν) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
+  have argumentInProof_195 : ∀ j, ν j ≤ ε j * A := fun j => (Finset.single_le_sum (f := ν) (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)).trans
     (le_trans (by omega) (Nat.le_mul_of_pos_left _ (hMulLeftCancelIdentity j)))
   have m := mul_mem_mul (pow_mem_pow _ hvImpl (1 + W * A)) (mul_mem_mul hz (optionEquivLeftEqZero hX he (fun j => ε j * A - ν j) (n := l * (W * A) + t)
     ((Finset.sum_le_card_nsmul _ _ (W * A) fun j _ => (Nat.sub_le _ _).trans (Nat.mul_le_mul_right _ (hLeMulOfOneLeRightIdentity j))).trans (by
@@ -307,7 +307,7 @@ theorem algebraMapMemLam {ι : Type} {x : ι → K} (hV : ∀ u ∈ range x, u �
     linear_combination (c + l + 1 : ℤ) * hr - ht] at m
   have k1Impl : E ^ (1 + W * A) = E * (a ^ A * ((∏ j, e j ^ ν j) * ∏ j, e j ^ (ε j * A - ν j))) := by
     rw [pow_add, pow_one, pow_mul, hE, mul_pow, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
-    exact congrArg _ (congrArg _ (Finset.prod_congr rfl fun j _ => by rw [← pow_mul, ← pow_add, Nat.add_sub_cancel' (hNeInProof_2 j)]))
+    exact congrArg _ (congrArg _ (Finset.prod_congr rfl fun j _ => by rw [← pow_mul, ← pow_add, Nat.add_sub_cancel' (argumentInProof_195 j)]))
   have k2Impl : (X ^ (l + 1)) ^ (1 + W * A) = X ^ (N * (lam + 1) * (c + l + 1)) * X ^ n * X ^ (l * (W * A) + t) := by
     rw [← pow_mul, ht, ← pow_add, ← pow_add, add_assoc _ _ t]
   have k3 : ρ ^ (1 + W * A) = ρ ^ (N * (lam + 1)) * ρ ^ r' := by rw [hr, pow_add]

@@ -49,9 +49,9 @@ theorem distLeSqrt_3 {B' : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Θ
       invFun := fun q => (q.1, q.2.2, q.2.1 - ι q.1)
       left_inv := fun q => by simp
       right_inv := fun q => by simp }
-  have hU2Impl : IsUniformLocal (pairVariables B' (pairVariables B2Impl Z)) := submoduleIndep hU e2
+  have argumentInProof_197 : IsUniformLocal (pairVariables B' (pairVariables B2Impl Z)) := submoduleIndep hU e2
   have hI1 : Indep (pairVariables B' Z) D := (indepIff.1 extInProof).2.2
-  have hI2 : Indep B' (pairVariables B2Impl Z) := (indepIff.1 hU2Impl).2.2
+  have hI2 : Indep B' (pairVariables B2Impl Z) := (indepIff.1 argumentInProof_197).2.2
   have hIndepEqMono_36 : Indep B' Z := hI2.mono (submoduleInjectiveSubmodule _) (submoduleInjective_2 _ _)
   have hIndepEqMono_26 : Indep B' B2Impl := hI2.mono (submoduleInjectiveSubmodule _) (submoduleInjective _ _)
   have hIndepEqMono_30 : Indep B' D := hI1.mono (submoduleInjective _ _) (submoduleInjectiveSubmodule _)

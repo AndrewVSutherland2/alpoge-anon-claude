@@ -171,7 +171,7 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
   rcases isEmpty_or_nonempty J with _ | _
   · exact ⟨0, submoduleInProof_40 oneGt fun x => by simp [funext_iff], fun c _ => ⟨fun i => isEmptyElim i, by simp⟩⟩
   choose π hπ using fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => fderivIdentity fun j k => c (j, .inl k)
-  choose ν hNeInProof_2 hLeAddLeftIdentity hPowIdentity_77 using fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => algebraMapIdentity_69 (fun j => normedFieldEqNorm (centerInvariant c j)) condCardInjective
+  choose ν argumentInProof_195 hLeAddLeftIdentity hPowIdentity_77 using fun c : J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) → F => algebraMapIdentity_69 (fun j => normedFieldEqNorm (centerInvariant c j)) condCardInjective
     (W := 2 ^ (σ + 2)) (fun z => (condCardLtCard z).trans (logBound hJImpl).1) fun i j => by
       have := cardStrictBound_3 i
       simp only [condCard, cond]; omega
@@ -179,7 +179,7 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
     submoduleInProof_40 (submoduleGt_5 (submoduleInProof_126 (Kv := Empty) le_rfl hJImpl le_rfl) fun p => (p.1, p.2.map id Empty.elim)) fun c => by
       simp [PrImpl]
   have inlGt := SumProductDefinableOn.disjointUnionImpl (g := fun c j => resultantIffRoots (inlCond_3 (fun j k => c (j, .inl k)) (π c)) (ν c) (j, false) +
-    c (j, .inl (.inl false))) vandermondeEqProd ((inlEqInlCond hJImpl π ν hNeInProof_2).mono le_rfl (fun _ h => hπ _ h) fun _ _ => .rfl)
+    c (j, .inl (.inl false))) vandermondeEqProd ((inlEqInlCond hJImpl π ν argumentInProof_195).mono le_rfl (fun _ h => hπ _ h) fun _ _ => .rfl)
   refine ⟨_, submoduleInProof_198 inlGt ?_, fun c hc => ?_⟩
   · have := Fintype.card_pos (α := J)
     simp only [Fintype.card_empty]
@@ -191,7 +191,7 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
     nlinarith
   have m1 := elimInrInlCond (logBound hJImpl).2 (hπ c hc)
   have prodEqMul := succGt_3 (w := σ + 1) (fun z => kIdentity ((aIdentityLeCard _ z).trans_lt
-    (by simpa [mul_comm] using (logBound hJImpl).1))) (hNeInProof_2 c)
+    (by simpa [mul_comm] using (logBound hJImpl).1))) (argumentInProof_195 c)
   have fl := addIdentity_253 m1.xIdentity_14 m1.evalIffFilter prodEqMul.xIdentity_14 prodEqMul.evalIffFilter
   simp only [ite_eq_left hc]
   refine ⟨fun i j m => ?_, fun γ ρ v => ?_⟩

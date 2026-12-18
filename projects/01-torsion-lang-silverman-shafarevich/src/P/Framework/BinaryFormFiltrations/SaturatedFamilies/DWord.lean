@@ -87,9 +87,9 @@ theorem singleIdentityLeD_2 {d d' n n' : ℕ} (hn : d ≤ n) (hn' : d' ≤ n') :
     ((D.generatedSections (d + 1) (n + 1)).rectProd (D'.generatedSections (d' + 1) (n' + 1))).map (finInf K (n + 1) (n' + 1) (n + n' + 1)) ≤
       D''.generatedSections (d + d' + 1) (n + n' + 1) := by
   have word := (D.submoduleSystem_2 h.word 0 (d + 1)).2
-  have submoduleSystemStep_2 := (D'.submoduleSystem_2 h.submoduleSystemStep_2 0 (d' + 1)).2
-  refine comapIff.2 (h.prod.submoduleSystemLeB (fun _ => word.map _) (fun _ => submoduleSystemStep_2.map _) fun i j => ?_)
-  rw [← comapIff, ← h.prod.singleIdentityIdentity_4 word submoduleSystemStep_2, hIdentity,
+  have argumentInProof_200 := (D'.submoduleSystem_2 h.submoduleSystemStep_2 0 (d' + 1)).2
+  refine comapIff.2 (h.prod.submoduleSystemLeB (fun _ => word.map _) (fun _ => argumentInProof_200.map _) fun i j => ?_)
+  rw [← comapIff, ← h.prod.singleIdentityIdentity_4 word argumentInProof_200, hIdentity,
     finInfIdentity_2 (by rw [natDegree_X_pow]; omega) (by rw [natDegree_X_pow]; omega), ← hIdentity, ← pow_add]
   exact (monoIdentity _ (h.singleIdentityLeD d d')).trans (le_iSup_of_le (α := M.Sub _) ⟨i + j, by omega⟩ le_rfl)
 

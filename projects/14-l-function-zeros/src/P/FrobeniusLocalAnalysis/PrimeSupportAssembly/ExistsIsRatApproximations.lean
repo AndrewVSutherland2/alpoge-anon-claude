@@ -73,7 +73,7 @@ theorem SubalgebraGamPrimitiveElementData.exists_isRat_approximations (hH : Zero
   haveI := subalgebraInProof.neZeroInProof
   haveI : NeZero (Q ^ R.r') := ⟨pow_ne_zero _ R.primeInProof_3.ne_zero⟩
   obtain ⟨hInrGtEqLtMin, hHrangeHdist_4, hHrangeHdist, hHrangeHdist_3, hWeierstrassCurveEqInvLeOneOfOneLe, hZ1, hHrangeHdist_2, hrange, carrierInProof_15, hdist, algebraMapInProof_148, aevalInProof_85⟩ := k₃ subalgebraInProof R hx₃
-  obtain ⟨extInProof, hU2Impl, hc1, hc2Impl⟩ := hCBound_3 subalgebraInProof R hSubalgebraEqLeTrans_8 X Xb hJU
+  obtain ⟨extInProof, argumentInProof_197, hc1, hc2Impl⟩ := hCBound_3 subalgebraInProof R hSubalgebraEqLeTrans_8 X Xb hJU
   obtain ⟨-, -, -, hT, hA, -⟩ := hJumpEqJumpLift subalgebraInProof R hSubalgebraEqLeTrans_9
   obtain ⟨hsplit, hN, -⟩ := IsGaloisScTheory.submoduleZModEqSubalgebra R X Xb hJU hT hA
   obtain ⟨y, hyR, distInProof_13⟩ := k₁ subalgebraInProof R hx₁ X Xb hJU
@@ -81,7 +81,7 @@ theorem SubalgebraGamPrimitiveElementData.exists_isRat_approximations (hH : Zero
   obtain ⟨u, hSpecEqFromSpec, hunImpl, hud⟩ := IsGaloisScTheory.isRatLeDist_7 subalgebraInProof.w hyR hLogLeR_2 hZ1 hHrangeHdist_2 (hsplit ▸ hN) distInProof_13 distMvPolynomial hInrGtEqLtMin hHrangeHdist_4
   obtain ⟨submoduleSubfield_4, supportCoeff_37, hAn, gam_3⟩ := k₄ subalgebraInProof R hSubalgebraEqLeTrans_4 (IsGaloisScTheory.ExpIdentityCarrier_2 R X Xb) extInProof hc1 1 le_rfl hZ1 (IsGaloisScTheory.weierstrassCurve_3 R)
     hHrangeHdist_3 hWeierstrassCurveEqInvLeOneOfOneLe
-  obtain ⟨y2, hAddNeZero_3, h2n, h2InProof_3⟩ := k₄ subalgebraInProof R hSubalgebraEqLeTrans_4 (IsGaloisScTheory.Vright R X Xb) hU2Impl hc2Impl ((subalgebraInProof.x ^ 10).toNNReal) algebraMapInProof_148 aevalInProof_85
+  obtain ⟨y2, hAddNeZero_3, h2n, h2InProof_3⟩ := k₄ subalgebraInProof R hSubalgebraEqLeTrans_4 (IsGaloisScTheory.Vright R X Xb) argumentInProof_197 hc2Impl ((subalgebraInProof.x ^ 10).toNNReal) algebraMapInProof_148 aevalInProof_85
     (IsGaloisScTheory.weierstrassCurve_3 R) hHrangeHdist_3 hWeierstrassCurveEqInvLeOneOfOneLe
   refine ⟨u, submoduleSubfield_4, y2, ⟨?_, ?_, ?_⟩, ⟨?_, hAn, ?_⟩, ⟨?_, h2n, h2InProof_3⟩⟩
   · refine ZeroFreeHalfPlane.Field.Ext.IsRat.mono hSpecEqFromSpec hrange ?_

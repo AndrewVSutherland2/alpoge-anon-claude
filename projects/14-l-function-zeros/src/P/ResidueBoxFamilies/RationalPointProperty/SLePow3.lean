@@ -196,7 +196,7 @@ theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
   refine ⟨mvPolynomialBound, fun ce hce => ?_⟩
   obtain ⟨c₁, hc₁⟩ := hC ce hce
   refine ⟨0, c₁ + 10000, fun C c _ hc => ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ H W _ hWDvdN hIdxEqLeDef_2 y R' D o U δ e₁ S Λ e _ _ _ _ _ _ _ _ _ _ _ extInProof hU2Impl
+  intro B x w sc h η ε Θ m κ kl hMap N R _ H W _ hWDvdN hIdxEqLeDef_2 y R' D o U δ e₁ S Λ e _ _ _ _ _ _ _ _ _ _ _ extInProof argumentInProof_197
     _ _ hAlgebraMapIffValuation _
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith

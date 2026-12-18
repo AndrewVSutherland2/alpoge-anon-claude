@@ -853,10 +853,10 @@ theorem lamIdentity_66 (K F : Type) [Field K] [Field F] [Algebra K F] (D : Deriv
           _ < w (a 0) ^ 7 * (w (a 0) * T) := mul_lt_mul_of_pos_left hPowBound_94 (pow_pos (hpos 0) 7)
           _ = w (a 0) ^ 8 * T := by rw [← mul_assoc, ← pow_succ]
       have h31 : 0 < w (coordinateWronskian D a 3 1) := (Valuation.pos_iff w).2 (aevalElim_16.atTopAlgebraMap 3 1 (by decide))
-      have hU2Impl : w (eighthPowerDifference a) * w (coordinateWronskian D a 3 1) < w (a 0) ^ 8 * T :=
+      have argumentInProof_197 : w (eighthPowerDifference a) * w (coordinateWronskian D a 3 1) < w (a 0) ^ 8 * T :=
         mul_lt_mul hB hSymbol_32 h31 zero_le
       have h : w (coordinateWronskian D a 2 3) * (w (a 0) * N ^ 7) < T * (w (a 0) * N ^ 7) :=
-        lt_of_le_of_lt hw (max_lt (lt_of_lt_of_le extInProof hUc) (lt_of_lt_of_le hU2Impl hUc))
+        lt_of_le_of_lt hw (max_lt (lt_of_lt_of_le extInProof hUc) (lt_of_lt_of_le argumentInProof_197 hUc))
       exact (mul_lt_mul_iff_of_pos_right hc).1 h
     have hLeTransIdentity_58 : w (coordinateWronskian D a 1 2) < T := by
       have rel : coordinateWronskian D a 1 2 * a 3 = -(coordinateWronskian D a 2 3 * a 1) - coordinateWronskian D a 3 1 * a 2 := by

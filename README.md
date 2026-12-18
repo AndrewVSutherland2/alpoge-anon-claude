@@ -421,7 +421,7 @@ its declarations.
 
    * 608 machine-made words that were built on a replaced word follow the new name of the declaration they refer
      to, where every declaration they depend on that carried the word received the same new name;
-   * a word that names a local variable or a hypothesis in a proof says nothing about it: in about 17,600 places
+   * a word that names a local variable or a hypothesis in a proof says nothing about it: in about 18,300 places
      such uses now have a neutral machine-style word (`argumentInProof_130`), five section labels became
      `Auxiliary`, and one local notation was renamed;
    * project 12 has 17 words of its own ([`names/scoped.tsv`](names/scoped.tsv)). They also sat on 17 declarations
@@ -437,7 +437,7 @@ its declarations.
    The names were applied as in step 4, per occurrence and from the tree before the final names
    ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
    [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
-   tables: 138,375 lines in 30,689 files differ from the edition of 16 December, in identifier words and module
+   tables: 139,048 lines in 30,800 files differ from the edition of 16 December, in identifier words and module
    names only. **Draft of 18 December: the verification has not yet been repeated on these files. The results
    reported under [Verification](#verification) are those of 17 December, for the tree before the changes of
    18 December.**

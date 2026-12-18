@@ -77,7 +77,7 @@ theorem locEncodeBound (hic : CastSuccSuccCondition p (gam_2 c U)) (hU : IsOpen 
       fun ω => aevalIdentity_6 (v : ZMod (p ^ (m + 1))) (fun α => encodeBound (m := m) ι r α ω) := by
     funext ω α
     rw [aevalIdentityEqMatrix_3]
-  have hU2Impl : IsUniformLocal fun ω α => ∑ β, ((matrixInProof_53 r v α β : ℤ) : ZMod (p ^ (m + 1))) * encodeBound (m := m) ι r β ω := by
+  have argumentInProof_197 : IsUniformLocal fun ω α => ∑ β, ((matrixInProof_53 r v α β : ℤ) : ZMod (p ^ (m + 1))) * encodeBound (m := m) ι r β ω := by
     rw [e]
     exact PrimeCharPCondition_5.aevalIdentityGt hunif _
   have hL : (fun α => moveVar g (encodeBound (m := m) ι r α)) =
@@ -96,7 +96,7 @@ theorem locEncodeBound (hic : CastSuccSuccCondition p (gam_2 c U)) (hU : IsOpen 
     rw [e1, e2]
     change g • ξ (encodeBound ι r) (matrixInProof_53 r (WittVector.teichmuller p s)) (evalEqZero_2 (m + 1) c) = _
     rw [hξ.2.zMod_5 _ _ _ _ hunif (matrixInProof_691 _), hL,
-      hξ.2.pull (encodeBound ι r) (matrixInProof_53 r v) (matrixInProof_53 r (WittVector.teichmuller p s)) _ hunif hU2Impl (matrixInProof_691 _),
+      hξ.2.pull (encodeBound ι r) (matrixInProof_53 r v) (matrixInProof_53 r (WittVector.teichmuller p s)) _ hunif argumentInProof_197 (matrixInProof_691 _),
       matrixIdentity_673, matrixIdentity_46]
     exact matrixIdentity_349 S hU hUI ok hξ hc hic hunif (wittVectorIdentity_104 s v)
   haveI : Infinite (OnePoint (PrimeFieldClosure p)) := Infinite.of_injective _ OnePoint.coe_injective

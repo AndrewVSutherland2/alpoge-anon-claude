@@ -225,7 +225,7 @@ theorem mulIdentityPowPos : ArithmeticFixedDegreeCondition_30 := by
   refine SetLike.le_def.mp (iSup₂_le fun U hU => ?_) hsub
   intro e he
   rw [Submodule.mem_comap, LinearMap.mulLeft_apply]
-  obtain ⟨extInProof, hU2Impl⟩ := hU
+  obtain ⟨extInProof, argumentInProof_197⟩ := hU
   have hUkImpl : U ≤ k * p ^ m := by omega
   have hPowEqBy_236 : (U : ℝ) / (p : ℝ) ^ m ≤ k := by
     rw [div_le_iff₀ hMulLeM]

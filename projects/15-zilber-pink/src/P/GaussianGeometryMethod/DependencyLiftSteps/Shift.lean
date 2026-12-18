@@ -397,7 +397,7 @@ theorem cardCondition_10 : TypConditionCardConditionCondition_3 := by
       (by norm_num))) hL.low.1
   have hstepImpl : D + c * L.h + L.S.lamBinEntropy ≤ L.top := by
     have hc : (c : ℝ) ≤ L.U := by exact_mod_cast epInProof_3.logLeFinrank
-    have hU2Impl : 4 * (L.U : ℝ) ≤ (L.U : ℝ) ^ 2 := by nlinarith
+    have argumentInProof_197 : 4 * (L.U : ℝ) ≤ (L.U : ℝ) ^ 2 := by nlinarith
     have hPowEqPowLePowRight_110 : (L.U : ℝ) ^ 2 ≤ (L.U : ℝ) ^ 4 := pow_le_pow_right₀ (by linarith) (by norm_num)
     have h1 := mul_le_mul_of_nonneg_right hc hh
     have h2 : 2 * ((L.U : ℝ) + 1) * L.h ≤ (L.U : ℝ) ^ 4 * L.h :=

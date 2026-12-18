@@ -2277,11 +2277,11 @@ theorem IsWeightedHomogeneousWeightedTotal.split (h : IsWeightedHomogeneousWeigh
     simp only [map_one, one_smul, Pi.zero_apply, map_zero, add_zero] at h0
     have hinj : Set.InjOn (fun ν : Option ι →₀ ℕ => (monomial ν.some (1 : k), hEqInProof_65.coeff ν, e - Finsupp.weight m ν.some))
         ↑(hEqInProof_65.support.filter fun ν => ν none = τ * n) := by
-      intro hNeInProof_2 h1 hLeAddLeftIdentity h2 heq
-      have hs : hNeInProof_2.some = hLeAddLeftIdentity.some := monomial_left_injective one_ne_zero (congrArg Prod.fst heq)
-      have hn : hNeInProof_2 none = hLeAddLeftIdentity none :=
+      intro argumentInProof_195 h1 hLeAddLeftIdentity h2 heq
+      have hs : argumentInProof_195.some = hLeAddLeftIdentity.some := monomial_left_injective one_ne_zero (congrArg Prod.fst heq)
+      have hn : argumentInProof_195 none = hLeAddLeftIdentity none :=
         (Finset.mem_filter.1 (Finset.mem_coe.1 h1)).2.trans (Finset.mem_filter.1 (Finset.mem_coe.1 h2)).2.symm
-      rw [← Finsupp.optionElim_some hNeInProof_2, ← Finsupp.optionElim_some hLeAddLeftIdentity, hs, hn]
+      rw [← Finsupp.optionElim_some argumentInProof_195, ← Finsupp.optionElim_some hLeAddLeftIdentity, hs, hn]
     have hp : ∀ ν ∈ hEqInProof_65.support, eval (fun z : Option ι => Option.elim z 1 fun i => y i)
         (map (ev D y).toRingHom (monomial ν (hEqInProof_65.coeff ν))) ≠ 0 → ν none = τ * n := by
       intro ν _ hNeInProof

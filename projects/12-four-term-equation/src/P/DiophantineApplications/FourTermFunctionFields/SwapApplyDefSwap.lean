@@ -1055,7 +1055,7 @@ theorem pointSubmoduleLeMax_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D 
   have hyc := pointSubmoduleEqMul_2 D δ b c' hb hl h2
   have hε : N (δ (b 1 / b 2) / (b 1 / b 2) - δ (b 1 / b 3) / (b 1 / b 3) +
       δ (b 2 / b 3) / (b 2 / b 3)) ≤ N 2 := by
-    have hU2Impl : b 1 / b 2 ≠ 0 := div_ne_zero hB1 hB2
+    have argumentInProof_197 : b 1 / b 2 ≠ 0 := div_ne_zero hB1 hB2
     have hvImpl : b 2 / b 3 ≠ 0 := div_ne_zero hB2 frameInProof_3
     have hU : b 1 / b 3 ≠ 0 := div_ne_zero hB1 frameInProof_3
     have hm := hδ.2.1 (b 1 / b 2) (b 2 / b 3)

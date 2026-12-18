@@ -46,7 +46,7 @@ private lemma matrixIdentity_1164 {p r : Type} [Fintype p] (extInProof : U1Impl)
   rw [d2 z (Set.mem_singleton z) v, d1 z (Set.mem_singleton z) v, matrixEqZero_21, matrixEqZero_21]
   simp
 
-private lemma matrixIdentity_1037 {p r : Type} [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r] (extInProof : U1Impl) (hU2Impl : U2Impl) {H : ℂ → Matrix p p ℝ} {z : ℂ} (B : Matrix p r ℝ)
+private lemma matrixIdentity_1037 {p r : Type} [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r] (extInProof : U1Impl) (argumentInProof_197 : U2Impl) {H : ℂ → Matrix p p ℝ} {z : ℂ} (B : Matrix p r ℝ)
     (hH : AnalyticOnNhdMatrixCondition ℝ H {z}) (hdetImpl : (Bᵀ * H z * B).det ≠ 0) :
     AnalyticOnNhdMatrixCondition ℝ (fun y => continuousLinearMapProj (H y) B) {z} ∧ ∀ v, matrixInProof_35 ℝ (fun y => continuousLinearMapProj (H y) B) z v =
       B * (Bᵀ * H z * B)⁻¹ * Bᵀ * matrixInProof_35 ℝ H z v * (1 - continuousLinearMapProj (H z) B) := by
@@ -58,7 +58,7 @@ private lemma matrixIdentity_1037 {p r : Type} [Fintype p] [DecidableEq p] [Fint
   obtain ⟨a2, d2⟩ := h1 p r p _ (fun _ => Bᵀ) a1 (analyticOnNhdConstGt _ _)
   obtain ⟨a3, d3⟩ := h1 p p p _ H a2 hH
   refine ⟨a3, fun v => ?_⟩
-  have hMulIdentity_438 := (hU2Impl ℝ ℂ r (fun y => Bᵀ * H y * B) z v aG hdetImpl).1
+  have hMulIdentity_438 := (argumentInProof_197 ℝ ℂ r (fun y => Bᵀ * H y * B) z v aG hdetImpl).1
   show matrixInProof_35 ℝ (fun y => B * (Bᵀ * H y * B)⁻¹ * Bᵀ * H y) z v = _
   rw [d3 z (Set.mem_singleton z) v, d2 z (Set.mem_singleton z) v, d1 z (Set.mem_singleton z) v,
     matrixEqZero_21, matrixEqZero_21, hMulIdentity_438, instLogDetMax]
@@ -66,7 +66,7 @@ private lemma matrixIdentity_1037 {p r : Type} [Fintype p] [DecidableEq p] [Fint
     add_zero, Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_assoc]
   abel
 
-private lemma fderivEqMatrix_4 {p r : Type} [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r] (extInProof : U1Impl) (hU2Impl : U2Impl) {H K : ℂ → Matrix p p ℝ} {z : ℂ}
+private lemma fderivEqMatrix_4 {p r : Type} [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r] (extInProof : U1Impl) (argumentInProof_197 : U2Impl) {H K : ℂ → Matrix p p ℝ} {z : ℂ}
     (B : Matrix p r ℝ) (hH : AnalyticOnNhdMatrixCondition ℝ H {z}) (hpos : (H z).PosDef)
     (hHK : ∀ w, matrixInProof_35 ℝ H z w = H z * matrixInProof_35 ℝ K z (I * w)) (hB : Function.Injective B.mulVec) (w : ℂ) :
     fderiv ℝ (fun u => logDet_2 (H u) B) z w = (continuousLinearMapProj (H z) B * matrixInProof_35 ℝ K z (I * w)).trace := by
@@ -77,14 +77,14 @@ private lemma fderivEqMatrix_4 {p r : Type} [Fintype p] [DecidableEq p] [Fintype
     ((h3 r _ aG).1 z (Set.mem_singleton z)).differentiableAt
   have differentiableOnEqExp := (hdiff.hasFDerivAt.log hDPos.ne').fderiv
   simp only [logDet_2]
-  rw [differentiableOnEqExp, FunLike.coe_smul, Pi.smul_apply, (hU2Impl ℝ ℂ r _ z w aG hDPos.ne').2, instLogDetMax, hHK, smul_eq_mul,
+  rw [differentiableOnEqExp, FunLike.coe_smul, Pi.smul_apply, (argumentInProof_197 ℝ ℂ r _ z w aG hDPos.ne').2, instLogDetMax, hHK, smul_eq_mul,
     ← mul_assoc, inv_mul_cancel₀ hDPos.ne', one_mul]
   set A := matrixInProof_35 ℝ K z (I * w)
   rw [show (Bᵀ * H z * B)⁻¹ * (Bᵀ * (H z * A) * B) = ((Bᵀ * H z * B)⁻¹ * Bᵀ * H z * A) * B by
     simp only [Matrix.mul_assoc], Matrix.trace_mul_comm]
   simp only [continuousLinearMapProj, Matrix.mul_assoc]
 
-private lemma fderivEqMatrix_2 {p r : Type} [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r] (extInProof : U1Impl) (hU2Impl : U2Impl) {H K : ℂ → Matrix p p ℝ} {z : ℂ}
+private lemma fderivEqMatrix_2 {p r : Type} [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r] (extInProof : U1Impl) (argumentInProof_197 : U2Impl) {H K : ℂ → Matrix p p ℝ} {z : ℂ}
     (B : Matrix p r ℝ) (hH : AnalyticOnNhdMatrixCondition ℝ H {z}) (hK : AnalyticOnNhdMatrixCondition ℝ K {z}) (hpos : (H z).PosDef)
     (hHK : ∀ w, matrixInProof_35 ℝ H z w = H z * matrixInProof_35 ℝ K z (I * w)) (hB : Function.Injective B.mulVec) (w : ℂ) :
     fderiv ℝ (fun u => (continuousLinearMapProj (H u) B * matrixInProof_35 ℝ K u (I * w)).trace) z w =
@@ -92,7 +92,7 @@ private lemma fderivEqMatrix_2 {p r : Type} [Fintype p] [DecidableEq p] [Fintype
       (continuousLinearMapProj (H z) B * matrixInProof_35 ℝ (fun u => matrixInProof_35 ℝ K u (I * w)) z w).trace := by
   obtain ⟨h1, h2, -⟩ := extInProof ℝ ℂ {z}
   have hdetImpl := (posDefInProof_31 B hpos hB).det_pos.ne'
-  obtain ⟨depInProof_5, derivationSubmodule⟩ := matrixIdentity_1037 extInProof hU2Impl B hH hdetImpl
+  obtain ⟨depInProof_5, derivationSubmodule⟩ := matrixIdentity_1037 extInProof argumentInProof_197 B hH hdetImpl
   have monotoneIterateOfIdLeAckLe := (h2 p p K hK (I * w)).1
   obtain ⟨elimInProof_8, hDistPairCondition⟩ := h1 p p p _ _ depInProof_5 monotoneIterateOfIdLeAckLe
   rw [fderivEqMatrix_3 elimInProof_8, hDistPairCondition z (Set.mem_singleton z), derivationSubmodule, hHK, Matrix.trace_add]
@@ -108,7 +108,7 @@ private lemma matrixIsSymm_17 {p : Type} {H : ℂ → Matrix p p ℝ} {z : ℂ} 
   rw [(hs i j).fderiv_eq]
 
 theorem submoduleMatrix_62 : submoduleMatrix_31 := by
-  intro extInProof hU2Impl traceInProof_9 p r _ _ _ _ H K B u0 hH hK logHeightLeFinrank hB
+  intro extInProof argumentInProof_197 traceInProof_9 p r _ _ _ _ H K B u0 hH hK logHeightLeFinrank hB
   have mvPowerSeriesCoeff : ∀ {F : ℂ → Matrix p p ℝ}, AnalyticOnNhdMatrixCondition ℝ F {u0} → ∀ᶠ u in 𝓝 u0, AnalyticOnNhdMatrixCondition ℝ F {u} := by
     intro F hF
     have h : ∀ i j, ∀ᶠ u in 𝓝 u0, AnalyticAt ℝ (fun x => F x i j) u := fun i j =>
@@ -120,13 +120,13 @@ theorem submoduleMatrix_62 : submoduleMatrix_31 := by
   have hMvPolynomialIdentity_3 := (mvPowerSeriesCoeff hH).and logHeightLeFinrank
   have hφ : ∀ w, (fun u => fderiv ℝ (fun u => logDet_2 (H u) B) u w) =ᶠ[𝓝 u0]
       fun u => (continuousLinearMapProj (H u) B * matrixInProof_35 ℝ K u (I * w)).trace := fun w =>
-    hMvPolynomialIdentity_3.mono fun u hu => fderivEqMatrix_4 extInProof hU2Impl B hu.1 hu.2.1 hu.2.2 hB w
+    hMvPolynomialIdentity_3.mono fun u hu => fderivEqMatrix_4 extInProof argumentInProof_197 B hu.1 hu.2.1 hu.2.2 hB w
   have hPosDefEqSelfOfNhds : (H u0).PosDef := logHeightLeFinrank.self_of_nhds.1
   have hSelfOfNhdsIdentity_3 := logHeightLeFinrank.self_of_nhds.2
   have hsecImpl : ∀ w, fderiv ℝ (fun z => fderiv ℝ (fun u => logDet_2 (H u) B) z w) u0 w =
       (continuousLinearMapProj (H u0) B * matrixInProof_35 ℝ K u0 (I * w) * (1 - continuousLinearMapProj (H u0) B) * matrixInProof_35 ℝ K u0 (I * w)).trace +
       (continuousLinearMapProj (H u0) B * matrixInProof_35 ℝ (fun u => matrixInProof_35 ℝ K u (I * w)) u0 w).trace := fun w => by
-    rw [(hφ w).fderiv_eq, fderivEqMatrix_2 extInProof hU2Impl B hH hK hPosDefEqSelfOfNhds hSelfOfNhdsIdentity_3 hB w]
+    rw [(hφ w).fderiv_eq, fderivEqMatrix_2 extInProof argumentInProof_197 B hH hK hPosDefEqSelfOfNhds hSelfOfNhdsIdentity_3 hB w]
   have hMatrixGt_2 : matrixInProof_35 ℝ (fun u => matrixInProof_35 ℝ K u (I * I)) u0 I = -matrixInProof_35 ℝ (fun u => matrixInProof_35 ℝ K u (I * 1)) u0 1 := by
     have h2 := ((extInProof ℝ ℂ {u0}).2.1 p p K hK I).2 u0 (Set.mem_singleton u0) 1
     simp only [Complex.I_mul_I, mul_one, matrixIdentity_1258]

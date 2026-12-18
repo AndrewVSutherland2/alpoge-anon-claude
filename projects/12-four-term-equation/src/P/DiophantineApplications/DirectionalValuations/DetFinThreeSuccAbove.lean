@@ -2750,7 +2750,7 @@ lemma charZeroCharZeroOfInjectiveAlgebraLe {K F : Type} [Field K] [IsAlgClosed K
   have hn : maxCoordinateValuation w c ≠ 0 := valueNeZero_157 w c hs.ne
   have extInProof : c 0 ^ 7 * c 0 - c 1 ^ 7 * c 1 - c 2 ^ 7 * c 2 + c 3 ^ 7 * c 3 = 0 := by
     linear_combination hs.eq
-  have hU2Impl : c 0 ^ 7 * D (c 0) - c 1 ^ 7 * D (c 1) - c 2 ^ 7 * D (c 2) +
+  have argumentInProof_197 : c 0 ^ 7 * D (c 0) - c 1 ^ 7 * D (c 1) - c 2 ^ 7 * D (c 2) +
       c 3 ^ 7 * D (c 3) = 0 := by
     have e := congrArg D hs.eq
     simp only [map_add, Derivation.leibniz_pow, nsmul_eq_mul, smul_eq_mul] at e
@@ -2758,7 +2758,7 @@ lemma charZeroCharZeroOfInjectiveAlgebraLe {K F : Type} [Field K] [IsAlgClosed K
     have h8Impl : (8 : F) ≠ 0 := by norm_num
     apply mul_left_cancel₀ h8Impl
     linear_combination e
-  have hI := powIdentity_536 (D := D) c (δ ∘ c) extInProof hU2Impl
+  have hI := powIdentity_536 (D := D) c (δ ∘ c) extInProof argumentInProof_197
   simp only [Function.comp_apply] at hI
   set T := 4 * (c 0 ^ 7 * δ (c 0) + c 3 ^ 7 * δ (c 3) - c 1 ^ 7 * δ (c 1) - c 2 ^ 7 * δ (c 2))
     with hTdef

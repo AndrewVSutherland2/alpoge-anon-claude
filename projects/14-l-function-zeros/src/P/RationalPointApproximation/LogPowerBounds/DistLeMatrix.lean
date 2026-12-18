@@ -173,7 +173,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
     simp only [h]
     rw [show (E.h w.W.mass) = E.saturatedFiltration from rfl, BinaryForms.Data.stepIdentityUnusedVariablesEq _ hoff]
   have extInProof : IsUniformLocal E₁ := submoduleSubmoduleHA hE
-  have hU2Impl : IsUniformLocal E₂ := submoduleHASubmodule hE
+  have argumentInProof_197 : IsUniformLocal E₂ := submoduleHASubmodule hE
   refine ⟨?_, ?_⟩
   · have hQmem : (Q : ℤ) ∈ insert (Q : ℤ) ((Finset.univ : Finset (Fin k)).image fun v : Fin k => -((v : ℕ) : ℤ)) :=
       Finset.mem_insert_self _ _
@@ -195,7 +195,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
     have hT : w.derivationInProof.indicatorIdentity P (fun μ => measurableNNReal k f μ / l.toNNReal) (digitAt (P : ℕ) 0 ∘ E₁) ⊞₂
         w.derivationInProof.indicatorIdentity P (fun μ => (f μ - measurableNNReal k f μ) / l.toNNReal) (digitAt (P : ℕ) 0 ∘ E₂) = l.toNNReal⁻¹ • T' := by
       unfold ZeroFreeHalfPlane.PairMemDomUpperData.indicatorIdentity
-      rw [indicatorOfMemDivEqInvMulGt, indicatorOfMemDivEqInvMulGt, hc1, hc2Impl, D.smul hEqnEqBy (zMod_17 extInProof), D.smul asIdealInProof_4 (zMod_17 hU2Impl), c.isometryDistEqEq,
+      rw [indicatorOfMemDivEqInvMulGt, indicatorOfMemDivEqInvMulGt, hc1, hc2Impl, D.smul hEqnEqBy (zMod_17 extInProof), D.smul asIdealInProof_4 (zMod_17 argumentInProof_197), c.isometryDistEqEq,
         c.isometryDistEqEq, updateInProof_23, c.coneIdentityMatrixEq, RadialMetricAction.boxIdentity]
     have : c.W'.IsDense := c.dense
     have spanUniv_33 : T'.firstMoment = 0 := by

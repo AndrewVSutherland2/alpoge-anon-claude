@@ -220,10 +220,10 @@ theorem logBoundLtOfLtOfLe : SumIdentityCondition := by
   have key := powBoundInProof_613 u0 hMulLeMulOfNonnegLeftIdentity_30 hL hw hD0 hD onePoint_30 onePoint_34 (by positivity) he (by positivity) hK
   refine ⟨key.1, key.2.1, ?_⟩
   have h3 : 3 / √t = 3 * u := by rw [← hs, hu]; ring
-  have hNeInProof_2 : 0 < sumIdentity_16 η l j - 1 := by linarith [key.1]
+  have argumentInProof_195 : 0 < sumIdentity_16 η l j - 1 := by linarith [key.1]
   have inlInr_2 : 0 ≤ sumIdentity_22 η l / (sumIdentity_16 η l j - 1) + 4 * (lo η l * ε + 6) +
       (sumIdentity_11 t : ℝ) * (lo η l * ε + 6) ^ 2 / sumIdentity_16 η l j + 9 * ((sumIdentity_11 t : ℝ) + 2) := by
-    have h1 := div_nonneg hD0 hNeInProof_2.le
+    have h1 := div_nonneg hD0 argumentInProof_195.le
     have h2 : 0 ≤ (sumIdentity_11 t : ℝ) * (lo η l * ε + 6) ^ 2 / sumIdentity_16 η l j :=
       div_nonneg (by positivity) (by linarith [key.1])
     have h4 : 0 ≤ lo η l * ε := by positivity

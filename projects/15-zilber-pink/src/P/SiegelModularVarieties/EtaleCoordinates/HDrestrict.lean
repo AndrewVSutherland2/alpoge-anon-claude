@@ -39,7 +39,7 @@ private lemma derivEqMatrix (L : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) {F :
   rw [h.deriv]
   rfl
 
-private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : LinearODEUniqueness)
+private lemma mulMemV_2 (extInProof : U1Impl) (argumentInProof_197 : U2Impl) (hB0 : LinearODEUniqueness)
     {𝔥 V : Submodule ℂ (Matrix n n ℂ)} {b : Matrix n n ℂ}
     (hV : ∀ a ∈ 𝔥, ∀ z ∈ V, a * z - z * a ∈ V) (hb : ∀ a ∈ 𝔥, a * b - b * a ∈ V)
     {C Ω : ℂ → Matrix n n ℂ} {T : Set ℂ} (isOpenInProof_32 : IsOpen T) (isPreconnectedInProof_12 : IsPreconnected T)
@@ -65,7 +65,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : LinearOD
       Ω t * (C t * b * (C t)⁻¹) - C t * b * (C t)⁻¹ * Ω t := by
     intro t ht
     have hCt : AnalyticOnNhdMatrixCondition ℂ C {t} := fun i j => (hC i j).mono (Set.singleton_subset_iff.2 ht)
-    have hinv := (hU2Impl ℂ ℂ n C t 1 hCt (hdetImpl t ht)).1
+    have hinv := (argumentInProof_197 ℂ ℂ n C t 1 hCt (hdetImpl t ht)).1
     have hIntegrableGtMul : C t * (C t)⁻¹ = 1 := Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 (hdetImpl t ht))
     have e1 : matrixInProof_35 ℂ (fun s => C s * b * (C s)⁻¹ - b) t 1 = matrixInProof_35 ℂ (fun s => C s * b * (C s)⁻¹) t 1 := by
       ext i j; simp [matrixInProof_35]
@@ -124,7 +124,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : LinearOD
 end
 
 theorem hDrestrict_2 : ConstantZeroIdealIdentityCondition := by
-  intro extInProof hU2Impl hB0 extInProof_102 d n _ _ _ _ c D 𝔥 hIsOpenEqIsOpenBall hDrestrict hc hdetImpl hom hw1 w hw
+  intro extInProof argumentInProof_197 hB0 extInProof_102 d n _ _ _ _ c D 𝔥 hIsOpenEqIsOpenBall hDrestrict hc hdetImpl hom hw1 w hw
   obtain ⟨w1Impl, hAnalyticAtFunSum, hc1⟩ := hw1
   refine ⟨hdetImpl w hw, fun V b hV hb => ?_⟩
   show c w * b * (c w)⁻¹ - b ∈ V
@@ -168,7 +168,7 @@ theorem hDrestrict_2 : ConstantZeroIdealIdentityCondition := by
     intro t ht
     rw [hchain ℓ t (hAnalyticAtEqBy_10 t) ht]
     simp only [hderImpl]
-  have key := mulMemV_2 extInProof hU2Impl hB0 hV hb (hIsOpenEqIsOpenBall.preimage hContinuousEqContinuousConst)
+  have key := mulMemV_2 extInProof argumentInProof_197 hB0 hV hb (hIsOpenEqIsOpenBall.preimage hContinuousEqContinuousConst)
     isPreconnectedInProof_12.isPreconnected hT0Impl (by rw [hValueNonneg_25]; exact hc1) hC (fun t ht => hdetImpl _ ht) mvPowerSeriesPderiv hAnalyticAtGt hd 1 coefficientNormInProof
   rwa [hLogEqLeTrans] at key
 

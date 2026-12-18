@@ -11,7 +11,7 @@ open scoped MatrixGroups ModularForm
 
 theorem maxMaxEqLeft : LogConditionLogCondition := by
   intro C hC hSLeSubmoduleCompletion hEqInProof_38 hLP scaleInProof_5 qParamInProof_5 hquotInProof_2
-  obtain ⟨U, b', extInProof, hU2Impl, hNormLeExp, naturalInProof_47⟩ := hLP
+  obtain ⟨U, b', extInProof, argumentInProof_197, hNormLeExp, naturalInProof_47⟩ := hLP
   have subfieldInvFun : (1 : ℝ) ≤ C := by exact_mod_cast hC
   have hmax : max (C : ℝ) 1 = C := max_eq_left subfieldInvFun
   intro M w hM hw hinv m γ hinj
@@ -54,7 +54,7 @@ theorem maxMaxEqLeft : LogConditionLogCondition := by
     B.differentiable.continuous.continuousOn
   refine hquotInProof_2 C hC M m Y (log 3 + 2 * log m + 2 * log (max aevalIdentityEqArithmeticAction 1 ^ m * max MatrixEncardCondition 1 ^ m) +
     2 * Y * (m * log K₀)) 2 hM hY0Impl hHahnSeriesIdentity fun D hD ↦ ?_
-  have key := CorollariesCondition_42.powLeLog_32 hSLeSubmoduleCompletion hEqInProof_38 qParamInProof_5 (C : ℝ) U b' extInProof hU2Impl hNormLeExp naturalInProof_47 M hM w u b
+  have key := CorollariesCondition_42.powLeLog_32 hSLeSubmoduleCompletion hEqInProof_38 qParamInProof_5 (C : ℝ) U b' extInProof argumentInProof_197 hNormLeExp naturalInProof_47 M hM w u b
     hu hwu hb hinv m hm γ hinj B A hB0 hA hAB Y hY0Impl hHahnSeriesIdentity K₀ hK₀ hK (max aevalIdentityEqArithmeticAction 1) (max MatrixEncardCondition 1)
     (le_max_right _ _) (le_max_right _ _)
     (fun q hq ↦ (hSA q (mem_closedBall_zero_iff.mpr hq)).trans (le_max_left _ _))

@@ -245,7 +245,7 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
   have key1Impl := ResidueFamilyEstimates.minGt_4 (p := fun α => (matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2)).of_applyInProof h η)
     (θ := (1 / 10 : ℝ≥0)) (q' := fun _ : σ₀ × Fin (r + 1) => q₁)
     hByIdentity hσ hU' hθ hValuePos_26 hp (fun _ => hq4) (fun _ => hLogLeU) Y.y hex hcell Y.abv
-  have hU2Impl : U - 10 * Real.log sc.T + 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith
+  have argumentInProof_197 : U - 10 * Real.log sc.T + 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith
   have hex2 : ∀ (Q : σ₀ × Fin (r + 1) → ℕ) [∀ α, NeZero (Q α)], (∀ α, (q : ℝ) * sc.T ^ 10 ≤ Q α) →
       (∀ α, 3 * sc.n * Real.log sc.Y ≤ Real.log (Q α) ∧
         Real.log (Q α) ≤ U - 10 * Real.log sc.T + 30 * Real.log sc.T) →
@@ -253,7 +253,7 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
         (fun j μ => min ((matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2)).of_applyInProof h η j μ) (1 / 10))) := by
     intro Q _ hQ logInProof_156 α
     exact (hex Q hQ (fun α' => ⟨(logInProof_156 α').1, by linarith [(logInProof_156 α').2]⟩) α).2.1
-  have key2Impl := ResidueFamilyEstimates.famGt_4 hByIdentity hσ hU2Impl 10 _ hex2 key1Impl
+  have key2Impl := ResidueFamilyEstimates.famGt_4 hByIdentity hσ argumentInProof_197 10 _ hex2 key1Impl
   have hfunImpl : (fun α : σ₀ × Fin (r + 1) => (matrixInProof_197 r (g α.1) α.2).of_applyInProof h η) =
       fun α => (10 : ℝ≥0) • fun j μ => min ((matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2)).of_applyInProof h η j μ) (1 / 10) := by
     funext α

@@ -37,7 +37,7 @@ theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), RefinementStepWith (max 
   refine ⟨max x₁ x₂, ?_⟩
   intro x hx η hη hPowBound_101 n hxn hnx w sc h hn hT hY0Impl hTY hSubmoduleDepMembership hSup m Λ _ _ _ f G e₀ side hmn hW hfm hcard hG1Impl hG2Impl he₀
     hz hs1 hs2Impl hMaxEqBy_2 psumInProof
-  obtain ⟨hx1, hLogLeLx, hn1, hSqrtIdentity_3, h9Impl, hb, hc, hB, hcs, hT0Impl, h5, ho, he, extInProof, hU2Impl, hNormLeExp, hUT, hM, hρ, hIsOpenIdentity, hδ⟩ :=
+  obtain ⟨hx1, hLogLeLx, hn1, hSqrtIdentity_3, h9Impl, hb, hc, hB, hcs, hT0Impl, h5, ho, he, extInProof, argumentInProof_197, hNormLeExp, hUT, hM, hρ, hIsOpenIdentity, hδ⟩ :=
     hx₁ x (le_trans (le_max_left _ _) hx) n hxn hnx sc.T hT
   have hmodImpl := hx₂ x (le_trans (le_max_right _ _) hx) n hxn hnx m G e₀ hmn hG2Impl he₀
   have hn0Impl : (0 : ℝ) ≤ n := by linarith
@@ -185,7 +185,7 @@ theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), RefinementStepWith (max 
   have key := hG ((n : ℝ) ^ 4) h9Impl w sc h η m Λ f (fun s => e₀ + (G + 1) * s) (fun s => if s = 0 then e₀ else side)
     G E₁ n (sc.T ^ (-(3 / 4 : ℝ))) ((n : ℝ) ^ (-(4 * c₂))) (3 * sc.n * Real.log sc.Y) (sc.T ^ (1 / 1000 : ℝ) / 3)
     (x ^ (-(A' + 1))) ((m : ℝ) * Real.log 5 + cS * Real.log sc.T) a1 hW hfm a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe hMulLeMulOfNonnegLeftIdentity_4 hMulNonnegIdentity_34 hPowIdentity_21 hAlgebraicIndepOn hPowEqRpowNonneg_11
-    ho hLogEqBy_121 hLogBound_89 hLogEqBy_132 hLogEqBy_63 extInProof hPowEqRpowNonneg_5 hU2Impl hLogIdentity_139 hLogEqBy_70 hLogInProof hMaxEqBy_2 hCardEqBy_70 S₁
+    ho hLogEqBy_121 hLogBound_89 hLogEqBy_132 hLogEqBy_63 extInProof hPowEqRpowNonneg_5 argumentInProof_197 hLogIdentity_139 hLogEqBy_70 hLogInProof hMaxEqBy_2 hCardEqBy_70 S₁
   obtain ⟨S', hS'⟩ := key
   refine ⟨E₁ + 1 / (n : ℝ) ^ 4, ((n : ℝ) ^ 4) ^ 3, 2 * sc.T ^ (-(3 / 4 : ℝ)) + sc.T⁻¹, ((n : ℝ) ^ 4) ^ (-(max C₃ 0)),
     sc.T ^ (1 / 1000 : ℝ) / 3 - ((n : ℝ) ^ 4) ^ 3,

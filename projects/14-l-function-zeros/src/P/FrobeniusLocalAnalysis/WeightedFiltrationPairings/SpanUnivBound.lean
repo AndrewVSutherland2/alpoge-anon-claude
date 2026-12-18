@@ -102,11 +102,11 @@ theorem oneBoundSide : E.NumberFieldCloseLogHeightSetupData F.m 0 F.q₁ := by
     set U : ℝ := (E.Υ : ℝ)
     rcases le_or_gt (u * U ^ 2) 1 with h1 | h1
     · nlinarith [pow_le_pow_left₀ zero_le_one hUInclusion 3]
-    · rcases Nat.eq_or_lt_of_le hU with extInProof | fderiv_inv_and_det
+    · rcases Nat.eq_or_lt_of_le hU with extInProof | argumentInProof_197
       · have hq : F.q₁ = F.q := by rw [F.q₁_eq, ← extInProof, Nat.div_one]
         have : U = 1 := by simp [U, ← extInProof]
         rw [hq, this]; rw [this] at h4; simpa using h4
-      · have hLogIdentity_95 : 2 ≤ E.Υ := hU2Impl
+      · have hLogIdentity_95 : 2 ≤ E.Υ := argumentInProof_197
         have hMLeN : (2 : ℝ) ≤ U := by show (2 : ℝ) ≤ (E.Υ : ℝ); exact_mod_cast hLogIdentity_95
         have hu : 0 < u * U ^ 2 := by linarith
         nlinarith [mul_le_mul_of_nonneg_left hMLeN hu.le]

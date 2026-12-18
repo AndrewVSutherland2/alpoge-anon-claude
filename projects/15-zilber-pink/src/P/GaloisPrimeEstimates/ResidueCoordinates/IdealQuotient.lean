@@ -172,8 +172,8 @@ theorem submoduleExpIdentity_19 {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (hb 
     obtain ⟨h1, h2⟩ := Prod.mk.inj h
     show H (X'' ω) (Y₀ ω) = H (X'' ω') (Y₀ ω')
     rw [h1, h2]
-  · have hU2Impl : IsUniformLocal (pairVariables X'' fun ω => E (X'' ω) (Y₀ ω)) := hU.comp (uniqueApplySymmApply Φ)
-    refine (indepIff.1 hU2Impl).2.2.symm.mono ?_ (ExportDependsOnTheory.submoduleInjectiveSubmodule X'')
+  · have argumentInProof_197 : IsUniformLocal (pairVariables X'' fun ω => E (X'' ω) (Y₀ ω)) := hU.comp (uniqueApplySymmApply Φ)
+    refine (indepIff.1 argumentInProof_197).2.2.symm.mono ?_ (ExportDependsOnTheory.submoduleInjectiveSubmodule X'')
     intro ω ω' h
     have h' : E (X'' ω) (Y₀ ω) = E (X'' ω') (Y₀ ω') := h
     show H (X'' ω) (Y₀ ω) = H (X'' ω') (Y₀ ω')

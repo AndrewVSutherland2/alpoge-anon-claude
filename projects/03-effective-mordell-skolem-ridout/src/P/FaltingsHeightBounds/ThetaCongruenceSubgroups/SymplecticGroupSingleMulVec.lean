@@ -40,11 +40,11 @@ lemma subDivisibility_10 {ι : Type} [Fintype ι] [DecidableEq ι] {M : Matrix �
 lemma MatrixIsSymmCondition_7.subIffOneApply {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ}
     (h : MatrixIsSymmCondition_7 γ) : ArithmeticAbelianHeightsCondition_3 2 γ := by
   rw [subIff_52]
-  rcases h with ⟨B, -, rfl⟩ | ⟨B, -, rfl⟩ | ⟨U, hU, hU2Impl, rfl⟩
+  rcases h with ⟨B, -, rfl⟩ | ⟨B, -, rfl⟩ | ⟨U, hU, argumentInProof_197, rfl⟩
   · rintro (i | i) (j | j) <;> simp [one_apply, -nsmul_eq_mul]
   · rintro (i | i) (j | j) <;> simp [one_apply, -nsmul_eq_mul]
-  · have hV := subIff_52.1 (subIffMulSub (nonsing_inv_mul U hU) hU2Impl)
-    have hLogIdentity_95 := subIff_52.1 hU2Impl
+  · have hV := subIff_52.1 (subIffMulSub (nonsing_inv_mul U hU) argumentInProof_197)
+    have hLogIdentity_95 := subIff_52.1 argumentInProof_197
     rintro (i | i) (j | j)
     · simpa [one_apply] using hLogIdentity_95 i j
     · simp
@@ -75,13 +75,13 @@ lemma MatrixIsSymmCondition_7.fderivIdentity {γ : symplecticGroup (Fin g) ℤ} 
     calc (γ⁻¹).1 = (γ⁻¹).1 * (γ.1 * N) := by rw [hN, mul_one]
       _ = N := by
         rw [← mul_assoc, ← MulMemClass.coe_mul, inv_mul_cancel, OneMemClass.coe_one, one_mul]
-  rcases h with ⟨B, hB, hγ⟩ | ⟨B, hB, hγ⟩ | ⟨U, hU, hU2Impl, hγ⟩
+  rcases h with ⟨B, hB, hγ⟩ | ⟨B, hB, hγ⟩ | ⟨U, hU, argumentInProof_197, hγ⟩
   · refine Or.inl ⟨-B, hB.neg, key _ ?_⟩
     rw [hγ, fromBlocks_multiply]; simp
   · refine Or.inr (Or.inl ⟨-B, hB.neg, key _ ?_⟩)
     rw [hγ, fromBlocks_multiply]; simp
   · refine Or.inr (Or.inr ⟨U⁻¹, isUnit_nonsing_inv_det U hU,
-      subIffMulSub (nonsing_inv_mul U hU) hU2Impl, key _ ?_⟩)
+      subIffMulSub (nonsing_inv_mul U hU) argumentInProof_197, key _ ?_⟩)
     rw [hγ, nonsing_inv_nonsing_inv U hU, fromBlocks_multiply]
     simp [mul_nonsing_inv U hU, ← transpose_mul]
 

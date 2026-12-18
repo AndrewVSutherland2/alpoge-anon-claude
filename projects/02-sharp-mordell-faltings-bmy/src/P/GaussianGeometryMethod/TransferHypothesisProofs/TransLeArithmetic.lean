@@ -298,7 +298,7 @@ theorem transLeArithmetic : SubmoduleConditionCondition_14 := by
     exact (powBoundInProof_431 ha hca (by omega) (by omega) hBoundedDegreeMemUniv hB (hX ▸ hU)).trans hJImpl)
   have hcU : (c : ℝ) ≤ U := by exact_mod_cast (by omega : c ≤ U)
   have haU : a ≤ U := hac.trans hcU
-  have hU2Impl : (U : ℝ) ^ 2 ≤ (U : ℝ) ^ (60 * K) := pow_le_pow_right₀ hU₁ (by omega)
+  have argumentInProof_197 : (U : ℝ) ^ 2 ≤ (U : ℝ) ^ (60 * K) := pow_le_pow_right₀ hU₁ (by omega)
   have hPowEqPowLePowRight_20 : (U : ℝ) ^ 14 ≤ (U : ℝ) ^ (60 * K) := pow_le_pow_right₀ hU₁ (by omega)
   have hPowEqBy_103 : 24 * (U : ℝ) ^ 13 ≤ (U : ℝ) ^ 14 := by
     rw [show (U : ℝ) ^ 14 = U * U ^ 13 by ring]
@@ -330,7 +330,7 @@ theorem transLeArithmetic : SubmoduleConditionCondition_14 := by
       hU ▸ (Nat.pow_le_pow_left hQLeX 100).trans (Nat.pow_le_pow_right (by omega) (by omega))
     exact_mod_cast this
   have hsize : (Q : ℝ) ^ 100 * indicatorIdentity_3 F n ≤ J :=
-    ((mul_le_mul mvPowerSeriesPderiv_2 hToBlocksEqSym hIndicatorIdentityEqBy_2 (by linarith)).trans_eq (sq _).symm).trans ((hU2Impl.trans hkeyImpl).trans hJImpl)
+    ((mul_le_mul mvPowerSeriesPderiv_2 hToBlocksEqSym hIndicatorIdentityEqBy_2 (by linarith)).trans_eq (sq _).symm).trans ((argumentInProof_197.trans hkeyImpl).trans hJImpl)
   have hfieldImpl : 20 * (a ^ 2 + D) ≤ J := by
     refine le_trans ?_ hflatImpl
     have : (1 : ℝ) ≤ (n : ℝ) ^ 3 := one_le_pow₀ (Nat.one_le_cast.2 hn)

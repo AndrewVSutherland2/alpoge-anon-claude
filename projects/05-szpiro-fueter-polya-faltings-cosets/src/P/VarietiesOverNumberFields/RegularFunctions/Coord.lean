@@ -95,15 +95,15 @@ theorem coordInProof_14 : PointConditionCondition_7 := by
     push_cast
     ring
   choose ZsImpl ModelElimCondition hZs hMs using hClosedsNeTop
-  obtain ⟨extInProof, hU2Impl, hNormLeExp⟩ := boundInProof_9 k (toBaseDim_2 V)
+  obtain ⟨extInProof, argumentInProof_197, hNormLeExp⟩ := boundInProof_9 k (toBaseDim_2 V)
   obtain ⟨subringDepGt, hZu, hu⟩ := extInProof ((Set.range fun i : {i // f i ≠ 0} => f i) ∪
       Set.range fun i => V.coord i / V.coord 0) ((Set.finite_range _).union (Set.finite_range _))
     (by
       rintro (⟨i, hi⟩ | ⟨i, hi⟩)
       · exact i.2 hi
       · exact div_ne_zero (V.coordNeZero i) (V.coordNeZero 0) hi)
-  obtain ⟨hCoord_19, boundedDegree_145, hKs⟩ := hU2Impl K
-  obtain ⟨monoidAlgebraColIdentity, hZord, hAs⟩ := hU2Impl A
+  obtain ⟨hCoord_19, boundedDegree_145, hKs⟩ := argumentInProof_197 K
+  obtain ⟨monoidAlgebraColIdentity, hZord, hAs⟩ := argumentInProof_197 A
   obtain ⟨MvPolynomialAevalCondition_44, mulIdentityEqMatrix, disjointSupport, hB⟩ := integerInProof_17 k V D D' logDiscr hD hCoord_9 hOneLeLogDiscr
   have hAx : ∀ x : V.X, ∃ b, x ∈ (V.chartImpl b).1 ∧
       IsUnitAt (V := toBaseDim_2 V) x ((V.coord 0 / V.coord b) / A.eqn x) := fun x =>

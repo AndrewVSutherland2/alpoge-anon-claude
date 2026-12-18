@@ -58,16 +58,16 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
       | some a => exact heightBound (Subtype.val : A → K) U a
     · rw [pow_two, mul_inv_cancel_left₀ (valuePos_14 _ U).ne']
   choose r1 r2 addBound using fun o => inlEqElim k K S σ _ O φ u i E (Equiv.refl _) _ Δ sj lo coeffEqSupport submoduleZMod natDegreeBound un (fun j => ⟨valuationSubringInProof_7 j, rfl⟩) hHasFiniteSupportIdentity A μ _ m m0 nb singleMembership hμ (ga o)
-  obtain ⟨ν, hValuePos_28, hNeInProof_2, hLeAddLeftIdentity⟩ : ∃ ν : ValuationSubring K → ℕ, ν O = 0 ∧ (∀ U, μ U = 1 → ν U = 1) ∧ ∀ U ≠ O, μ U ≠ 1 → ν U = m + 1 :=
+  obtain ⟨ν, hValuePos_28, argumentInProof_195, hLeAddLeftIdentity⟩ : ∃ ν : ValuationSubring K → ℕ, ν O = 0 ∧ (∀ U, μ U = 1 → ν U = 1) ∧ ∀ U ≠ O, μ U ≠ 1 → ν U = m + 1 :=
     ⟨fun U => if μ U = 1 then 1 else if U = O then 0 else m + 1, (if_neg (by omega)).trans (if_pos rfl), fun U q => if_pos q, fun U q q' => (if_neg q').trans (if_neg q)⟩
-  have hElimIdentity_37 : ∀ U ≠ O, 0 < ν U := fun U q => (em (μ U = 1)).elim (fun x => (hNeInProof_2 U x).ge) fun x => (hLeAddLeftIdentity U q x).symm ▸ m.succ_pos
+  have hElimIdentity_37 : ∀ U ≠ O, 0 < ν U := fun U q => (em (μ U = 1)).elim (fun x => (argumentInProof_195 U x).ge) fun x => (hLeAddLeftIdentity U q x).symm ▸ m.succ_pos
   have rr := fun m g => (((uniformPoints_9 k K fg σ u E submoduleZMod).1 ν m).1 g)
   obtain ⟨c1, c2, c3Impl, -⟩ := cardIdentity_14 m0
   obtain ⟨ofNatCond, -, ofNatCond_2, -⟩ := cardIdentity_14 m.succ_pos
   have genIdentity : ∀ o : Option A, subalgebraInProof_8 E ν m (fun _ => 1) (o.elim 1 Subtype.val * t) := fun o U d π p => by
     have := (ga o U d π p).mono (i1Impl U)
     by_cases x : μ U = 1
-    · rwa [hNeInProof_2 U x, ← x]
+    · rwa [argumentInProof_195 U x, ← x]
     · rcases eq_or_ne U O with rfl | y
       · rwa [hValuePos_28, ← hSmallIdentity_4]
       · rw [hLeAddLeftIdentity U y x, c2, ← c3Impl]
@@ -80,7 +80,7 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
       rw [← map_pow, ← map_mul, pow_succ', mul_assoc, inv_mul_cancel_left₀ un.1, mul_comm]
     have l : m - m ⌈/⌉ μ U ≤ m + 1 - (m + 1) ⌈/⌉ ν U ∧ m - m ⌈/⌉ ν U ≤ m + 1 - (m + 1) ⌈/⌉ ν U := by
       by_cases x : μ U = 1
-      · rw [hNeInProof_2 U x, x, c1, Nat.sub_self]
+      · rw [argumentInProof_195 U x, x, c1, Nat.sub_self]
         exact ⟨Nat.zero_le _, Nat.zero_le _⟩
       · rw [hLeAddLeftIdentity U y x, ofNatCond_2]
         exact ⟨Nat.sub_le _ _, Nat.sub_le _ _⟩
@@ -150,5 +150,5 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
   · exact boundedByJacobianPow_mul_pow_of_le p (fa j U d π p) (by rw [Pi.zero_apply, ceilDiv_zero]; exact Nat.sub_le _ _)
   · obtain ⟨π, p⟩ := valuationIdentity_2 d.1
     have := fa j U d π p
-    rwa [hNeInProof_2 U (μ2 U q (idealMemAdjoin p ((cardIdentity_14 inlInr_2).2.2.2 _ (hElimIdentity_37 U fun e => (valueNeZero_2 U q).1.ne' (e ▸ hSmallIdentity_4))) this l)), (cardIdentity_14 inlInr_2).1, Nat.sub_self, pow_zero, mul_one] at this
+    rwa [argumentInProof_195 U (μ2 U q (idealMemAdjoin p ((cardIdentity_14 inlInr_2).2.2.2 _ (hElimIdentity_37 U fun e => (valueNeZero_2 U q).1.ne' (e ▸ hSmallIdentity_4))) this l)), (cardIdentity_14 inlInr_2).1, Nat.sub_self, pow_zero, mul_one] at this
 end UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.C

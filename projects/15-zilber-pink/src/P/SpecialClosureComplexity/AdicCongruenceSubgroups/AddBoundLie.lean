@@ -43,7 +43,7 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
       neg_eq_zero]
     exact funext fun _ => map_zero φ⟩ (fun a m b k => nV a m b (Submodule.mem_sup_left k))
     ⟨tr.sub.1.1, submoduleIff_2.2 le_sup_left tr.sub.1.2⟩ tr.tor.1 tr.tor.2.1 tr.sub.2
-  obtain ⟨zMod_4, ε, σ, μ, ν, hMulLeftCancelIdentity, hLeMulOfOneLeRightIdentity, hfInProof_11, hZModKind, hμ, sl, hNeInProof_2, hLeAddLeftIdentity, hPowIdentity_77, argumentInProof_167, kind⟩ := logBound_4 e fa
+  obtain ⟨zMod_4, ε, σ, μ, ν, hMulLeftCancelIdentity, hLeMulOfOneLeRightIdentity, hfInProof_11, hZModKind, hμ, sl, argumentInProof_195, hLeAddLeftIdentity, hPowIdentity_77, argumentInProof_167, kind⟩ := logBound_4 e fa
   have hSubringIdentity_8 : ∀ a ∈ integralBound 𝔱, ∀ b ∈ integralBound (aevalIdentity_2 D U), colIdentity D.L a b ∈ integralBound (aevalIdentity_2 D U) :=
     integralBoundMembership fun a m b k => nV a (tr.sub.2 m) b (Submodule.mem_sup_left k)
   have subringExt : ∀ a ∈ integralBound (algebraMapIdentity_3 D U t), ∀ b ∈ integralBound (aevalIdentity_2 D U), colIdentity D.L a b = 0 := fun a m b k =>
@@ -122,8 +122,8 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
         rw [mulVec_mulVec, iffSubmoduleMemBot.1 g.2 _ hCenEqLinearMap, ← mulVec_mulVec, mulVec_mulVec x, hLeMulOfOneLeRightIdentity])
     rw [← mulVec_mulVec, ← mulVec_mulVec, ← mvPolynomialIff k g p, h.mulBoundInProof, h.mulBoundInProof, topEqAlg g, topEqAlg g, h.mulBoundInProof, mvPolynomialIff _ (inv_mem g) (inv_mem p)]
   rcases kind with ⟨⟨μ, rfl⟩, ev⟩ | ⟨ev, baseInProof_2⟩
-  · obtain ⟨c', hMemEigenspaceIff_2⟩ := aevalEqZero_16 R hNeInProof_2 hPowIdentity_77
-    obtain ⟨g, hg⟩ := tor pl rtImpl dvd_rfl rtImpl.pt.2.1 hNeInProof_2 hMemEigenspaceIff_2
+  · obtain ⟨c', hMemEigenspaceIff_2⟩ := aevalEqZero_16 R argumentInProof_195 hPowIdentity_77
+    obtain ⟨g, hg⟩ := tor pl rtImpl dvd_rfl rtImpl.pt.2.1 argumentInProof_195 hMemEigenspaceIff_2
     obtain ⟨co, f1, ⟨w, g1, e1, e1'⟩, ⟨⟨k, hk⟩, -⟩, -⟩ := hg (-1) (by norm_num)
     rw [inv_neg_one, ← e1] at e1'
     rw [← e1] at co f1 hk
@@ -235,7 +235,7 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
     fun σ _ => matrixIdentity_94 σ α, fun k g _ p => (cα _ (by
       have : k.1 *ᵥ _ = _ := (p _ (qParamIff tt)).1
       rw [show MvPolynomialIsHomogeneousCondition D.L k.1 from g.1.1, this])).symm, fun v p p' b k => ?_⟩
-  have hVIdentityIdentity := vIdentity_4 ν hNeInProof_2 hLeAddLeftIdentity fun b o => by
+  have hVIdentityIdentity := vIdentity_4 ν argumentInProof_195 hLeAddLeftIdentity fun b o => by
     obtain ⟨v, m, r⟩ := ev.ge (Submodule.mem_sup_left ⟨b, o⟩)
     rw [← show ε *ᵥ v = b from r, comapAlgebraMap_12, show colIdentity D.L ν v = _ from Module.End.mem_eigenspace_iff.1 m, zero_smul, mulVec_zero]
   obtain ⟨_, ⟨u, rfl⟩, _, ⟨a, m, rfl⟩, r⟩ := Submodule.mem_sup.1 (ev.le ⟨v, Module.End.mem_eigenspace_iff.2

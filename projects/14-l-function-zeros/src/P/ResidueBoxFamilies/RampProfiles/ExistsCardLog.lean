@@ -64,7 +64,7 @@ theorem existsCardLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
   refine ⟨naturalInProof_34, fun ce hLeOfMaxLeLeftIdentity => ?_⟩
   obtain ⟨c₁, hc₁⟩ := hce ce hLeOfMaxLeLeftIdentity
   refine ⟨4, fun C hC => ⟨max c₁ 2000, fun c hc => ?_⟩⟩
-  intro Θ B x w sc h η m r σ₀ _ _ g q q' U hSet stepsInProof hr1 hrm hmn integralNormalizationInProof hq hq' extInProof hU2Impl hByIdentity Q₀ inrInProof_38 hqInProof hLogIdentity_61
+  intro Θ B x w sc h η m r σ₀ _ _ g q q' U hSet stepsInProof hr1 hrm hmn integralNormalizationInProof hq hq' extInProof argumentInProof_197 hByIdentity Q₀ inrInProof_38 hqInProof hLogIdentity_61
   have hc1 : c₁ ≤ c := le_trans (le_max_left _ _) hc
   have hc2Impl : 2000 ≤ c := le_trans (le_max_right _ _) hc
   have hMaxEqLeMaxRight_10 : (2000 : ℝ) ≤ c := by exact_mod_cast hc2Impl
