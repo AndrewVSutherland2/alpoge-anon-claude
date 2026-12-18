@@ -9,10 +9,11 @@ The result is checked against the extraction of the final build, and the mapping
 holds; otherwise the program reports why on stderr and ends with status 1, having printed no mapping:
   * both extractions are there and not empty;
   * every constant of the final build gets a release name and every constant of the release is found, each once,
-    except in the files changed by edits/edits.patch, where an edited proof has other helper constants;
+    except in the files changed by edits/edits.patch, where an edited proof has other helper constants; no two
+    constants of the release come to one final name;
   * no name-based match is of another kind, and none sits on other lines or in another module, except in an edited
-    file or where the repository declares that name at the expected lines as well (one declaration in two files that
-    no proof imports together: each build's extraction records one of them);
+    file or where the repository declares that name twice, in two different files, on exactly the lines the two
+    builds give (one declaration in two files that no proof imports together: each build's extraction records one);
   * constants matched by position are told apart by their lines and the kind of helper they are; none is paired by
     the order of the names;
   * the module paths agree with names/final-modules.tsv.
@@ -63,10 +64,11 @@ rel = read(f'{L}/v2/results/{P}/explore/extract*.jsonl.zst'); fin = read(f'{L}/v
 out = {}; mods = {}
 for n, (m, k, r) in rel.items():
     mods[finmod(m)] = m
-bad_pos = 0; rel_left = {}; byname = 0; badex = []; bad_kind = 0; aux_moved = 0
+bad_pos = 0; rel_left = {}; byname = 0; badex = []; bad_kind = 0; aux_moved = 0; collide = []
 for n, (m, k, r) in rel.items():
     f = final(n, m)
     if f in fin:
+        if f in out: collide.append((f, out[f], n)); continue       # two constants of the release come to one final name
         byname += 1; out[f] = n
         fm, fk, fr = fin[f]
         if fk != k: bad_kind += 1
@@ -138,20 +140,28 @@ for l in list(open(f'{NAMES}/final-modules.tsv', encoding='utf-8'))[1:]:
     rm, path = l.split('\t')[:2]; allmods[path[:-5].replace('/', '.')] = rm
 badmod = sum(1 for fm, m in mods.items() if allmods.get(fm, fm) != m)
 # ---- the check: what must hold before any mapping is printed
+DECL = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t\n]*)*(?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t]+)*"
+                  r"(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t]+([^\s:({\[⦃]+)", re.M)
 def declared_at(mod, lines, name):
-    """Does the repository's file of that module declare this name on those lines (the first line is 1)?"""
+    """Does the repository's file of that module declare this name on exactly those lines (the first line is 1)? The
+    first declaration that begins on them must be of this name, written out in full or by its last components."""
     f = f'{REPO}/projects/{PD_[P]}/src/{mod.replace(".", "/")}.lean'
     if lines is None or os.path.islink(f) or not os.path.isfile(f): return False
-    text = '\n'.join(open(f, encoding='utf-8').read().split('\n')[lines[0] - 1:lines[1]])
-    return re.search(r"(?<![A-Za-z0-9_'])" + re.escape(name.rsplit('.', 1)[-1]) + r"(?![A-Za-z0-9_'])", text) is not None
-twice = [x for x in badex if x[3][0] not in edited and declared_at(x[2][0], x[2][2], x[1])]      # declared in two files
+    m_ = DECL.search('\n'.join(open(f, encoding='utf-8').read().split('\n')[lines[0] - 1:lines[1]]))
+    x_ = PRIV.match(name); body = x_.group(3) if x_ else name
+    return m_ is not None and (body == m_.group(1) or body.endswith('.' + m_.group(1)))
+# declared twice: in two different files, and the repository has the declaration at both places, on the lines each build gives
+twice = [x for x in badex if x[3][0] not in edited and x[2][0] != x[3][0] and declared_at(x[2][0], x[2][2], x[1]) and declared_at(x[3][0], x[3][2], x[1])]
 moved = [x for x in badex if x[3][0] not in edited and x not in twice]
 stray_fin = {f: v for f, v in fin_left.items() if v[0] not in edited}; stray_rel = {n: v for n, v in rel_left.items() if v[0] not in edited}
-dup = len(out) - len(set(out.values()))
+given = collections.Counter(out.values()); dup = sorted(n for n, c in given.items() if c > 1)
+lost = sorted(n for n in rel if n not in given and n not in rel_left)       # neither matched nor left over: it must not happen
 failures = []
+if collide: failures.append(f'{len(collide)} constants of the release come to a final name that another one already has, e.g. {collide[:2]}')
+if lost: failures.append(f'{len(lost)} constants of the release are neither matched nor reported as left over, e.g. {lost[:3]}')
 if stray_fin: failures.append(f'{len(stray_fin)} constants of the final build outside the edited files have no release name, e.g. {sorted(stray_fin)[:3]}')
 if stray_rel: failures.append(f'{len(stray_rel)} constants of the release outside the edited files are not found, e.g. {sorted(stray_rel)[:3]}')
-if dup: failures.append(f'{dup} release names are given to more than one constant')
+if dup: failures.append(f'{len(dup)} release names are given to more than one constant, e.g. {dup[:3]}')
 if bad_kind: failures.append(f'{bad_kind} name matches are of another kind')
 if moved: failures.append(f'{len(moved)} name matches outside the edited files sit on other lines or in another module, and the repository does not declare the name there too, e.g. {[x[1] for x in moved[:3]]}')
 if guessed: failures.append(f'{guessed} constants on the same lines could be paired only by the order of their names')
