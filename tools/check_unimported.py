@@ -302,6 +302,7 @@ def main():
     table = os.path.join(repo, 'names', 'unimported-files.tsv')
     rows = []; nproof = nfiles = 0; bad = []; unread = []; ok = True
     want = sorted(l.rstrip('\n').split('\t')[1] for l in open(os.path.join(repo, 'tools', 'projects.tsv'), encoding='utf-8') if l.strip())
+    if os.path.islink(os.path.join(repo, 'projects')): print('PROBLEM: projects/ is a symbolic link'); ok = False
     have = sorted(os.listdir(os.path.join(repo, 'projects')))
     if have != want or len(want) != 15:
         print('PROBLEM: projects/ has', have, 'and tools/projects.tsv lists', want); ok = False

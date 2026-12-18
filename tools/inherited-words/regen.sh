@@ -3,7 +3,10 @@
 # Stops at the first project that fails, with status 1. trees/<tag>/.complete is written only when every project has
 # been regenerated, and apply_tree.sh refuses a tree without it: an incomplete tree is never copied over the sources.
 set -euo pipefail
+[ $# -ge 1 ] || { echo "usage: regen.sh <tag> [--record]" >&2; exit 1; }
 W=/home/claude/grh/levent/rename2; TAG=$1; shift
+# the only further argument is --record: anything else would reach run_project.py, which has options of its own
+{ [ $# -eq 0 ] || { [ $# -eq 1 ] && [ "$1" = "--record" ]; }; } || { echo "usage: regen.sh <tag> [--record]" >&2; exit 1; }
 # Projects of an earlier run under this tag are removed below. So the tag is a plain name, and trees/<tag> is a real
 # directory directly under trees/ (not a symbolic link, which would lead the removal into another tree), as is each
 # project directory that is removed; all of this is checked before anything is removed.

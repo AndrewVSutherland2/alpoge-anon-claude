@@ -104,6 +104,8 @@ def main():
                 except UnicodeDecodeError: pass
         return seen[p]
 
+    for p in (os.path.join(repo, 'explorer'), data, os.path.join(data, 'src'), os.path.join(data, 'views'), os.path.join(repo, 'projects')):
+        if os.path.islink(p): problem('a symbolic link:', p)
     pdir = dict(l.rstrip('\n').split('\t') for l in open(os.path.join(repo, 'tools', 'projects.tsv'), encoding='utf-8') if l.strip())
     views = json.load(open(os.path.join(data, 'views.json'), encoding='utf-8'))
     ids = [v.get('id') for v in views]

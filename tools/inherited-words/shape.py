@@ -201,6 +201,9 @@ def main():
     tot = collections.Counter(); bad = []
     for pr in PD:
         new = f'{W2}/trees/{TAG}/{pr}'; old = f'{WORK}/trees/final/{pr}'
+        # a tree or a project directory that is a symbolic link would be followed: each must be a directory of its own
+        links = [p_ for p_ in (os.path.dirname(old), old, os.path.dirname(new), new) if os.path.islink(p_)]
+        if links: bad.append((pr, 'a symbolic link: ' + links[0])); continue
         mo, mn = F['modmap'].get(pr, {}), mp['modmap'].get(pr, {})
         pairs = {}
         for b in set(mo) | set(mn):
@@ -212,7 +215,9 @@ def main():
             for f in fs:
                 if not f.endswith('.lean'): continue
                 nold += 1
-                ro = os.path.relpath(os.path.join(root, f), old); rn = pairs.get(ro, ro); seen.add(rn)
+                ro = os.path.relpath(os.path.join(root, f), old); rn = pairs.get(ro, ro)
+                if rn in seen: bad.append((pr, ro, 'a second file of the published tree goes to ' + rn)); continue
+                seen.add(rn)
                 pn = os.path.join(new, rn)
                 if not os.path.exists(pn): bad.append((pr, ro, 'missing in the new tree as ' + rn)); continue
                 a = open(os.path.join(old, ro), encoding='utf-8', newline='').read(); b = open(pn, encoding='utf-8', newline='').read()
